@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9.2 运算定律 · 进阶层：分配·吸收·消去律 | 离散数学课程资源库</title>
+    <meta name="description" content="第9章 代数系统 · 9.2 运算定律 · 进阶层：分配·吸收·消去律（分配 / 吸收 / 消去 / 幂等）。判定各定律并据此化简。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/9%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F/9.2%E5%AE%9A%E5%BE%8B/algebraic_laws.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="9.2 运算定律 · 进阶层：分配·吸收·消去律 | 离散数学课程资源库">
+    <meta property="og:description" content="第9章 代数系统 · 9.2 运算定律 · 进阶层：分配·吸收·消去律（分配 / 吸收 / 消去 / 幂等）。判定各定律并据此化简。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/9%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F/9.2%E5%AE%9A%E5%BE%8B/algebraic_laws.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="9.2 运算定律 · 进阶层：分配·吸收·消去律 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第9章 代数系统 · 9.2 运算定律 · 进阶层：分配·吸收·消去律（分配 / 吸收 / 消去 / 幂等）。判定各定律并据此化简。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* 扩展样式 */
+        .sidebar {
+            overflow-y: auto;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .law-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .law-btn {
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--accent-red);
+            background: #fff;
+            color: var(--accent-red);
+            font-family: var(--font-family);
+            text-align: center;
+        }
+
+        .law-btn.active {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        .law-btn:hover:not(.active) {
+            background: rgba(214, 59, 29, 0.1);
+        }
+
+        select {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 0, 0, 0.2);
+            background: #fff;
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* 右侧面板 */
+        .glass-pane {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .verification-area {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .law-formula-display {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .law-formula-display h3 {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            color: var(--accent-red);
+            margin-bottom: 1rem;
+        }
+
+        .formula-box {
+            background: rgba(139, 0, 0, 0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--accent-red);
+            margin: 1rem 0;
+        }
+
+        .formula-box .formula {
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 1.3rem;
+            color: var(--accent-red);
+            font-weight: 700;
+            line-height: 2;
+        }
+
+        .verification-steps {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 1rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .verification-steps h4 {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            color: var(--accent-red);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 0.5rem;
+        }
+
+        .step-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .step-item.active {
+            background: rgba(214, 59, 29, 0.15);
+            border-left-color: var(--accent-red);
+            transform: scale(1.02);
+        }
+
+        .step-item.success {
+            border-left-color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .step-item.fail {
+            border-left-color: #f44336;
+            background: rgba(244, 67, 54, 0.1);
+        }
+
+        .step-expression {
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 1rem;
+            color: var(--accent-red);
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .step-description {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .comparison-display {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .side-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .side-box .label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .side-box .value {
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 1.8rem;
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+
+        .equals-sign {
+            font-size: 3rem;
+            color: #7a4a00;
+            font-weight: 700;
+        }
+
+        .equals-sign.not-equal {
+            color: #f44336;
+        }
+
+        .info-panel-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .definition-panel {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px solid rgba(139, 0, 0, 0.1);
+        }
+
+        .definition-panel h3 {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            color: var(--accent-red);
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 0.5rem;
+        }
+
+        .definition-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .definition-panel .law-formula {
+            background: rgba(139, 0, 0, 0.05);
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--accent-red);
+            margin: 0.5rem 0;
+            border-left: 4px solid var(--accent-red);
+        }
+
+        .examples-panel {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 1rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .examples-panel h3 {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            color: var(--accent-red);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 0.5rem;
+        }
+
+        /* 共享框架注入的三阶层次带横跨 glass-pane 两列（参照 9.1 标准外壳） */
+        .glass-pane > #dm-page-layers {
+            grid-column: 1 / -1;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1200px) {
+            .glass-pane {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="stylesheet" href="algebraic_laws-tier.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+  <link rel="stylesheet" href="../lib/readable.css">
+</head>
+
+<body class="law-advanced-body">
+    <a class="home-link" href="../../index.html">⌂ 课程主页</a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>分配·吸收·消去律 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">分配 / 吸收 / 消去 / 幂等</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>定律选择</label>
+                    <div class="law-selector">
+                        <button class="law-btn active" data-law="associative" aria-label="结合律">结合律</button>
+                        <button class="law-btn" data-law="commutative" aria-label="交换律">交换律</button>
+                        <button class="law-btn" data-law="distributive" aria-label="分配律">分配律</button>
+                        <button class="law-btn" data-law="absorption" aria-label="吸收律">吸收律</button>
+                        <button class="law-btn" data-law="idempotent" aria-label="幂等律">幂等律</button>
+                        <button class="law-btn" data-law="cancellation" aria-label="消去律">消去律</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>选择案例</label>
+                    <select id="caseSelector">
+                        <!-- 动态生成 -->
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>演示速度</label>
+                    <input type="range" id="speed" min="1" max="100" value="50">
+                </div>
+
+                <div class="control-group">
+                    <label>价值内涵</label>
+                    <div class="info-panel" id="philosophyPanel">
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">选择案例查看价值内涵</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button id="nextStepBtn" class="apple-btn primary-btn" aria-label="单步验证">下一步</button>
+                <button id="verifyBtn" class="apple-btn action-btn" aria-label="验证定律">验证定律</button>
+                <button id="resetBtn" class="apple-btn danger-btn" aria-label="重置">重置</button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="verification-area">
+                    <div class="law-formula-display" id="lawFormulaDisplay">
+                        <h3>选择定律开始验证</h3>
+                    </div>
+                    <div class="comparison-display" id="comparisonDisplay" style="display: none;">
+                        <div class="side-box">
+                            <div class="label">左侧表达式</div>
+                            <div class="value" id="leftValue">-</div>
+                        </div>
+                        <div class="equals-sign" id="equalsSign">=</div>
+                        <div class="side-box">
+                            <div class="label">右侧表达式</div>
+                            <div class="value" id="rightValue">-</div>
+                        </div>
+                    </div>
+                    <div class="verification-steps">
+                        <h4>验证步骤</h4>
+                        <div id="stepsList">
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">点击"验证定律"开始</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-panel-right">
+                    <div class="definition-panel" id="definitionPanel">
+                        <h3>定律定义</h3>
+                        <p>选择左侧的定律按钮查看详细定义</p>
+                    </div>
+                    <div class="examples-panel">
+                        <h3>价值引领案例库</h3>
+                        <div id="examplesList">
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">加载中...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="algebraic_laws.js"></script>
+
+<footer class="footer">
+    <div>© 2025-2026 湖南信息学院 · 计算机科学与工程课程资源库建设团队</div>
+    <div>版权所有 · 项目总负责人：谢鑫</div>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "结合·交换律",
+                  "concepts": "可调序 / 可分组",
+                  "task": "认识运算的基本良好性质。",
+                  "page": "algebraic_laws-basic.html"
+            },
+            {
+                  "name": "分配·吸收·消去律",
+                  "concepts": "分配 / 吸收 / 消去 / 幂等",
+                  "task": "判定各定律并据此化简。",
+                  "page": "algebraic_laws.html"
+            },
+            {
+                  "name": "并行与化简",
+                  "concepts": "MapReduce / 表达式优化",
+                  "task": "迁移到并行计算与编译优化。",
+                  "page": "algebraic_laws-extend.html"
+            }
+      ],
+      "chapter": "第9章 代数系统",
+      "section": "9.2 运算定律",
+      "title": "代数系统的运算定律",
+      "grounding": "本节主题：运算可能满足的定律——结合律、交换律、分配律、吸收律、幂等律、消去律。这些定律决定代数系统的『品质』：满足越多定律，结构越良好（如交换+结合便于化简）。定律是分类代数结构的依据。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "为什么有的运算可以随意加括号、调顺序，有的不行？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把运算的良好性质抽象为各条运算定律。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用结合/交换/分配等定律刻画运算品质。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "判定运算满足哪些定律，据此简化计算。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "先看生活里的类比，再看程序在有限集合上逐组计算。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到结构分类、表达式化简、并行计算。"
+            }
+      ],
+      "ideology": {
+            "title": "规则之治 · 守正有度",
+            "text": "运算定律是代数系统内在的『规矩』，定律越完备，运算越可预期、可化简，正如制度越健全，社会越有序高效。结合律保障『分组不影响结果』，启示我们协作中尊重规则、各环节可靠衔接，方能行稳致远。",
+            "dims": [
+                  "规则意识",
+                  "系统观念",
+                  "辩证思维"
+            ],
+            "quote": "无规矩不成方圆——运算定律正是代数世界里保证运算可靠、可化简的『规矩』。"
+      },
+      "reflect": [
+            "结合律为什么对『并行/分块计算』至关重要（可任意分组求和）？",
+            "消去律成立意味着什么？它和『逆元存在』有何联系？",
+            "矩阵乘法满足结合律但不满足交换律，这带来哪些计算上的注意事项？"
+      ],
+      "transfer": [
+            "MapReduce/并行求和依赖结合律（甚至交换律）才能分块合并。",
+            {
+                  "t": "表达式化简",
+                  "d": "编译器用结合律、分配律优化算术表达式，为什么必须先确认定律成立？"
+            }
+      ],
+      "uid": "9.2"
+};
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+  <script src="../lib/keys.js" data-click='.example-item[onclick]'></script>
+</body>
+
+</html>

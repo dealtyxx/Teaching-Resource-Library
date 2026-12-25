@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8.1 欧拉图 · 进阶层：度数判定 | 离散数学课程资源库</title>
+    <meta name="description" content="第8章 特殊图 · 8.1 欧拉图 · 进阶层：度数判定（全偶=回路 / 0或2奇=通路 / 构造）。用度数奇偶判定并构造欧拉回路。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/8%E7%89%B9%E6%AE%8A%E5%9B%BE/8.1%E6%AC%A7%E6%8B%89%E5%9B%BE/euler-index.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="8.1 欧拉图 · 进阶层：度数判定 | 离散数学课程资源库">
+    <meta property="og:description" content="第8章 特殊图 · 8.1 欧拉图 · 进阶层：度数判定（全偶=回路 / 0或2奇=通路 / 构造）。用度数奇偶判定并构造欧拉回路。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/8%E7%89%B9%E6%AE%8A%E5%9B%BE/8.1%E6%AC%A7%E6%8B%89%E5%9B%BE/euler-index.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="8.1 欧拉图 · 进阶层：度数判定 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第8章 特殊图 · 8.1 欧拉图 · 进阶层：度数判定（全偶=回路 / 0或2奇=通路 / 构造）。用度数奇偶判定并构造欧拉回路。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="euler-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">欧拉奇偶判定器 · 欧拉之路</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>选择图类型</label>
+                    <div class="graph-type-selector">
+                        <button class="type-btn active" data-type="euler-circuit" aria-label="欧拉回路 全连通闭环">
+                            <span class="icon">🔄</span>
+                            <div>
+                                <strong>欧拉回路</strong>
+                                <small>全连通闭环</small>
+                            </div>
+                        </button>
+                        <button class="type-btn" data-type="euler-path" aria-label="欧拉通路 一笔画通路">
+                            <span class="icon">➡️</span>
+                            <div>
+                                <strong>欧拉通路</strong>
+                                <small>一笔画通路</small>
+                            </div>
+                        </button>
+                        <button class="type-btn" data-type="semi-euler" aria-label="半欧拉图 恰有2个奇数度">
+                            <span class="icon">🌓</span>
+                            <div>
+                                <strong>半欧拉图</strong>
+                                <small>恰有2个奇数度</small>
+                            </div>
+                        </button>
+                        <button class="type-btn" data-type="non-euler" aria-label="非欧拉图 对比学习">
+                            <span class="icon">❌</span>
+                            <div>
+                                <strong>非欧拉图</strong>
+                                <small>对比学习</small>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>算法选择</label>
+                    <select id="algorithmSelect" class="apple-select">
+                        <option value="fleury">Fleury算法 - 逐步删边法</option>
+                        <option value="hierholzer">Hierholzer算法 - 环路合并法</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>演示速度</label>
+                    <input type="range" id="speed" min="1" max="100" value="50">
+                </div>
+
+                <div class="control-group">
+                    <label>当前状态</label>
+                    <div class="info-panel">
+                        <p id="statusText">准备就绪</p>
+                        <div class="path-display">
+                            <span>遍历路径:</span>
+                            <div id="pathList"></div>
+                        </div>
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <span class="stat-label">节点数</span>
+                                <span id="nodeCount" class="stat-value">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">边数</span>
+                                <span id="edgeCount" class="stat-value">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>💡 知识要点</h3>
+                    <div id="conceptInfo">
+                        <p><strong>欧拉回路:</strong> 从任意顶点出发，经过每条边恰好一次，最终回到起点的闭合回路。</p>
+                        <p><strong>条件:</strong> 图连通，并且所有顶点的度数均为偶数。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button id="startBtn" class="apple-btn action-btn" aria-label="开始探索">开始探索</button>
+                <button id="resetBtn" class="apple-btn danger-btn" aria-label="重置">重置</button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--node-start)"></span>
+                        <span>起点/当前</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--node-visited)"></span>
+                        <span>已访问</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--edge-visited)"></span>
+                        <span>已遍历边</span>
+                    </div>
+                </div>
+                <svg id="graphSvg" width="100%" height="100%">
+                    <!-- Edges will be inserted here -->
+                    <g id="edgesGroup"></g>
+                    <!-- Nodes will be inserted here -->
+                    <g id="nodesGroup"></g>
+                </svg>
+            </div>
+        </main>
+    </div>
+
+    <script src="euler-script.js"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "欧拉通路与回路",
+                  "concepts": "经过每条边恰一次 / 一笔画",
+                  "task": "理解欧拉通路/回路的含义。",
+                  "page": "euler-index-basic.html"
+            },
+            {
+                  "name": "度数判定",
+                  "concepts": "全偶=回路 / 0或2奇=通路 / 构造",
+                  "task": "用度数奇偶判定并构造欧拉回路。",
+                  "page": "euler-index.html"
+            },
+            {
+                  "name": "邮路与 DNA 拼接",
+                  "concepts": "中国邮路 / 基因测序",
+                  "task": "迁移到巡检邮路与基因组拼接。",
+                  "page": "euler-index-extend.html"
+            }
+      ],
+      "chapter": "第8章 特殊图",
+      "section": "8.1 欧拉图",
+      "title": "欧拉图与一笔画",
+      "grounding": "本节主题：欧拉通路（经过每条边恰一次）、欧拉回路（起点=终点）。判定：连通图存在欧拉回路 ⟺ 所有顶点度为偶；存在欧拉通路 ⟺ 恰有0或2个奇度顶点。一笔画问题、Fleury/Hierholzer 算法构造。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "『一笔画』为何有的图能画、有的不能？哥尼斯堡七桥的答案是什么？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把『不重复走遍每条边』抽象为欧拉通路/回路。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用顶点度的奇偶判定欧拉性。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "用奇度顶点个数判定，并构造欧拉回路。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "用本页交互寻找欧拉回路，验证度数判据。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到邮路问题、巡检路线、DNA 拼接。"
+            }
+      ],
+      "ideology": {
+            "title": "红色足迹 · 不漏一处",
+            "text": "欧拉回路『走遍每条边而不重复』，象征走遍每一处红色足迹、踏勘每一寸土地的扎实作风。判据系于顶点度的奇偶，启示我们：成事的条件往往朴素而精确——把基础条件摸清摸准，方能一气呵成、不留遗憾。",
+            "dims": [
+                  "求真务实",
+                  "严谨细致",
+                  "科学精神"
+            ],
+            "quote": "纸上得来终觉浅——欧拉回路提醒我们，唯有脚踏实地走遍每一段路，才不留盲区。"
+      },
+      "reflect": [
+            "为什么『所有顶点度为偶』就能保证欧拉回路存在？奇度顶点为什么是障碍？",
+            "欧拉回路与哈密顿回路（走遍每个点）有何本质区别？哪个更难判定？",
+            "哥尼斯堡七桥为何无解？把它抽象成图后，关键是什么？"
+      ],
+      "transfer": [
+            "中国邮路问题（走遍每条街、总路程最短）是欧拉回路的优化版。",
+            {
+                  "t": "DNA 测序",
+                  "d": "基因组拼接把片段重叠建图、求欧拉路径，为什么这么建模？"
+            }
+      ],
+      "uid": "8.1"
+};
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

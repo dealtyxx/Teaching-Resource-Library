@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.4 函数基本概念 · 进阶层：定义域·值域·像 | 离散数学课程资源库</title>
+    <meta name="description" content="第4章 特殊关系与函数 · 4.4 函数基本概念 · 进阶层：定义域·值域·像（定义域/陪域/值域 / 像与原像）。求函数的像与原像、辨析陪域与值域。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/4%E5%87%BD%E6%95%B0%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/functions.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="4.4 函数基本概念 · 进阶层：定义域·值域·像 | 离散数学课程资源库">
+    <meta property="og:description" content="第4章 特殊关系与函数 · 4.4 函数基本概念 · 进阶层：定义域·值域·像（定义域/陪域/值域 / 像与原像）。求函数的像与原像、辨析陪域与值域。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/4%E5%87%BD%E6%95%B0%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/functions.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.4 函数基本概念 · 进阶层：定义域·值域·像 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第4章 特殊关系与函数 · 4.4 函数基本概念 · 进阶层：定义域·值域·像（定义域/陪域/值域 / 像与原像）。求函数的像与原像、辨析陪域与值域。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            startup: { typeset: true }
+        };
+    </script>
+        <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="stylesheet" href="functions.css?v=graph-fix-20260617">
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container" data-dm-self-layout="1">
+        <header class="main-header">
+            <div class="header-content">
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">函数映射判定器 · 民生映射</p>
+            </div>
+            <div class="header-controls">
+                <div class="mode-toggle">
+                    <button class="toggle-btn active" data-mode="single" id="btnSingle" aria-label="个体映射 (Element)">
+                        <span class="icon">👤</span>
+                        <span>个体映射 (Element)</span>
+                    </button>
+                    <button class="toggle-btn" data-mode="set" id="btnSet" aria-label="群体映射 (Set)">
+                        <span class="icon">👥</span>
+                        <span>群体映射 (Set)</span>
+                    </button>
+                </div>
+                <button id="resetBtn" class="apple-btn secondary-btn">
+                    <span class="btn-icon">🔄</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-stage">
+            <!-- Domain: The People -->
+            <section class="set-panel domain-panel">
+                <div class="panel-header">
+                    <h3>人民群众 (The People)</h3>
+                    <p class="math-label">定义域 Domain $X$</p>
+                </div>
+                <div class="elements-container" id="domainContainer">
+                    <!-- Injected by JS -->
+                </div>
+                <div class="selection-count" id="domainCount">已选: 0</div>
+            </section>
+
+            <!-- Mapping Area -->
+            <section class="mapping-area">
+                <svg class="mapping-svg" id="mappingSvg">
+                    <defs>
+                        <marker id="arrow-default" markerWidth="12" markerHeight="8" refX="12" refY="4"
+                            orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 8">
+                            <polygon points="0 0, 12 4, 0 8" fill="#ccc" />
+                        </marker>
+                        <marker id="arrow-active" markerWidth="12" markerHeight="8" refX="12" refY="4"
+                            orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 8">
+                            <polygon points="0 0, 12 4, 0 8" fill="#d63031" />
+                        </marker>
+                    </defs>
+                </svg>
+                <div class="function-label">
+                    <span class="func-icon">⚙️</span>
+                    <span class="func-name">精准施策 $f$</span>
+                </div>
+            </section>
+
+            <!-- Codomain: Well-being -->
+            <section class="set-panel codomain-panel">
+                <div class="panel-header">
+                    <h3>民生福祉 (Well-being)</h3>
+                    <p class="math-label">陪域 Codomain $Y$</p>
+                </div>
+                <div class="elements-container" id="codomainContainer">
+                    <!-- Injected by JS -->
+                </div>
+                <div class="selection-count" id="codomainCount">覆盖: 0</div>
+            </section>
+
+            <!-- Insight Panel -->
+            <section class="insight-panel">
+                <div class="concept-card" id="conceptCard">
+                    <div class="card-header">
+                        <span class="card-icon" id="conceptIcon">🎯</span>
+                        <h4 id="conceptTitle">函数映射 (Mapping)</h4>
+                    </div>
+                    <p class="card-desc" id="conceptDesc">
+                        函数描述了从输入到输出的对应关系。在民生领域，这代表了将群众的具体需求映射为精准的政策供给。
+                    </p>
+                    <div class="math-box" id="conceptMath">
+                        y = f(x)
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <h4>💡 价值启示</h4>
+                    <p id="insightText">
+                        "民之所盼，政之所向"。精准扶贫、教育公平、医疗保障等政策，就是为了确保每一位群众（原像）都能享受到国家发展的红利（像），实现"一个都不能少"的庄严承诺。
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="functions.js?v=graph-fix-20260617"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "函数即特殊关系",
+                  "concepts": "单值 / 全定义 / f:A→B",
+                  "task": "判定一个关系是否为函数。",
+                  "page": "functions-basic.html"
+            },
+            {
+                  "name": "定义域·值域·像",
+                  "concepts": "定义域/陪域/值域 / 像与原像",
+                  "task": "求函数的像与原像、辨析陪域与值域。",
+                  "page": "functions.html"
+            },
+            {
+                  "name": "责任到人=函数",
+                  "concepts": "每件事恰有一个部门 / 遗漏 / 一对多",
+                  "task": "检查责任分派是不是函数，并修好它。",
+                  "page": "functions-extend.html"
+            }
+      ],
+      "chapter": "第4章 特殊关系与函数",
+      "section": "4.4 函数基本概念",
+      "title": "定义域·值域·像",
+      "grounding": "本节主题：定义域、陪域、值域、像与原像。六位群众各对应一项保障，f:X→Y 是函数。陪域 Y 有六项，其中『保障性住房』在图中没有人对应，所以值域 f(X) 是陪域的真子集。陪域元素的原像可以是空集，也可以有几个元素；陪域子集 B 的完全原像是 f⁻¹(B)={x|f(x)∈B}（教材定义 4.2.6）。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "每位群众对应一项保障，哪些保障有人用，哪些没有？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把群众抽象为定义域 X，把保障抽象为陪域 Y。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "f:X→Y，每个 x 恰好对应一个 f(x)。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "点一位或几位群众，先说出他们的像，再看高亮。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "点一项或几项保障，核对原像；找出原像是空集的那一项，说明值域与陪域的差别。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到数据库查询、哈希表、反向索引。"
+            }
+      ],
+      "ideology": {
+            "title": "民生映射 · 责任确定",
+            "text": "函数要求『每个输入有且仅有一个确定输出』，恰如责任体系中『事事有人管、件件有着落』——权责明晰、对应确定，不推诿、不重叠。这种确定性正是责任政府、精细治理的数学化表达。",
+            "dims": [
+                  "责任担当",
+                  "规则意识",
+                  "严谨求实"
+            ],
+            "quote": "件件有着落，事事有回音——函数的『单值确定』，正是责任到人的数学保证。"
+      },
+      "reflect": ["函数与一般关系的区别是什么？『单值』和『全定义』各排除了哪种情形？", "值域 f(A) 与陪域 B 有何区别？什么时候二者相等？", "几位群众对应同一项保障，为什么仍然是函数？一位群众对应两项就不是？"],
+      "transfer": [
+            "编程中的『纯函数』正是数学函数：同一输入必得同一输出，无副作用。",
+            {
+                  "t": "映射表",
+                  "d": "字典/哈希表实现键到值的函数对应，如何保证键的唯一映射？"
+            }
+      ],
+      "uid": "4.4"
+};
+    </script>
+    <script src="../../3二元关系/key_nodes.js" data-nodes=".element-item"></script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+    <script>
+        window.addEventListener('load', function () {
+            function repairNarrowLayout() {
+                if (!window.matchMedia('(max-width: 1000px)').matches) return;
+                var stage = document.querySelector('.app-container[data-dm-self-layout] > .main-stage');
+                if (!stage) return;
+                stage.style.setProperty('display', 'grid', 'important');
+                stage.style.setProperty('grid-template-columns', '1fr', 'important');
+                stage.style.setProperty('grid-template-rows', 'auto auto auto 220px auto', 'important');
+                stage.style.setProperty('overflow', 'visible', 'important');
+                stage.querySelectorAll('.domain-panel,.mapping-area,.codomain-panel,.insight-panel').forEach(function (panel) {
+                    panel.style.setProperty('grid-column', '1', 'important');
+                    panel.style.setProperty('grid-row', 'auto', 'important');
+                    panel.style.setProperty('height', panel.classList.contains('mapping-area') ? '220px' : 'auto', 'important');
+                });
+                if (typeof renderMappings === 'function') {
+                    requestAnimationFrame(renderMappings);
+                }
+            }
+            repairNarrowLayout();
+            setTimeout(repairNarrowLayout, 120);
+            window.addEventListener('resize', repairNarrowLayout);
+        });
+    </script>
+
+</body>
+
+</html>

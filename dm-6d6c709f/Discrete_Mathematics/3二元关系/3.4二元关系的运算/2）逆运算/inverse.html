@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.4 二元关系的运算 · 基础层：逆运算基础 | 离散数学课程资源库</title>
+    <meta name="description" content="第3章 二元关系 · 3.4 二元关系的运算 · 基础层：逆运算基础（R⁻¹ / 方向反转 / 矩阵转置）。基础层：先掌握关系求逆，理解有序对方向反转与矩阵转置。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/3%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB/3.4%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB%E7%9A%84%E8%BF%90%E7%AE%97/2%EF%BC%89%E9%80%86%E8%BF%90%E7%AE%97/inverse.html">
+    <link rel="icon" type="image/svg+xml" href="../../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="3.4 二元关系的运算 · 基础层：逆运算基础 | 离散数学课程资源库">
+    <meta property="og:description" content="第3章 二元关系 · 3.4 二元关系的运算 · 基础层：逆运算基础（R⁻¹ / 方向反转 / 矩阵转置）。基础层：先掌握关系求逆，理解有序对方向反转与矩阵转置。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/3%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB/3.4%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB%E7%9A%84%E8%BF%90%E7%AE%97/2%EF%BC%89%E9%80%86%E8%BF%90%E7%AE%97/inverse.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3.4 二元关系的运算 · 基础层：逆运算基础 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第3章 二元关系 · 3.4 二元关系的运算 · 基础层：逆运算基础（R⁻¹ / 方向反转 / 矩阵转置）。基础层：先掌握关系求逆，理解有序对方向反转与矩阵转置。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="inverse.css">
+    <link rel="stylesheet" href="../../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="../../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <h1>红色数理 <span class="highlight">饮水思源</span></h1>
+                <p class="subtitle">Tracing Roots & Inverse Relations</p>
+            </div>
+            <div class="header-controls">
+                <button id="invertBtn" class="apple-btn primary-btn" aria-label="回望历史 (Invert Time)">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">回望历史 (Invert Time)</span>
+                </button>
+                <div class="mode-switch">
+                    <label class="switch-label">编辑模式 (Edit)</label>
+                    <label class="switch">
+                        <input type="checkbox" id="editModeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <main class="split-stage">
+            <!-- Left: Topology View -->
+            <section class="view-panel topology-panel">
+                <div class="panel-header">
+                    <h3>历史长河 (Topology)</h3>
+                    <p class="panel-sub">Graph View G(V, E)</p>
+                </div>
+                <div class="graph-container" id="graphContainer">
+                    <svg class="graph-svg" id="graphSvg">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto"
+                                markerUnits="userSpaceOnUse" viewBox="0 0 12 8">
+                                <polygon points="0 0, 12 4, 0 8" fill="#d63b1d" />
+                            </marker>
+                            <marker id="arrowhead-blue" markerWidth="12" markerHeight="8" refX="12" refY="4"
+                                orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 8">
+                                <polygon points="0 0, 12 4, 0 8" fill="#2f5f9f" />
+                            </marker>
+                        </defs>
+                        <!-- Edges injected here -->
+                    </svg>
+                    <div class="nodes-layer" id="nodesLayer">
+                        <!-- Nodes injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Algebra View -->
+            <section class="view-panel algebra-panel">
+                <div class="panel-header">
+                    <h3>关系矩阵 (Algebra)</h3>
+                    <p class="panel-sub">Adjacency Matrix M</p>
+                </div>
+                <div class="matrix-container">
+                    <div class="matrix-grid" id="matrixGrid">
+                        <!-- Matrix Cells injected here -->
+                    </div>
+                    <div class="matrix-labels" id="matrixLabels">
+                        <!-- Row/Col labels -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="insight-footer">
+            <div class="insight-content">
+                <h4 id="insightTitle">当前状态: 发展 (Forward)</h4>
+                <p id="insightText">关系 R 指向未来，象征着前人的奉献与时代的进步。</p>
+            </div>
+            <div class="math-badge" id="mathBadge">R</div>
+        </footer>
+    </div>
+
+    <script src="inverse.js"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "ideologyPanel": true,
+      "layers": [
+        {"name": "逆运算基础", "concepts": "R⁻¹ / 方向反转 / 矩阵转置", "task": "基础层：先掌握关系求逆，理解有序对方向反转与矩阵转置。", "page": "../2）逆运算/inverse.html"},
+        {"name": "关系运算综合", "concepts": "R⁻¹ / R∘R / R³ / 定义域·值域", "task": "进阶层：在一条接力链上写出逆、复合与幂的有序对。", "page": "../1）整体综合/relation_ops.html"},
+        {"name": "幂运算与可达", "concepts": "Rⁿ / 恰好 n 步可达 / 幂的重复", "task": "拓展层：逐次求幂，看恰好 n 步能到哪里、从哪一次起重复。", "page": "../4）幂运算/power.html"}
+      ],
+      "chapter": "第3章 二元关系",
+      "section": "3.4 二元关系的运算",
+      "title": "关系的逆运算",
+      "grounding": "本节主题：逆关系 R⁻¹={(b,a)|(a,b)∈R}，即把每个有序对反向。性质：(R⁻¹)⁻¹=R；(R∪S)⁻¹=R⁻¹∪S⁻¹；(R∘S)⁻¹=S⁻¹∘R⁻¹。矩阵上 M_{R⁻¹}=M_Rᵀ（转置）。R 对称 ⇔ R=R⁻¹。",
+      "steps": [
+        {
+          "name": "情境引入",
+          "desc": "『A 是 B 的老师』反过来就是『B 是 A 的学生』——如何形式化这种反向？"
+        },
+        {
+          "name": "对象抽取",
+          "desc": "把每条联系的方向反转，抽象为逆关系。"
+        },
+        {
+          "name": "结构建模",
+          "desc": "用 R⁻¹ 与矩阵转置刻画反向联系。"
+        },
+        {
+          "name": "推理求解",
+          "desc": "先写出每条箭头反过来以后的有序对，再点“回望历史”。"
+        },
+        {
+          "name": "程序验证",
+          "desc": "看矩阵的行和列怎样互换；连点两次，核对 (R⁻¹)⁻¹=R。"
+        },
+        {
+          "name": "迁移反思",
+          "desc": "迁移到对称性判定、反向索引。"
+        }
+      ],
+      "ideology": {
+        "title": "换位思考 · 对立统一",
+        "text": "逆关系是『换个方向看联系』——师生、买卖、供需，每一种联系都有其对偶的一面。学会换位思考、在对立中看到统一，既是辩证法的要求，也是处理人际与社会关系的智慧。",
+        "dims": [
+          "辩证思维",
+          "换位思考",
+          "对立统一"
+        ],
+        "quote": "将心比心，换位思考——逆关系提醒我们，任何联系都可以反过来体察。"
+      },
+      "reflect": [
+        "(R∘S)⁻¹ 为什么等于 S⁻¹∘R⁻¹ 而不是 R⁻¹∘S⁻¹？请用『穿脱衣服』的顺序类比。",
+        "R 对称当且仅当 R=R⁻¹，这个判据在矩阵上对应什么特征？",
+        "求逆在矩阵上就是转置——这说明逆运算的代价为何很低？"
+      ],
+      "transfer": [
+        "搜索引擎的『反向索引』把『文档→词』反转为『词→文档』，正是逆关系思想。",
+        {
+          "t": "对称判定",
+          "d": "判断一个关系是否对称，只需比较 M_R 与其转置——如何快速实现？"
+        }
+      ],
+      "uid": "3.4",
+      "legacySection": "3.4 二元关系的运算 · 逆运算"
+    };
+    </script>
+    <script src="../../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

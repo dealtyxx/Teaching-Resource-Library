@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8.7 根树 · 二叉树类型 · 基础层：根树与二叉树 | 离散数学课程资源库</title>
+    <meta name="description" content="第8章 特殊图 · 8.7 根树 · 二叉树类型 · 基础层：根树与二叉树（根 / 层次 / 每点≤2子）。认识根树与二叉树。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/8%E7%89%B9%E6%AE%8A%E5%9B%BE/8.7%E6%A0%B9%E6%A0%911/tree-types-index-basic.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="8.7 根树 · 二叉树类型 · 基础层：根树与二叉树 | 离散数学课程资源库">
+    <meta property="og:description" content="第8章 特殊图 · 8.7 根树 · 二叉树类型 · 基础层：根树与二叉树（根 / 层次 / 每点≤2子）。认识根树与二叉树。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/8%E7%89%B9%E6%AE%8A%E5%9B%BE/8.7%E6%A0%B9%E6%A0%911/tree-types-index-basic.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="8.7 根树 · 二叉树类型 · 基础层：根树与二叉树 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第8章 特殊图 · 8.7 根树 · 二叉树类型 · 基础层：根树与二叉树（根 / 层次 / 每点≤2子）。认识根树与二叉树。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="stylesheet" href="tree-types-style.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <a class="home-link" href="../../index.html">← 返回课程主页</a>
+
+    <div class="tree-app">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>红色数理 <span class="highlight">基础层</span></h1>
+                <p class="subtitle">认识根、父子关系与层序</p>
+                <p class="intro">从“根在哪里、谁是谁的孩子、访问到哪一步”开始，建立根树和二叉树的直观概念。</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label for="treeTypeSelect">树的类型 <small>入门结构</small></label>
+                    <select id="treeTypeSelect" class="apple-select">
+                        <option value="rooted">根树</option>
+                        <option value="binary">二叉树</option>
+                        <option value="complete">完全二叉树</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="nodeCount">节点数量 <small>先小规模观察</small></label>
+                    <div class="param-group">
+                        <span class="param-label">节点数: <strong id="nodeCountValue">7</strong></span>
+                        <input type="range" id="nodeCount" min="3" max="9" value="7">
+                    </div>
+                    <div class="param-group" id="mAryControl" style="display:none;">
+                        <span class="param-label">m 值: <strong id="mValue">3</strong></span>
+                        <input type="range" id="mCount" min="2" max="4" value="3">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="traversalMode">访问方式 <small>基础两类</small></label>
+                    <select id="traversalMode" class="apple-select">
+                        <option value="level">层序：从上到下</option>
+                        <option value="pre">前序：根-子树</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="traversalStep">点一步看反馈 <small id="stepValue">1/7</small></label>
+                    <input type="range" id="traversalStep" min="1" max="7" value="1">
+                    <div class="step-buttons">
+                        <button id="firstStep" class="apple-btn action-btn" type="button">回到 1</button>
+                        <button id="prevStep" class="apple-btn action-btn" type="button">上一步</button>
+                        <button id="nextStep" class="apple-btn primary-btn" type="button">下一步</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <button id="generateBtn" class="apple-btn primary-btn" type="button">生成树示例</button>
+                </div>
+
+                <div class="control-group">
+                    <label>基础信息</label>
+                    <div class="info-panel">
+                        <p id="statusText">准备就绪</p>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">节点数</span>
+                                <strong id="nodeCountDisplay" class="stat-value">0</strong>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">树高度</span>
+                                <strong id="treeHeight" class="stat-value">0</strong>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">叶节点</span>
+                                <strong id="leafCount" class="stat-value">0</strong>
+                            </div>
+                            <div class="stat-item" id="degreeDisplay" style="display:none;">
+                                <span class="stat-label">最大度</span>
+                                <strong id="maxDegree" class="stat-value">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>基础提示</h3>
+                    <p><strong>根:</strong> 没有父节点，是整棵树的起点。</p>
+                    <p><strong>父子关系:</strong> 每条边连接一个父节点和一个子节点。</p>
+                    <p><strong>叶节点:</strong> 没有子节点，处在分支末端。</p>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button id="randomBtn" class="apple-btn action-btn" type="button">随机生成</button>
+                <button id="resetBtn" class="apple-btn danger-btn" type="button">重置</button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <section class="mission-card">
+                    <span><b>互动任务：</b>找根、看层、点下一步，观察访问到的节点和连接边。</span>
+                    <div class="visual-badge">根树入门</div>
+                </section>
+
+                <section class="tree-board">
+                    <div class="tree-type-badge">
+                        <h2 id="typeBadgeText">根树</h2>
+                        <p id="typeDescription">指定一个根，所有节点按层次组织</p>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: var(--node-root)"></span>
+                            <span>根节点</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: var(--accent-blue)"></span>
+                            <span>已访问</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: var(--node-current)"></span>
+                            <span>当前节点</span>
+                        </div>
+                    </div>
+                    <svg id="treeSvg" width="100%" height="100%">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="var(--edge-color)" />
+                            </marker>
+                        </defs>
+                        <g id="edgesGroup"></g>
+                        <g id="nodesGroup"></g>
+                    </svg>
+                </section>
+
+                <section class="sequence-panel">
+                    <h3>访问序列</h3>
+                    <div id="visitSequence"></div>
+                </section>
+
+                <section class="result-card">
+                    <div id="formulaText">等待交互</div>
+                    <div id="resultValue">等待判定</div>
+                    <div id="resultExtra">点击“下一步”，当前访问节点会变为金色，已经走过的节点会变为蓝色。</div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div>© 2025-2026 湖南信息学院 · 计算机科学与工程课程资源库建设团队</div>
+        <div>版权所有 · 项目总负责人：谢鑫</div>
+    </footer>
+
+    <script>
+        window.SECTION_META = {
+            "layers": [
+                { "name": "根树与二叉树", "concepts": "根 / 层次 / 每点≤2子", "task": "认识根树与二叉树。", "page": "tree-types-index-basic.html" },
+                { "name": "遍历与性质", "concepts": "前·中·后·层序 / 层数节点数", "task": "执行遍历、计算节点数与高度。", "page": "tree-types-index.html" },
+                { "name": "搜索树与堆", "concepts": "BST / 堆 / 平衡树", "task": "迁移到搜索树、堆与平衡。", "page": "tree-types-index-extend.html" }
+            ],
+            "chapter": "第8章 特殊图",
+            "section": "8.7 根树 · 二叉树类型",
+            "title": "根树与二叉树",
+            "grounding": "本页聚焦根树基础：根、父节点、子节点、叶节点、层次与二叉树的最多两个子节点限制。",
+            "steps": [
+                { "name": "找根", "desc": "先确定没有父节点的起点。" },
+                { "name": "看边", "desc": "每条边表示父子关系。" },
+                { "name": "看层", "desc": "同一深度的节点位于同一层。" },
+                { "name": "逐步访问", "desc": "按规则点一步，看当前节点和已访问节点。" }
+            ],
+            "reflect": [
+                "根节点与叶节点的区别是什么？",
+                "层序遍历为什么适合按层观察结构？",
+                "二叉树中一个节点最多有几个子节点？"
+            ],
+            "uid": "8.7a",
+            "legacySection": "8.7 根树（一）· 二叉树类型"
+        };
+        window.TREE_PAGE_CONFIG = {
+            layer: "basic",
+            initialTreeType: "rooted",
+            initialTraversal: "level",
+            initialNodes: 7,
+            mission: "认识根、父子关系和层序访问。",
+            feedback: "基础层只保留最直观的节点、层次和访问顺序。"
+        };
+    </script>
+    <script src="tree-shape-math.js"></script>
+    <script src="tree-types-script.js"></script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+
+</html>

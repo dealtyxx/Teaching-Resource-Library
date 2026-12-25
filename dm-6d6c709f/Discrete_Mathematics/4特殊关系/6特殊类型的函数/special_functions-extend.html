@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.6 特殊类型的函数 · 拓展层：可还原与不可还原 | 离散数学课程资源库</title>
+    <meta name="description" content="第4章 特殊关系与函数 · 4.6 特殊类型的函数 · 拓展层：可还原与不可还原（恒等·反转可还原 / 常值·特征函数丢信息）。判断一种变换能不能由结果还原。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/6%E7%89%B9%E6%AE%8A%E7%B1%BB%E5%9E%8B%E7%9A%84%E5%87%BD%E6%95%B0/special_functions-extend.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="4.6 特殊类型的函数 · 拓展层：可还原与不可还原 | 离散数学课程资源库">
+    <meta property="og:description" content="第4章 特殊关系与函数 · 4.6 特殊类型的函数 · 拓展层：可还原与不可还原（恒等·反转可还原 / 常值·特征函数丢信息）。判断一种变换能不能由结果还原。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/6%E7%89%B9%E6%AE%8A%E7%B1%BB%E5%9E%8B%E7%9A%84%E5%87%BD%E6%95%B0/special_functions-extend.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.6 特殊类型的函数 · 拓展层：可还原与不可还原 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第4章 特殊关系与函数 · 4.6 特殊类型的函数 · 拓展层：可还原与不可还原（恒等·反转可还原 / 常值·特征函数丢信息）。判断一种变换能不能由结果还原。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent-red:#B8321A; --accent-gold:#FFB400; --text-primary:#2C1810; --text-secondary:#6B4A38; --paper:#FFF8F1; --line:rgba(214,59,29,.18); --shadow-sm:0 2px 10px rgba(214,59,29,.12); --shadow-md:0 10px 28px rgba(214,59,29,.18); --font-title:'Ma Shan Zheng', 'Noto Serif SC', cursive; --font-family:'Noto Serif SC','Microsoft YaHei',serif; }
+        * { box-sizing: border-box; }
+        body.interactive-layer-page { margin:0; min-height:100vh; padding-bottom:72px; font-family:var(--font-family); color:var(--text-primary); background: radial-gradient(circle at top left, #fff8ea 0, #fff 44%, #f1f6ff 100%); overflow:hidden; }
+        .home-link { position:fixed; top:14px; left:14px; z-index:9999; display:flex; align-items:center; gap:6px; background:rgba(30,30,40,.82); color:#fff; padding:7px 14px 7px 10px; border-radius:20px; font-size:13px; text-decoration:none; backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.15); box-shadow:0 2px 12px rgba(0,0,0,.35); }
+        .app-container { width:min(94vw,1420px); height:calc(100vh - 166px); min-height:640px; margin:74px auto 0; display:flex; border:1px solid rgba(214,59,29,.18); border-radius:22px; overflow:hidden; background:rgba(255,255,255,.68); box-shadow:0 18px 54px rgba(214,59,29,.14); }
+        .sidebar { width:352px; flex:0 0 352px; padding:24px; overflow:auto; background:linear-gradient(180deg, rgba(255,248,241,.92), rgba(255,238,230,.72)); border-right:1px solid rgba(214,59,29,.16); }
+        .window-controls { display:flex; gap:8px; margin-bottom:18px; }
+        .dot { width:12px; height:12px; border-radius:50%; display:block; }
+        .red { background:#ff5f57; } .yellow { background:#ffbd2e; } .green { background:#28c840; }
+        .sidebar h1 { font-family:var(--font-title); color:var(--accent-red); font-size:2.05rem; line-height:1.12; font-weight:400; margin:0 0 8px; }
+        .subtitle { margin:0 0 12px; color:var(--text-secondary); font-size:.9rem; line-height:1.5; }
+        .layer-badge { display:inline-flex; width:fit-content; padding:5px 12px; border-radius:999px; background:rgba(255,180,0,.18); border:1px solid rgba(214,59,29,.2); color:var(--accent-red); font-weight:800; font-size:.78rem; }
+        .controls-wrapper { margin-top:18px; display:grid; gap:14px; }
+        .control-group label { display:block; color:var(--text-secondary); font-size:.84rem; font-weight:800; margin-bottom:8px; }
+        .apple-select, .apple-input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(214,59,29,.22); background:rgba(255,255,255,.88); color:var(--text-primary); font-family:var(--font-family); font-size:.9rem; box-shadow:var(--shadow-sm); margin-bottom:8px; }
+        input[type=range] { width:100%; accent-color:var(--accent-red); }
+        .slider-container { display:grid; gap:4px; margin:8px 0; }
+        .slider-label { color:var(--text-secondary); font-size:.82rem; }
+        .info-panel, .result-panel, .value-panel { background:rgba(255,255,255,.76); border:1px solid rgba(214,59,29,.16); border-radius:14px; padding:13px 15px; box-shadow:var(--shadow-sm); }
+        .info-panel h3, .value-panel h3 { margin:0 0 7px; color:var(--accent-red); font-size:1rem; }
+        .info-panel p, .value-panel p { margin:0; color:var(--text-primary); font-size:.84rem; line-height:1.6; }
+        .value-panel { background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.13)); }
+        .value-dims { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+        .value-dims span { padding:3px 8px; border-radius:999px; color:#b8321a; background:rgba(255,255,255,.72); border:1px solid rgba(214,59,29,.16); font-size:.74rem; font-weight:800; }
+        .value-quote { margin-top:9px; padding-left:10px; border-left:3px solid var(--accent-red); color:var(--text-secondary); font-size:.78rem; line-height:1.5; }
+        .result-panel { min-height:124px; }
+        .formula-display { color:var(--accent-red); font-weight:800; line-height:1.45; word-break:break-word; }
+        .result-display { margin-top:8px; display:grid; gap:4px; }
+        .result-label { font-size:.78rem; color:var(--text-secondary); }
+        .result-value { color:var(--accent-red); font-size:1.14rem; font-weight:900; }
+        .political-text, .value-inline { display:block; margin-top:8px; color:var(--text-secondary); font-size:.81rem; line-height:1.55; }
+        .value-inline { padding:7px 9px; border-radius:10px; background:rgba(255,180,0,.13); border:1px solid rgba(214,59,29,.14); color:var(--text-primary); }
+        .visualizer-stage { flex:1; min-width:0; padding:32px; overflow:hidden; }
+        .glass-pane { height:100%; background:rgba(255,255,255,.72); border-radius:18px; padding:32px; overflow:auto; box-shadow:inset 0 0 40px rgba(255,255,255,.8); }
+        .stage-header { text-align:center; margin-bottom:14px; }
+        .stage-header h2 { margin:0 0 7px; font-family:var(--font-title); color:var(--accent-red); font-size:2rem; font-weight:400; }
+        .stage-header p { margin:0 auto; max-width:780px; color:var(--text-secondary); font-size:.95rem; line-height:1.6; }
+        .mission-card { position:relative; overflow:hidden; display:grid; grid-template-columns:1fr minmax(128px, 190px); gap:14px; align-items:center; padding:13px 15px; border-radius:16px; background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.16), rgba(39,201,63,.08)); border:1px solid rgba(214,59,29,.18); box-shadow:var(--shadow-sm); margin-bottom:12px; }
+        .mission-card::before { content:""; position:absolute; inset:-60% auto auto -20%; width:46%; height:220%; background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform:rotate(18deg); animation:sweepLight 4.8s ease-in-out infinite; }
+        .mission-title, .mission-text, .mission-value, .energy-meter { position:relative; }
+        .mission-title { color:var(--accent-red); font-weight:900; margin-bottom:4px; }
+        .mission-text { color:var(--text-primary); font-size:.9rem; line-height:1.5; }
+        .mission-value { margin-top:5px; color:#b8321a; font-size:.82rem; line-height:1.45; }
+        .energy-meter { display:grid; gap:6px; }
+        .energy-label { display:flex; justify-content:space-between; color:var(--text-secondary); font-size:.78rem; }
+        .energy-track { height:10px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .energy-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold), #27c93f); animation:breatheWidth 2.4s ease-in-out infinite; }
+        .visualization-area { display:flex; flex-direction:column; gap:12px; min-height:420px; }
+        .viz-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(84px,1fr)); gap:8px; width:100%; }
+        .card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px; width:100%; }
+        .viz-card, .viz-panel, .metric-card, .node-card { background:rgba(255,255,255,.8); border:1px solid rgba(214,59,29,.16); border-radius:14px; box-shadow:var(--shadow-sm); padding:13px 15px; transition:transform .18s, box-shadow .18s, border-color .18s; }
+        .viz-card:hover, .metric-card:hover, .node-card:hover, .matrix-cell:hover, .flow-node:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:rgba(214,59,29,.32); }
+        .viz-card strong, .metric-card strong, .node-card strong { color:var(--accent-red); }
+        .matrix { display:grid; gap:4px; align-self:center; width:min(100%, 560px); margin:auto; }
+        .matrix-cell { min-height:38px; display:grid; place-items:center; border-radius:8px; border:1px solid rgba(214,59,29,.14); background:rgba(255,255,255,.82); font-family:'JetBrains Mono', Consolas, monospace; font-weight:800; transition:.18s; }
+        .matrix-cell.head { background:var(--accent-red); color:#fff; }
+        .matrix-cell.hit { background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; }
+        .matrix-cell.soft { background:rgba(255,180,0,.18); color:#7a3d12; }
+        .network-svg { width:100%; min-height:280px; border-radius:18px; background:linear-gradient(135deg, rgba(255,255,255,.84), rgba(255,244,229,.72)); border:1px solid rgba(214,59,29,.16); box-shadow:var(--shadow-sm); }
+        .flow-row { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:10px; width:100%; }
+        .flow-node { min-width:132px; flex:1 1 132px; max-width:230px; padding:13px; border-radius:14px; text-align:center; background:linear-gradient(135deg, rgba(214,59,29,.08), rgba(255,180,0,.12)); border:1px solid rgba(214,59,29,.16); }
+        .flow-node b { display:block; color:var(--accent-red); margin-bottom:6px; }
+        .flow-node span { color:var(--text-secondary); font-size:.82rem; line-height:1.45; }
+        .pill { display:inline-flex; align-items:center; justify-content:center; margin:3px; padding:5px 10px; border-radius:999px; background:rgba(255,180,0,.18); color:#7a3d12; font-size:.78rem; font-weight:800; border:1px solid rgba(255,180,0,.22); }
+        .pill.hot { background:var(--accent-red); color:#fff; border-color:var(--accent-red); }
+        .pill.good { background:#27c93f; color:#fff; border-color:#1f9d55; }
+        .bar-wrap { display:grid; gap:8px; }
+        .bar-row { display:grid; grid-template-columns:104px 1fr 54px; gap:8px; align-items:center; color:var(--text-secondary); font-size:.86rem; }
+        .bar { height:26px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .bar span { display:block; height:100%; min-width:8px; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold)); }
+        .layer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:4px; }
+        .layer-link { display:inline-flex; align-items:center; justify-content:center; padding:8px 14px; border-radius:11px; text-decoration:none; background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; font-size:.85rem; font-weight:800; box-shadow:var(--shadow-sm); }
+        .layer-link.secondary { background:#fff; color:var(--accent-red); border:1px solid rgba(214,59,29,.3); }
+        .legend { margin-top:10px; color:var(--text-secondary); font-size:.84rem; line-height:1.6; }
+        .legend-title { color:var(--accent-red); font-weight:900; margin-bottom:6px; }
+        .sparkle { position:fixed; z-index:10000; pointer-events:none; width:9px; height:9px; border-radius:50%; background:var(--accent-gold); box-shadow:0 0 0 6px rgba(255,180,0,.18); animation:sparkFly .62s ease-out forwards; }
+        @keyframes sweepLight { 0%,46% { left:-40%; opacity:0; } 58% { opacity:1; } 100% { left:130%; opacity:0; } }
+        @keyframes breatheWidth { 0%,100% { filter:saturate(1); } 50% { filter:saturate(1.35) brightness(1.05); } }
+        @keyframes sparkFly { from { transform:translate(-50%,-50%) scale(1); opacity:1; } to { transform:translate(-50%,-88px) scale(.2); opacity:0; } }
+        @media (max-width:900px) { body.interactive-layer-page { overflow:auto; } .app-container { height:auto; flex-direction:column; margin:66px auto 96px; } .sidebar { width:100%; flex:auto; } .visualizer-stage { min-height:620px; padding:16px; } .mission-card { grid-template-columns:1fr; } }
+    </style>
+    <link rel="stylesheet" href="../case_ui.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body class="interactive-layer-page">
+    <a class="home-link" href="../../index.html">首页</a>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                <h1>红色数理 <span class="highlight">拓展层</span></h1>
+                <p class="subtitle">特殊函数图鉴 · 只看变换后的结果，能不能还原出原来的记录。</p>
+                <span class="layer-badge">高天花板 · 强迁移</span>
+            </div>
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>价值映射（与进阶层一致）</label>
+                    <div class="value-panel">
+                        <h3>发展的律动 · 稳中求进</h3>
+                        <p>单调函数刻画『持续向上、稳中求进』的发展律动；特征函数以 0/1 明辨『是否归属』，体现旗帜鲜明、立场坚定。不同特殊函数各司其职，恰如发展要兼顾持续性与确定性，在律动中保持定力。</p>
+                        <div class="value-dims"><span>发展观念</span><span>稳中求进</span><span>立场坚定</span></div>
+                        <div class="value-quote">稳中求进、稳中向好——单调函数正是这种持续向上发展态势的数学画像。</div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>变换方式</label>
+                    <select id="specialMode" class="apple-select" aria-label="变换方式">
+                        <option value="identity">原样存档 I(x)=x</option>
+                        <option value="constant">全部记成同一类 c(x)=1</option>
+                        <option value="inverse">倒序编号 h(x)=n+1−x</option>
+                        <option value="indicator" selected>只记是否属于 A：χ_A(x)</option>
+                    </select>
+                    <div class="slider-container"><label class="slider-label" for="specialRange">记录条数 n：<span id="specialVal">6</span></label><input type="range" id="specialRange" min="4" max="8" value="6"></div>
+                </div>
+                <div class="control-group">
+                    <label>本层原理</label>
+                    <div class="info-panel">
+                        <h3>可还原与不可还原</h3>
+                        <p>还原就是把箭头反过来走。一个结果有两个来源时，只看结果就分不清。</p>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>即时结果</label>
+                    <div class="result-panel">
+                        <div class="formula-display"><span id="formulaText">等待互动</span></div>
+                        <div class="result-display"><span class="result-label">判定 / 结论</span><span class="result-value" id="resultValue">--</span></div>
+                        <p id="resultExtra" class="political-text"></p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="stage-header">
+                    <h2>变换与编码实验室</h2>
+                    <p>只看变换后的结果，能不能还原出原来的记录。</p>
+                </div>
+                <div class="visualization-area" id="vizArea"></div>
+                <div class="legend" id="legendPanel"></div>
+            </div>
+        </main>
+    </div>
+    <footer class="site-footer" style="
+        position: fixed; bottom: 0; left: 0; width: 100%;
+        background: transparent;
+        color: inherit; opacity: 0.72; padding: 15px 10px; text-align: center;
+        box-shadow: none; z-index: 9999;">
+        <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+            © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+            版权所有 ｜ 项目总负责人：谢鑫
+        </p>
+    </footer>
+    <script src="../relation_math.js"></script>
+    <script src="../case_ui.js"></script>
+    <script>
+    const PROFILE = { title: "变换与编码实验室", mission: "选一种变换，判断能不能由结果还原，再找出一个结果的全部来源。" };
+    const MID_PAGE = "special_functions.html";
+    const OTHER_PAGE = "special_functions-basic.html";
+    const OTHER_TEXT = "回基础层";
+    window.SECTION_META = {"layers": [{"name": "常函数与恒等函数", "concepts": "常函数 / I_A / 复合单位元", "task": "认识基础的特殊函数。", "page": "special_functions-basic.html"}, {"name": "单调与特征函数", "concepts": "保序 / χ_A 取值 0 或 1 / 周期", "task": "用特征函数刻画子集、用单调刻画保序。", "page": "special_functions.html"}, {"name": "可还原与不可还原", "concepts": "恒等·反转可还原 / 常值·特征函数丢信息", "task": "判断一种变换能不能由结果还原。", "page": "special_functions-extend.html"}], "chapter": "第4章 特殊关系与函数", "section": "4.6 特殊类型的函数", "title": "可还原与不可还原", "grounding": "本页主题：能不能由结果还原输入。恒等函数和倒序函数是双射，可以还原，倒序函数再用一次就回到原来。常函数和特征函数把不同的输入送到同一个值，不能还原。能还原每条记录，当且仅当函数是单射。", "steps": [{"name": "情境引入", "desc": "记录经过变换以后，只看结果还能不能还原？"}, {"name": "对象抽取", "desc": "把记录抽象为 {1，…，n}，把变换抽象为函数。"}, {"name": "结构建模", "desc": "能还原，要求不同的记录得到不同的结果，也就是单射。"}, {"name": "推理求解", "desc": "选一种变换，先判断能不能还原。"}, {"name": "程序验证", "desc": "找出一个结果的全部来源，核对来源是不是只有一个。"}, {"name": "迁移反思", "desc": "迁移到无损压缩、可逆加密、哈希与脱敏。"}], "ideology": {
+        "title": "发展的律动 · 稳中求进",
+        "text": "单调函数刻画『持续向上、稳中求进』的发展律动；特征函数以 0/1 明辨『是否归属』，体现旗帜鲜明、立场坚定。不同特殊函数各司其职，恰如发展要兼顾持续性与确定性，在律动中保持定力。",
+        "dims": [
+                "发展观念",
+                "稳中求进",
+                "立场坚定"
+        ],
+        "quote": "稳中求进、稳中向好——单调函数正是这种持续向上发展态势的数学画像。"
+}, "reflect": ["特征函数 χ_S 如何把『子集』变成『0-1 向量』？这与第2章幂集如何呼应？", "恒等函数为什么是函数复合下的『单位元』？", "单调函数复合后还单调吗？两个单调递减函数复合是增还是减？"], "transfer": ["可逆加密要求单射，才能唯一还原；哈希和脱敏故意不是单射，让人还原不了。", {"t": "特征编码", "d": "特征函数只记录是否属于 A，保留了分类信息，丢掉了是哪一个的信息。"}],
+"uid": "4.6"};
+    const { $, ask, arrows, table, page } = CaseUI, M = RelationMath;
+    const ui = page(PROFILE, { mid: MID_PAGE, other: OTHER_PAGE, otherText: OTHER_TEXT });
+    const VIEWS = {
+      identity: { formula: 'I(x) = x', of: x => x },
+      constant: { formula: 'c(x) = 1', of: () => 1 },
+      inverse: { formula: 'h(x) = n+1−x', of: (x, n) => n + 1 - x },
+      indicator: { formula: 'χ_A(x)：x ∈ A 取 1，x ∉ A 取 0', of: x => x % 2 ? 0 : 1 }
+    };
+    /** 当前选择的函数。定义域是 {1, …, n}；特征函数的陪域是 {0, 1}，A 是其中的偶数，其余函数的陪域与定义域相同。 */
+    function current() {
+      const n = Number($('specialRange').value), mode = $('specialMode').value, X = Array.from({ length: n }, (_, i) => i + 1);
+      $('specialVal').textContent = n;
+      const Y = mode === 'indicator' ? [0, 1] : X, f = Object.fromEntries(X.map(x => [x, VIEWS[mode].of(x, n)]));
+      return { n, mode, X, Y, f, k: M.kind(f, X, Y), A: X.filter(x => x % 2 === 0), formula: VIEWS[mode].formula.replace('n+1', n + 1) };
+    }
+    const set = items => '{' + items.join('，') + '}';
+    const CASE = { identity: '原样存档', constant: '全部记成同一类', inverse: '倒序编号', indicator: '只记是否属于 A' };
+    function render() {
+      const { n, mode, X, Y, f, k, A, formula } = current(), result = f[2], sources = X.filter(x => f[x] === result);
+      const back = k.injective, all = set(X), options = [set([2]), set([n - 1]), set(A), all];
+      const how = { identity: '把结果原样取回就是输入。', inverse: `再做一次 ${n + 1} 减去它，就回到输入：${n + 1} − (${n + 1} − x) = x。`, constant: '每个输入的结果都是 1，只看结果，分不出是哪一个。', indicator: `结果只有 0 和 1，${k.collision ? `${k.collision.a} 和 ${k.collision.b} 的结果都是 ${k.collision.y}` : ''}，分不出是哪一个。` }[mode];
+      $('vizArea').innerHTML = ui.mission() + arrows([{ title: '原来的记录 x', items: X }, { title: '变换后的结果', items: Y }], [f], [CASE[mode]]) +
+        '<div id="questions" class="visualization-area"></div>' + ui.links();
+      ui.result(formula, '先判断能不能还原', `${CASE[mode]}：` + (mode === 'indicator' ? `A = ${set(A)}。` : `x 取 ${all}。`));
+      ui.legend('读图', ['箭头从原来的记录指向变换后的结果', '还原就是把箭头反过来走', '一个结果收到几支箭头，就有几个可能的来源']);
+      ask($('questions'), {
+        prompt: '1. 只看变换后的结果，总能还原出原来的记录吗？',
+        options: [['yes', '总能还原'], ['no', '不能']],
+        judge: id => ({ ok: (id === 'yes') === back, text: how }),
+        answered: () => ui.result(formula, back ? '可以还原' : '不能还原', how)
+      });
+      ask($('questions'), {
+        prompt: `2. 变换后的结果是 ${result}，原来的记录可能是哪些？`,
+        options: [...new Set(options)].map(v => [v, v]),
+        judge: id => ({ ok: id === set(sources), text: `指向 ${result} 的输入有 ${set(sources)}。` + (sources.length === 1 ? '来源只有一个，所以能还原。' : `来源有 ${sources.length} 个，只知道是其中之一。`) })
+      });
+      ask($('questions'), {
+        prompt: '3. 一种变换要能还原每一条记录，它必须是什么函数？',
+        options: [['one', '单射'], ['onto', '满射就够了'], ['any', '任何函数都行']],
+        judge: id => ({ ok: id === 'one', text: '两条不同的记录得到同一个结果，就再也分不开，所以必须是单射。要从陪域里每个结果都能还原，还要是满射，合起来就是双射，这时有逆函数。' })
+      });
+    }
+    ui.onChange(render);
+    render();
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+    <script>
+    (function () {
+      const symbolPattern = /I_A|χ_S|χ_A/;
+      const skipTags = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'SELECT', 'OPTION']);
+      function escapeHtml(text) {
+        return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      function symbolHtml(text) {
+        return escapeHtml(text)
+          .replace(/I_A/g, '<span class="math-symbol">I<sub>A</sub></span>')
+          .replace(/χ_S/g, '<span class="math-symbol">χ<sub>S</sub></span>')
+          .replace(/χ_A/g, '<span class="math-symbol">χ<sub>A</sub></span>');
+      }
+      function formatSymbols(root) {
+        const walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const parent = node.parentElement;
+            if (!parent || skipTags.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
+            return symbolPattern.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        const nodes = [];
+        let node;
+        while ((node = walker.nextNode())) nodes.push(node);
+        nodes.forEach(textNode => {
+          const span = document.createElement('span');
+          span.innerHTML = symbolHtml(textNode.nodeValue);
+          textNode.parentNode.replaceChild(span, textNode);
+        });
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        formatSymbols(document.body);
+        new MutationObserver(mutations => {
+          mutations.forEach(m => m.addedNodes.forEach(node => {
+            if (node.nodeType === Node.TEXT_NODE && symbolPattern.test(node.nodeValue)) formatSymbols(node.parentElement);
+            else if (node.nodeType === Node.ELEMENT_NODE) formatSymbols(node);
+          }));
+        }).observe(document.body, { childList: true, subtree: true });
+      });
+    })();
+    </script>
+</body>
+</html>

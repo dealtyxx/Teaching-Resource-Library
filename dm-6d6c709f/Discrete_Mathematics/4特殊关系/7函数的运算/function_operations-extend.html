@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.7 函数的运算 · 拓展层：处理次序与结果 | 离散数学课程资源库</title>
+    <meta name="description" content="第4章 特殊关系与函数 · 4.7 函数的运算 · 拓展层：处理次序与结果（f∘g 与 g∘f / 次序影响结果）。比较两种处理次序的结果。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/7%E5%87%BD%E6%95%B0%E7%9A%84%E8%BF%90%E7%AE%97/function_operations-extend.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="4.7 函数的运算 · 拓展层：处理次序与结果 | 离散数学课程资源库">
+    <meta property="og:description" content="第4章 特殊关系与函数 · 4.7 函数的运算 · 拓展层：处理次序与结果（f∘g 与 g∘f / 次序影响结果）。比较两种处理次序的结果。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/7%E5%87%BD%E6%95%B0%E7%9A%84%E8%BF%90%E7%AE%97/function_operations-extend.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.7 函数的运算 · 拓展层：处理次序与结果 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第4章 特殊关系与函数 · 4.7 函数的运算 · 拓展层：处理次序与结果（f∘g 与 g∘f / 次序影响结果）。比较两种处理次序的结果。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent-red:#B8321A; --accent-gold:#FFB400; --text-primary:#2C1810; --text-secondary:#6B4A38; --paper:#FFF8F1; --line:rgba(214,59,29,.18); --shadow-sm:0 2px 10px rgba(214,59,29,.12); --shadow-md:0 10px 28px rgba(214,59,29,.18); --font-title:'Ma Shan Zheng', 'Noto Serif SC', cursive; --font-family:'Noto Serif SC','Microsoft YaHei',serif; }
+        * { box-sizing: border-box; }
+        body.interactive-layer-page { margin:0; min-height:100vh; padding-bottom:72px; font-family:var(--font-family); color:var(--text-primary); background: radial-gradient(circle at top left, #fff8ea 0, #fff 44%, #f1f6ff 100%); overflow:hidden; }
+        .home-link { position:fixed; top:14px; left:14px; z-index:9999; display:flex; align-items:center; gap:6px; background:rgba(30,30,40,.82); color:#fff; padding:7px 14px 7px 10px; border-radius:20px; font-size:13px; text-decoration:none; backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.15); box-shadow:0 2px 12px rgba(0,0,0,.35); }
+        .app-container { width:min(94vw,1420px); height:calc(100vh - 166px); min-height:640px; margin:74px auto 0; display:flex; border:1px solid rgba(214,59,29,.18); border-radius:22px; overflow:hidden; background:rgba(255,255,255,.68); box-shadow:0 18px 54px rgba(214,59,29,.14); }
+        .sidebar { width:352px; flex:0 0 352px; padding:24px; overflow:auto; background:linear-gradient(180deg, rgba(255,248,241,.92), rgba(255,238,230,.72)); border-right:1px solid rgba(214,59,29,.16); }
+        .window-controls { display:flex; gap:8px; margin-bottom:18px; }
+        .dot { width:12px; height:12px; border-radius:50%; display:block; }
+        .red { background:#ff5f57; } .yellow { background:#ffbd2e; } .green { background:#28c840; }
+        .sidebar h1 { font-family:var(--font-title); color:var(--accent-red); font-size:2.05rem; line-height:1.12; font-weight:400; margin:0 0 8px; }
+        .subtitle { margin:0 0 12px; color:var(--text-secondary); font-size:.9rem; line-height:1.5; }
+        .layer-badge { display:inline-flex; width:fit-content; padding:5px 12px; border-radius:999px; background:rgba(255,180,0,.18); border:1px solid rgba(214,59,29,.2); color:var(--accent-red); font-weight:800; font-size:.78rem; }
+        .controls-wrapper { margin-top:18px; display:grid; gap:14px; }
+        .control-group label { display:block; color:var(--text-secondary); font-size:.84rem; font-weight:800; margin-bottom:8px; }
+        .apple-select, .apple-input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(214,59,29,.22); background:rgba(255,255,255,.88); color:var(--text-primary); font-family:var(--font-family); font-size:.9rem; box-shadow:var(--shadow-sm); margin-bottom:8px; }
+        input[type=range] { width:100%; accent-color:var(--accent-red); }
+        .slider-container { display:grid; gap:4px; margin:8px 0; }
+        .slider-label { color:var(--text-secondary); font-size:.82rem; }
+        .info-panel, .result-panel, .value-panel { background:rgba(255,255,255,.76); border:1px solid rgba(214,59,29,.16); border-radius:14px; padding:13px 15px; box-shadow:var(--shadow-sm); }
+        .info-panel h3, .value-panel h3 { margin:0 0 7px; color:var(--accent-red); font-size:1rem; }
+        .info-panel p, .value-panel p { margin:0; color:var(--text-primary); font-size:.84rem; line-height:1.6; }
+        .value-panel { background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.13)); }
+        .value-dims { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+        .value-dims span { padding:3px 8px; border-radius:999px; color:#b8321a; background:rgba(255,255,255,.72); border:1px solid rgba(214,59,29,.16); font-size:.74rem; font-weight:800; }
+        .value-quote { margin-top:9px; padding-left:10px; border-left:3px solid var(--accent-red); color:var(--text-secondary); font-size:.78rem; line-height:1.5; }
+        .result-panel { min-height:124px; }
+        .formula-display { color:var(--accent-red); font-weight:800; line-height:1.45; word-break:break-word; }
+        .result-display { margin-top:8px; display:grid; gap:4px; }
+        .result-label { font-size:.78rem; color:var(--text-secondary); }
+        .result-value { color:var(--accent-red); font-size:1.14rem; font-weight:900; }
+        .political-text, .value-inline { display:block; margin-top:8px; color:var(--text-secondary); font-size:.81rem; line-height:1.55; }
+        .value-inline { padding:7px 9px; border-radius:10px; background:rgba(255,180,0,.13); border:1px solid rgba(214,59,29,.14); color:var(--text-primary); }
+        .visualizer-stage { flex:1; min-width:0; padding:32px; overflow:hidden; }
+        .glass-pane { height:100%; background:rgba(255,255,255,.72); border-radius:18px; padding:32px; overflow:auto; box-shadow:inset 0 0 40px rgba(255,255,255,.8); }
+        .stage-header { text-align:center; margin-bottom:14px; }
+        .stage-header h2 { margin:0 0 7px; font-family:var(--font-title); color:var(--accent-red); font-size:2rem; font-weight:400; }
+        .stage-header p { margin:0 auto; max-width:780px; color:var(--text-secondary); font-size:.95rem; line-height:1.6; }
+        .mission-card { position:relative; overflow:hidden; display:grid; grid-template-columns:1fr minmax(128px, 190px); gap:14px; align-items:center; padding:13px 15px; border-radius:16px; background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.16), rgba(39,201,63,.08)); border:1px solid rgba(214,59,29,.18); box-shadow:var(--shadow-sm); margin-bottom:12px; }
+        .mission-card::before { content:""; position:absolute; inset:-60% auto auto -20%; width:46%; height:220%; background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform:rotate(18deg); animation:sweepLight 4.8s ease-in-out infinite; }
+        .mission-title, .mission-text, .mission-value, .energy-meter { position:relative; }
+        .mission-title { color:var(--accent-red); font-weight:900; margin-bottom:4px; }
+        .mission-text { color:var(--text-primary); font-size:.9rem; line-height:1.5; }
+        .mission-value { margin-top:5px; color:#b8321a; font-size:.82rem; line-height:1.45; }
+        .energy-meter { display:grid; gap:6px; }
+        .energy-label { display:flex; justify-content:space-between; color:var(--text-secondary); font-size:.78rem; }
+        .energy-track { height:10px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .energy-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold), #27c93f); animation:breatheWidth 2.4s ease-in-out infinite; }
+        .visualization-area { display:flex; flex-direction:column; gap:12px; min-height:420px; }
+        .viz-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(84px,1fr)); gap:8px; width:100%; }
+        .card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px; width:100%; }
+        .viz-card, .viz-panel, .metric-card, .node-card { background:rgba(255,255,255,.8); border:1px solid rgba(214,59,29,.16); border-radius:14px; box-shadow:var(--shadow-sm); padding:13px 15px; transition:transform .18s, box-shadow .18s, border-color .18s; }
+        .viz-card:hover, .metric-card:hover, .node-card:hover, .matrix-cell:hover, .flow-node:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:rgba(214,59,29,.32); }
+        .viz-card strong, .metric-card strong, .node-card strong { color:var(--accent-red); }
+        .matrix { display:grid; gap:4px; align-self:center; width:min(100%, 560px); margin:auto; }
+        .matrix-cell { min-height:38px; display:grid; place-items:center; border-radius:8px; border:1px solid rgba(214,59,29,.14); background:rgba(255,255,255,.82); font-family:'JetBrains Mono', Consolas, monospace; font-weight:800; transition:.18s; }
+        .matrix-cell.head { background:var(--accent-red); color:#fff; }
+        .matrix-cell.hit { background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; }
+        .matrix-cell.soft { background:rgba(255,180,0,.18); color:#7a3d12; }
+        .network-svg { width:100%; min-height:280px; border-radius:18px; background:linear-gradient(135deg, rgba(255,255,255,.84), rgba(255,244,229,.72)); border:1px solid rgba(214,59,29,.16); box-shadow:var(--shadow-sm); }
+        .flow-row { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:10px; width:100%; }
+        .flow-node { min-width:132px; flex:1 1 132px; max-width:230px; padding:13px; border-radius:14px; text-align:center; background:linear-gradient(135deg, rgba(214,59,29,.08), rgba(255,180,0,.12)); border:1px solid rgba(214,59,29,.16); }
+        .flow-node b { display:block; color:var(--accent-red); margin-bottom:6px; }
+        .flow-node span { color:var(--text-secondary); font-size:.82rem; line-height:1.45; }
+        .pill { display:inline-flex; align-items:center; justify-content:center; margin:3px; padding:5px 10px; border-radius:999px; background:rgba(255,180,0,.18); color:#7a3d12; font-size:.78rem; font-weight:800; border:1px solid rgba(255,180,0,.22); }
+        .pill.hot { background:var(--accent-red); color:#fff; border-color:var(--accent-red); }
+        .pill.good { background:#27c93f; color:#fff; border-color:#1f9d55; }
+        .bar-wrap { display:grid; gap:8px; }
+        .bar-row { display:grid; grid-template-columns:104px 1fr 54px; gap:8px; align-items:center; color:var(--text-secondary); font-size:.86rem; }
+        .bar { height:26px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .bar span { display:block; height:100%; min-width:8px; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold)); }
+        .layer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:4px; }
+        .layer-link { display:inline-flex; align-items:center; justify-content:center; padding:8px 14px; border-radius:11px; text-decoration:none; background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; font-size:.85rem; font-weight:800; box-shadow:var(--shadow-sm); }
+        .layer-link.secondary { background:#fff; color:var(--accent-red); border:1px solid rgba(214,59,29,.3); }
+        .legend { margin-top:10px; color:var(--text-secondary); font-size:.84rem; line-height:1.6; }
+        .legend-title { color:var(--accent-red); font-weight:900; margin-bottom:6px; }
+        .sparkle { position:fixed; z-index:10000; pointer-events:none; width:9px; height:9px; border-radius:50%; background:var(--accent-gold); box-shadow:0 0 0 6px rgba(255,180,0,.18); animation:sparkFly .62s ease-out forwards; }
+        @keyframes sweepLight { 0%,46% { left:-40%; opacity:0; } 58% { opacity:1; } 100% { left:130%; opacity:0; } }
+        @keyframes breatheWidth { 0%,100% { filter:saturate(1); } 50% { filter:saturate(1.35) brightness(1.05); } }
+        @keyframes sparkFly { from { transform:translate(-50%,-50%) scale(1); opacity:1; } to { transform:translate(-50%,-88px) scale(.2); opacity:0; } }
+        @media (max-width:900px) { body.interactive-layer-page { overflow:auto; } .app-container { height:auto; flex-direction:column; margin:66px auto 96px; } .sidebar { width:100%; flex:auto; } .visualizer-stage { min-height:620px; padding:16px; } .mission-card { grid-template-columns:1fr; } }
+    </style>
+    <link rel="stylesheet" href="../case_ui.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body class="interactive-layer-page">
+    <a class="home-link" href="../../index.html">首页</a>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                <h1>红色数理 <span class="highlight">拓展层</span></h1>
+                <p class="subtitle">函数复合流水线 · 同样两步处理，换个次序，结果常常不同。</p>
+                <span class="layer-badge">高天花板 · 强迁移</span>
+            </div>
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>价值映射（与进阶层一致）</label>
+                    <div class="value-panel">
+                        <h3>奋斗的轨迹 · 环环相扣</h3>
+                        <p>函数复合把一道道工序环环相扣串成完整流程，体现系统协同、链条思维；逆函数则诠释了『有作用必可追溯、有结果必能问责』。奋斗的轨迹由无数环节复合而成，唯有每一环可靠，全局才能行稳致远。</p>
+                        <div class="value-dims"><span>系统观念</span><span>协同观念</span><span>责任担当</span></div>
+                        <div class="value-quote">积跬步以至千里——复合函数正是把一个个环节累积成完整轨迹的数学表达。</div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>两步处理</label>
+                    <select id="fMode" class="apple-select" aria-label="函数 f">
+                        <option value="double" selected>f(x)=2x</option>
+                        <option value="plus3">f(x)=x+3</option>
+                        <option value="mod5">f(x)=x mod 5</option>
+                    </select>
+                    <select id="gMode" class="apple-select" aria-label="函数 g">
+                        <option value="plus1" selected>g(x)=x+1</option>
+                        <option value="square">g(x)=x²</option>
+                        <option value="clip">g(x)=min(x,6)</option>
+                    </select>
+                    <div class="slider-container"><label class="slider-label" for="xRange">输入 x：<span id="xVal">3</span></label><input type="range" id="xRange" min="0" max="9" value="3"></div>
+                </div>
+                <div class="control-group">
+                    <label>本层原理</label>
+                    <div class="info-panel">
+                        <h3>两种次序</h3>
+                        <p>f∘g 先用 g 再用 f，g∘f 先用 f 再用 g。两个函数相等，要求每个输入的结果都相同。</p>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>即时结果</label>
+                    <div class="result-panel">
+                        <div class="formula-display"><span id="formulaText">等待互动</span></div>
+                        <div class="result-display"><span class="result-label">判定 / 结论</span><span class="result-value" id="resultValue">--</span></div>
+                        <p id="resultExtra" class="political-text"></p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="stage-header">
+                    <h2>处理次序对照</h2>
+                    <p>同样两步处理，换个次序，结果常常不同。</p>
+                </div>
+                <div class="visualization-area" id="vizArea"></div>
+                <div class="legend" id="legendPanel"></div>
+            </div>
+        </main>
+    </div>
+    <footer class="site-footer" style="
+        position: fixed; bottom: 0; left: 0; width: 100%;
+        background: transparent;
+        color: inherit; opacity: 0.72; padding: 15px 10px; text-align: center;
+        box-shadow: none; z-index: 9999;">
+        <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+            © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+            版权所有 ｜ 项目总负责人：谢鑫
+        </p>
+    </footer>
+    <script src="../relation_math.js"></script>
+    <script src="../case_ui.js"></script>
+    <script>
+    const PROFILE = { title: "处理次序对照", mission: "选两步处理，比较 f∘g 与 g∘f，判断它们是不是同一个函数。" };
+    const MID_PAGE = "function_operations.html";
+    const OTHER_PAGE = "function_operations-basic.html";
+    const OTHER_TEXT = "回基础层";
+    window.SECTION_META = {"layers": [{"name": "函数复合", "concepts": "(g∘f)(x)=g(f(x)) / 流程串联", "task": "把多道工序表示为复合。", "page": "function_operations-basic.html"}, {"name": "逆函数", "concepts": "双射才可逆 / f⁻¹(y)=x ⇔ f(x)=y", "task": "由结果查回来源，说出什么时候有逆函数。", "page": "function_operations.html"}, {"name": "处理次序与结果", "concepts": "f∘g 与 g∘f / 次序影响结果", "task": "比较两种处理次序的结果。", "page": "function_operations-extend.html"}], "chapter": "第4章 特殊关系与函数", "section": "4.7 函数的运算", "title": "处理次序与结果", "grounding": "本页主题：复合的次序。定义域取 0 到 9，比较 f∘g 与 g∘f。只要有一个输入的结果不同，就是两个不同的函数。多数组合次序会影响结果；f(x)=x+3 与 g(x)=x+1 可以交换。", "steps": [{"name": "情境引入", "desc": "同样两步处理，先做哪一步要紧吗？"}, {"name": "对象抽取", "desc": "把两步处理抽象为函数 f 和 g。"}, {"name": "结构建模", "desc": "f∘g 先 g 后 f，g∘f 先 f 后 g。"}, {"name": "推理求解", "desc": "选两个函数，先猜两种次序的结果是否处处相同。"}, {"name": "程序验证", "desc": "对照表格逐行核对，找出第一个不同的输入。"}, {"name": "迁移反思", "desc": "迁移到数据清洗的步骤、图像处理和加解密的次序。"}], "ideology": {
+        "title": "奋斗的轨迹 · 环环相扣",
+        "text": "函数复合把一道道工序环环相扣串成完整流程，体现系统协同、链条思维；逆函数则诠释了『有作用必可追溯、有结果必能问责』。奋斗的轨迹由无数环节复合而成，唯有每一环可靠，全局才能行稳致远。",
+        "dims": [
+                "系统观念",
+                "协同观念",
+                "责任担当"
+        ],
+        "quote": "积跬步以至千里——复合函数正是把一个个环节累积成完整轨迹的数学表达。"
+}, "reflect": ["为什么 (g∘f)⁻¹=f⁻¹∘g⁻¹（顺序反转）？用『先穿袜后穿鞋，脱时先脱鞋』理解。", "函数复合满足结合律但不满足交换律——g∘f 与 f∘g 一般不同，请举例。", "只有双射才有逆函数，这对加密/解密的可还原性意味着什么？"], "transfer": ["函数式编程把程序写成函数复合的管道；可逆计算要求每步双射以节能。", {"t": "加解密链", "d": "多层加密是函数复合，解密须按逆序复合各层逆函数——为什么？"}],
+"uid": "4.7"};
+    const { $, ask, arrows, table, page } = CaseUI, M = RelationMath;
+    const ui = page(PROFILE, { mid: MID_PAGE, other: OTHER_PAGE, otherText: OTHER_TEXT });
+    const RULES = { double: ['2x', x => 2 * x], plus3: ['x+3', x => x + 3], mod5: ['x mod 5', x => x % 5], plus1: ['x+1', x => x + 1], square: ['x²', x => x * x], clip: ['min(x,6)', x => Math.min(x, 6)] };
+    const INPUTS = Array.from({ length: 10 }, (_, i) => i);
+    function render() {
+      const x = Number($('xRange').value), [fText, f] = RULES[$('fMode').value], [gText, g] = RULES[$('gMode').value];
+      $('xVal').textContent = x;
+      const first = t => f(g(t)), second = t => g(f(t)), differ = INPUTS.filter(t => first(t) !== second(t)), equal = INPUTS.filter(t => first(t) === second(t));
+      const show = t => `x=${t} 时，先 g 后 f 得 f(g(${t}))=${first(t)}，先 f 后 g 得 g(f(${t}))=${second(t)}`;
+      $('vizArea').innerHTML = ui.mission() + table(['输入 x', 'g(x)', 'f(g(x))', 'f(x)', 'g(f(x))'], INPUTS.map(t => [t === x ? `▶ ${t}` : t, g(t), first(t), f(t), second(t)]), `f(x)=${fText}，g(x)=${gText}。中间两列先 g 后 f，右边两列先 f 后 g。`) +
+        '<div id="questions" class="visualization-area"></div>' + ui.links();
+      ui.result(`f(x)=${fText}，g(x)=${gText}`, '先比较两种次序', `${show(x)}。`);
+      ui.legend('读表', ['f∘g 表示先做 g，再做 f', 'g∘f 表示先做 f，再做 g', '▶ 是左边选定的输入']);
+      const verdict = differ.length ? `${show(differ[0])}，不同。只要有一个输入的结果不同，就是两个函数。` : '从 0 到 9，每个输入的两个结果都相同，在这个定义域上是同一个函数。多数时候换次序会改变结果，这两步恰好可以交换。';
+      ask($('questions'), {
+        prompt: '1. 定义域取 0 到 9，f∘g 和 g∘f 是同一个函数吗？',
+        options: [['same', '是同一个'], ['differ', '不是']],
+        judge: id => ({ ok: (id === 'differ') === differ.length > 0, text: verdict }),
+        answered: () => ui.result(`f(x)=${fText}，g(x)=${gText}`, differ.length ? '次序影响结果' : '这两步可以交换', verdict)
+      });
+      ask($('questions'), {
+        prompt: '2. 在某一个输入上两个结果相同，就能说两个函数相等吗？',
+        options: [['yes', '能'], ['no', '不能']],
+        judge: id => ({ ok: id === 'no', text: '函数相等要求对每个输入都相同。' + (differ.length && equal.length ? `这里 x=${equal[0]} 时相同，x=${differ[0]} 时就不同。` : differ.length ? '这里没有一个输入相同。' : '这里逐个核对了 0 到 9，才能下结论。') })
+      });
+    }
+    ui.onChange(render);
+    render();
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

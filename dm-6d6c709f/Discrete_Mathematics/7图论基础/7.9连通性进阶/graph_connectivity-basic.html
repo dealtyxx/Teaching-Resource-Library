@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7.9 连通性进阶 · 基础层：割点与桥 | 离散数学课程资源库</title>
+  <meta name="description" content="第7章 图论基础 · 7.9 连通性进阶 · 基础层：割点与桥（关节点 / 割边）。识别网络的关键脆弱点。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="theme-color" content="#D63B1D">
+  <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/7%E5%9B%BE%E8%AE%BA%E5%9F%BA%E7%A1%80/7.9%E8%BF%9E%E9%80%9A%E6%80%A7%E8%BF%9B%E9%98%B6/graph_connectivity-basic.html">
+  <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+  <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="7.9 连通性进阶 · 基础层：割点与桥 | 离散数学课程资源库">
+  <meta property="og:description" content="第7章 图论基础 · 7.9 连通性进阶 · 基础层：割点与桥（关节点 / 割边）。识别网络的关键脆弱点。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/7%E5%9B%BE%E8%AE%BA%E5%9F%BA%E7%A1%80/7.9%E8%BF%9E%E9%80%9A%E6%80%A7%E8%BF%9B%E9%98%B6/graph_connectivity-basic.html">
+  <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="7.9 连通性进阶 · 基础层：割点与桥 | 离散数学课程资源库">
+  <meta name="twitter:description" content="第7章 图论基础 · 7.9 连通性进阶 · 基础层：割点与桥（关节点 / 割边）。识别网络的关键脆弱点。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+
+:root {
+  --ink: #2c1810;
+  --muted: #6b4a38;
+  --paper: #fff8ec;
+  --card: rgba(255, 253, 246, 0.92);
+  --line: rgba(116, 55, 31, 0.18);
+  --red: #d63b1d;
+  --red-2: #de5b3d;
+  --gold: #c58a1f;
+  --green: #2f7d57;
+  --blue: #2f5f9f;
+  --shadow: 0 18px 50px rgba(69, 31, 15, 0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Noto Serif SC", "Microsoft YaHei", serif;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(222, 91, 61, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 8%, rgba(47, 95, 159, 0.14), transparent 26%),
+    linear-gradient(135deg, #fff7e6 0%, #f8ead3 45%, #f3dfc7 100%);
+  overflow: hidden;
+}
+.home-link {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(44, 24, 16, 0.82);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  backdrop-filter: blur(10px);
+}
+.app-container {
+  width: min(1440px, calc(100vw - 32px));
+  height: calc(100vh - 166px);
+  min-height: 640px;
+  margin: 74px auto 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 18px;
+}
+.side-panel,
+.glass-pane {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.side-panel {
+  border-radius: 8px;
+  padding: 20px;
+  overflow: auto;
+}
+.glass-pane {
+  border-radius: 8px;
+  padding: 18px;
+  overflow: auto;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 59, 29, 0.22);
+  color: var(--red);
+  background: rgba(214, 59, 29, 0.08);
+  font-size: 12px;
+  font-weight: 700;
+}
+h1 {
+  margin: 14px 0 8px;
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+.intro {
+  margin: 0 0 16px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.mission-card,
+.control-group,
+.value-panel,
+.result-card {
+  border-radius: 8px;
+  border: 1px solid rgba(116, 55, 31, 0.16);
+  background: rgba(255,255,255,0.66);
+}
+.mission-card {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.mission-card b { color: var(--red); }
+.mission-card span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.visual-badge {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgba(47,95,159,0.1);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+.value-panel {
+  padding: 14px;
+  margin: 14px 0;
+  border-left: 4px solid var(--red);
+}
+.value-panel h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: var(--red);
+}
+.value-panel p {
+  margin: 0;
+  line-height: 1.7;
+  color: #563c31;
+  font-size: 14px;
+}
+.dim-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.dim-list span {
+  border-radius: 999px;
+  background: rgba(197, 138, 31, 0.13);
+  color: #8a5d0b;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+#controls {
+  display: grid;
+  gap: 10px;
+}
+.control-group {
+  padding: 12px;
+}
+.control-group label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #4e362d;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.control-group small {
+  color: var(--muted);
+  font-weight: 400;
+}
+select,
+input[type="range"] {
+  width: 100%;
+}
+select {
+  min-height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.22);
+  background: #fffaf2;
+  color: var(--ink);
+  padding: 0 10px;
+  font: inherit;
+}
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--red);
+}
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.logic-board {
+  min-height: 360px;
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.16);
+  background:
+    linear-gradient(90deg, rgba(116,55,31,0.06) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(116,55,31,0.06) 1px, transparent 1px),
+    rgba(255,255,255,0.56);
+  background-size: 28px 28px;
+  padding: 18px;
+  overflow: hidden;
+}
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.node-card,
+.gate-card,
+.table-wrap,
+.proof-card,
+.meter-card {
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.18);
+  background: rgba(255,255,255,0.84);
+  padding: 14px;
+  box-shadow: 0 8px 22px rgba(69,31,15,0.08);
+}
+.node-card strong,
+.gate-card strong,
+.proof-card strong,
+.meter-card strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.truth-on { border-color: rgba(47,125,87,0.5); background: rgba(47,125,87,0.12); }
+.truth-off { border-color: rgba(214, 59, 29,0.4); background: rgba(214, 59, 29,0.09); }
+.truth-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  height: 34px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: #fff;
+  background: var(--green);
+}
+.truth-chip.false { background: var(--red); }
+.gate-symbol {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(214, 59, 29,0.12), rgba(47,95,159,0.13));
+  font-size: 42px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: var(--red);
+}
+.formula-line {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: #2c1810;
+}
+.stack {
+  display: grid;
+  gap: 10px;
+}
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.flow .node-card { min-height: 112px; }
+.arrow {
+  color: var(--gold);
+  font-weight: 800;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+}
+th, td {
+  border-bottom: 1px solid rgba(116,55,31,0.14);
+  padding: 8px 7px;
+  text-align: center;
+}
+th {
+  background: rgba(214, 59, 29,0.08);
+  color: var(--red);
+}
+tr.hot td { background: rgba(47,125,87,0.1); }
+tr.warn td { background: rgba(214, 59, 29,0.08); }
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pill {
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: #53362c;
+  background: rgba(197,138,31,0.14);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 700;
+}
+.result-card {
+  margin-top: 14px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 12px;
+  align-items: stretch;
+}
+#formulaText,
+#resultValue,
+#resultExtra {
+  border-radius: 8px;
+  padding: 12px;
+  background: rgba(255,250,242,0.86);
+  line-height: 1.7;
+}
+#formulaText {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: var(--blue);
+}
+#resultValue {
+  font-weight: 800;
+  color: var(--red);
+}
+#resultExtra {
+  grid-column: 1 / -1;
+  color: #5e4338;
+}
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  min-height: 72px;
+  padding: 14px 10px;
+  text-align: center;
+  color: inherit;
+    opacity: 0.72;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 920px) {
+  body { overflow: auto; }
+  .app-container {
+    width: min(100vw - 22px, 720px);
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    margin-bottom: 96px;
+  }
+  .side-panel, .glass-pane { max-height: none; }
+  .viz-grid, .flow, .result-card { grid-template-columns: 1fr; }
+  #resultExtra { grid-column: auto; }
+  .mission-card { grid-template-columns: 1fr; }
+}
+
+.logic-board {
+  display: grid;
+  grid-template-rows: 318px auto;
+  gap: 12px;
+  min-height: 0;
+}
+.graph-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border-radius: 8px;
+  display: block;
+  background:
+    linear-gradient(90deg, rgba(116,55,31,0.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(116,55,31,0.05) 1px, transparent 1px),
+    rgba(255,255,255,0.58);
+  background-size: 28px 28px;
+}
+#vizText {
+  display: grid;
+  gap: 8px;
+}
+.graph-summary {
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.16);
+  background: rgba(255,255,255,0.78);
+  padding: 12px;
+  color: #5e4338;
+  line-height: 1.65;
+}
+.matrix-grid {
+  display: inline-grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.82);
+  border: 1px solid rgba(116,55,31,0.18);
+}
+.matrix-cell {
+  min-width: 28px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  background: rgba(47,95,159,0.08);
+  color: #253447;
+  font-weight: 800;
+}
+.matrix-cell.hot {
+  background: rgba(214, 59, 29,0.14);
+  color: var(--red);
+}
+@media (max-width: 920px) {
+  .logic-board { grid-template-rows: 300px auto; }
+  .graph-canvas { min-height: 280px; }
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+}
+.side-panel > .eyebrow {
+  order: 1;
+  align-self: flex-start;
+  margin-bottom: 10px;
+}
+.side-panel > h1 {
+  order: 2;
+  margin: 0 0 8px;
+  font-family: "Ma Shan Zheng", "Noto Serif SC", cursive;
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: #d63b1d;
+  letter-spacing: 0;
+}
+.side-panel > h1 .highlight {
+  color: #ffb400;
+}
+.side-panel > .subtitle {
+  order: 3;
+  margin: 0 0 12px;
+  color: #6b4a38;
+  line-height: 1.6;
+}
+.side-panel > .intro { order: 4; }
+.side-panel > #dm-ideo-page,
+.side-panel > .value-panel { order: 5; }
+.side-panel > #controls { order: 6; }
+.side-panel > .result-card,
+.side-panel > .mission-card { order: 7; }
+
+body {
+  height: auto !important;
+  overflow: auto !important;
+  overflow-x: hidden !important;
+  padding-top: 50px !important;
+  display: block !important;
+}
+.app-container,
+.app-container[data-dm-side-shell] {
+  width: min(94vw, 1760px) !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  grid-template-columns: 360px minmax(0, 1fr) !important;
+  gap: 12px !important;
+  align-items: start;
+}
+.side-panel {
+  min-height: 0 !important;
+}
+.glass-pane {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+html body .app-container h1, html body .app-container .eyebrow { color: #b8321a !important; }
+html body .app-container h1 .highlight { color: #8a5d0b !important; }
+.logic-board { grid-template-rows: auto auto; }
+#graphSvg { height: clamp(300px, 46vh, 460px); min-height: 0; }
+@media (max-width: 600px) { #graphSvg { height: 240px; } }
+#graphSvg .net-edge { stroke: #2f5f9f; stroke-width: 4; }
+#graphSvg .net-edge.backup { stroke: #2f7d57; stroke-width: 6; }
+#graphSvg .net-edge.failed { stroke: #b8321a; stroke-width: 4; stroke-dasharray: 8 9; }
+#graphSvg .net-hit { stroke: transparent; stroke-width: 30; cursor: pointer; }
+#graphSvg .node-group { cursor: pointer; }
+#graphSvg .node-circle { fill: #2f7d57; stroke: #fff8ec; stroke-width: 4; }
+#graphSvg .part-1 .node-circle { fill: #2f5f9f; }
+#graphSvg .part-2 .node-circle { fill: #8a5d0b; }
+#graphSvg .failed .node-circle { fill: #fff; stroke: #b8321a; stroke-dasharray: 7 6; }
+#graphSvg .node-text { fill: #fff; font: 800 28px "JetBrains Mono", Consolas, monospace; text-anchor: middle; dominant-baseline: central; }
+#graphSvg .failed .node-text { fill: #b8321a; }
+#vizText .pill-row { margin: 8px 0 0; }
+#vizText .pill.bad { background: #b8321a; color: #fff; }
+#vizText .pill.good { background: #e3f0e8; color: #1f5f40; }
+.result-card .truth-chip { padding: 0 14px; }
+.result-card .truth-chip.false { background: #b8321a; }
+.next-part { min-height: 44px; border: 1px solid #b8321a; border-radius: 8px; background: #b8321a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+select:focus-visible, .next-part:focus-visible { outline: 3px solid #2f5f9f; outline-offset: 2px; }
+  </style>
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body>
+  <a class="home-link" href="../../index.html">← 返回课程主页</a>
+  <div class="app-container">
+    <aside class="side-panel">
+      <div class="eyebrow">基础层 · 第7章 图论基础</div>
+      <h1>红色数理 <span class="highlight">基础层</span></h1>
+                <p class="subtitle">割点桥梁识别器</p>
+      <p class="intro">删去一个顶点或一条边，观察连通分量数是否增加，找出全部割点与割边。</p>
+
+      <div class="value-panel">
+        <h3>防范风险 · 居安思危</h3>
+        <p>识别割点与桥，正是『守住关键、防范系统性风险』的底线思维——一个关键节点的失守可能危及全局。增强连通度、消除单点故障，体现统筹发展与安全、居安思危、补短板强弱项的治理智慧。</p>
+        <div class="dim-list"><span>底线思维</span><span>安全意识</span><span>系统观念</span></div>
+      </div>
+
+      <div id="controls"></div>
+    </aside>
+
+    <main class="glass-pane">
+      <section class="mission-card">
+        <span><b>互动任务：</b>逐个删去 7 个顶点和 8 条边，找出哪些是割点，哪些是割边。</span>
+        <div class="visual-badge">割点/割边 + 分量数变化</div>
+      </section>
+
+      <section class="logic-board" id="vizArea" data-layer="cut">
+        <svg id="graphSvg" class="graph-canvas" role="img" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="vizText" aria-live="polite"></div>
+      </section>
+
+      <section class="result-card">
+        <div id="formulaText">等待交互</div>
+        <div id="resultValue">等待判定</div>
+        <div id="resultExtra">识别割点与桥，正是『守住关键、防范系统性风险』的底线思维——一个关键节点的失守可能危及全局。增强连通度、消除单点故障，体现统筹发展与安全、居安思危、补短板强弱项的治理智慧。</div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>© 2025-2026 湖南信息学院 · 计算机科学与工程课程资源库建设团队</div>
+    <div>版权所有 · 项目总负责人：谢鑫</div>
+  </footer>
+
+  <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "割点与桥",
+                  "concepts": "关节点 / 割边",
+                  "task": "识别网络的关键脆弱点。",
+                  "page": "graph_connectivity-basic.html"
+            },
+            {
+                  "name": "连通度与扩大路径",
+                  "concepts": "κ≤λ≤δ / 强连通 / 极大路径",
+                  "task": "求点连通度和边连通度，用扩大路径法找极大路径。",
+                  "page": "graph_connectivity.html"
+            },
+            {
+                  "name": "鲁棒性与 N−1 准则",
+                  "concepts": "失效检查 / 备用边 / κ≥2",
+                  "task": "添加备用边，使任一顶点或任一条边失效后网络仍连通。",
+                  "page": "graph_connectivity-extend.html"
+            }
+      ],
+      "chapter": "第7章 图论基础",
+      "section": "7.9 连通性进阶",
+      "title": "连通性进阶与网络鲁棒性",
+      "grounding": "本节主题：点连通度 κ、边连通度 λ、割点（关节点）、桥（割边）；κ≤λ≤δ（最小度）。N−1 准则：任一顶点或任一条边失效后，余下的图仍连通；顶点数不少于 3 时，等价于图连通且没有割点，即 κ≥2，这时也没有割边。这些刻画网络的『脆弱点与瓶颈』，是鲁棒性分析的核心。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "网络中哪个节点/链路一旦失效就会『瘫痪全局』？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把『关键脆弱点』抽象为割点、桥、连通度。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用割点、割边和点/边连通度刻画鲁棒性与瓶颈。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "求割点、桥、连通度，逐个元件检查 N−1 准则。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "用本页交互识别割点与桥，模拟失效。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到电网、通信网和供应链的容错设计。"
+            }
+      ],
+      "ideology": {
+            "title": "防范风险 · 居安思危",
+            "text": "识别割点与桥，正是『守住关键、防范系统性风险』的底线思维——一个关键节点的失守可能危及全局。增强连通度、消除单点故障，体现统筹发展与安全、居安思危、补短板强弱项的治理智慧。",
+            "dims": [
+                  "底线思维",
+                  "安全意识",
+                  "系统观念"
+            ],
+            "quote": "图之于未萌，虑之于未有——识别割点与桥，正是把风险化解于未然的智慧。"
+      },
+      "reflect": [
+            "为什么点连通度 κ ≤ 边连通度 λ ≤ 最小度 δ？",
+            "割点与桥有什么区别？去掉它们分别对连通性造成什么后果？",
+            "两个三角形共用一个顶点：图中没有割边，为什么仍不满足 N−1 准则？"
+      ],
+      "transfer": [
+            "电网、通信网的『N-1 安全准则』正是要求去掉任一元件仍连通。",
+            {
+                  "t": "供应链韧性",
+                  "d": "把供应商、仓库和运输线路画成图：哪个元件失效会中断供应？添加哪条备用线路能满足 N−1 准则？"
+            }
+      ],
+      "uid": "7.9"
+};
+  </script>
+  <script src="connectivity-math.js"></script>
+  <script src="connectivity-layer.js"></script>
+  <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+  <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

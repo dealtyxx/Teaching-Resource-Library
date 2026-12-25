@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.13 探索宇宙边界的天文模拟案例 · 拓展层：位置数不完 | 离散数学课程资源库</title>
+    <meta name="description" content="第4章 特殊关系与函数 · 4.13 探索宇宙边界的天文模拟案例 · 拓展层：位置数不完（对角线论证 / 不可数 / 有限位小数可数）。造出一个不在表里的位置。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/13%E6%8E%A2%E7%B4%A2%E5%AE%87%E5%AE%99%E8%BE%B9%E7%95%8C%E7%9A%84%E5%A4%A9%E6%96%87%E6%A8%A1%E6%8B%9F%E6%A1%88%E4%BE%8B/universe_exploration-extend.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="4.13 探索宇宙边界的天文模拟案例 · 拓展层：位置数不完 | 离散数学课程资源库">
+    <meta property="og:description" content="第4章 特殊关系与函数 · 4.13 探索宇宙边界的天文模拟案例 · 拓展层：位置数不完（对角线论证 / 不可数 / 有限位小数可数）。造出一个不在表里的位置。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/13%E6%8E%A2%E7%B4%A2%E5%AE%87%E5%AE%99%E8%BE%B9%E7%95%8C%E7%9A%84%E5%A4%A9%E6%96%87%E6%A8%A1%E6%8B%9F%E6%A1%88%E4%BE%8B/universe_exploration-extend.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.13 探索宇宙边界的天文模拟案例 · 拓展层：位置数不完 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第4章 特殊关系与函数 · 4.13 探索宇宙边界的天文模拟案例 · 拓展层：位置数不完（对角线论证 / 不可数 / 有限位小数可数）。造出一个不在表里的位置。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent-red:#D63B1D; --accent-gold:#FFB400; --text-primary:#2C1810; --text-secondary:#6B4A38; --paper:#FFF8F1; --line:rgba(214,59,29,.18); --shadow-sm:0 2px 10px rgba(214,59,29,.12); --shadow-md:0 10px 28px rgba(214,59,29,.18); --font-title:'Ma Shan Zheng', 'Noto Serif SC', cursive; --font-family:'Noto Serif SC','Microsoft YaHei',serif; }
+        * { box-sizing: border-box; }
+        body.interactive-layer-page { margin:0; min-height:100vh; padding-bottom:72px; font-family:var(--font-family); color:var(--text-primary); background: radial-gradient(circle at top left, #fff8ea 0, #fff 44%, #f1f6ff 100%); overflow:hidden; }
+        .home-link { position:fixed; top:14px; left:14px; z-index:9999; display:flex; align-items:center; gap:6px; background:rgba(30,30,40,.82); color:#fff; padding:7px 14px 7px 10px; border-radius:20px; font-size:13px; text-decoration:none; backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.15); box-shadow:0 2px 12px rgba(0,0,0,.35); }
+        .app-container { width:min(94vw,1420px); height:calc(100vh - 166px); min-height:640px; margin:74px auto 0; display:flex; border:1px solid rgba(214,59,29,.18); border-radius:22px; overflow:hidden; background:rgba(255,255,255,.68); box-shadow:0 18px 54px rgba(214,59,29,.14); }
+        .sidebar { width:352px; flex:0 0 352px; padding:24px; overflow:auto; background:linear-gradient(180deg, rgba(255,248,241,.92), rgba(255,238,230,.72)); border-right:1px solid rgba(214,59,29,.16); }
+        .window-controls { display:flex; gap:8px; margin-bottom:18px; }
+        .dot { width:12px; height:12px; border-radius:50%; display:block; }
+        .red { background:#ff5f57; } .yellow { background:#ffbd2e; } .green { background:#28c840; }
+        .sidebar h1 { font-family:var(--font-title); color:var(--accent-red); font-size:2.05rem; line-height:1.12; font-weight:400; margin:0 0 8px; }
+        .subtitle { margin:0 0 12px; color:var(--text-secondary); font-size:.9rem; line-height:1.5; }
+        .layer-badge { display:inline-flex; width:fit-content; padding:5px 12px; border-radius:999px; background:rgba(255,180,0,.18); border:1px solid rgba(214,59,29,.2); color:var(--accent-red); font-weight:800; font-size:.78rem; }
+        .controls-wrapper { margin-top:18px; display:grid; gap:14px; }
+        .control-group label { display:block; color:var(--text-secondary); font-size:.84rem; font-weight:800; margin-bottom:8px; }
+        .apple-select, .apple-input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(214,59,29,.22); background:rgba(255,255,255,.88); color:var(--text-primary); font-family:var(--font-family); font-size:.9rem; box-shadow:var(--shadow-sm); margin-bottom:8px; }
+        input[type=range] { width:100%; accent-color:var(--accent-red); }
+        .slider-container { display:grid; gap:4px; margin:8px 0; }
+        .slider-label { color:var(--text-secondary); font-size:.82rem; }
+        .info-panel, .result-panel, .value-panel { background:rgba(255,255,255,.76); border:1px solid rgba(214,59,29,.16); border-radius:14px; padding:13px 15px; box-shadow:var(--shadow-sm); }
+        .info-panel h3, .value-panel h3 { margin:0 0 7px; color:var(--accent-red); font-size:1rem; }
+        .info-panel p, .value-panel p { margin:0; color:var(--text-primary); font-size:.84rem; line-height:1.6; }
+        .value-panel { background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.13)); }
+        .value-dims { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+        .value-dims span { padding:3px 8px; border-radius:999px; color:#b8321a; background:rgba(255,255,255,.72); border:1px solid rgba(214,59,29,.16); font-size:.74rem; font-weight:800; }
+        .value-quote { margin-top:9px; padding-left:10px; border-left:3px solid var(--accent-red); color:var(--text-secondary); font-size:.78rem; line-height:1.5; }
+        .result-panel { min-height:124px; }
+        .formula-display { color:var(--accent-red); font-weight:800; line-height:1.45; word-break:break-word; }
+        .result-display { margin-top:8px; display:grid; gap:4px; }
+        .result-label { font-size:.78rem; color:var(--text-secondary); }
+        .result-value { color:var(--accent-red); font-size:1.14rem; font-weight:900; }
+        .political-text, .value-inline { display:block; margin-top:8px; color:var(--text-secondary); font-size:.81rem; line-height:1.55; }
+        .value-inline { padding:7px 9px; border-radius:10px; background:rgba(255,180,0,.13); border:1px solid rgba(214,59,29,.14); color:var(--text-primary); }
+        .visualizer-stage { flex:1; min-width:0; padding:32px; overflow:hidden; }
+        .glass-pane { height:100%; background:rgba(255,255,255,.72); border-radius:18px; padding:32px; overflow:auto; box-shadow:inset 0 0 40px rgba(255,255,255,.8); }
+        .stage-header { text-align:center; margin-bottom:14px; }
+        .stage-header h2 { margin:0 0 7px; font-family:var(--font-title); color:var(--accent-red); font-size:2rem; font-weight:400; }
+        .stage-header p { margin:0 auto; max-width:780px; color:var(--text-secondary); font-size:.95rem; line-height:1.6; }
+        .mission-card { position:relative; overflow:hidden; display:grid; grid-template-columns:1fr minmax(128px, 190px); gap:14px; align-items:center; padding:13px 15px; border-radius:16px; background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.16), rgba(39,201,63,.08)); border:1px solid rgba(214,59,29,.18); box-shadow:var(--shadow-sm); margin-bottom:12px; }
+        .mission-card::before { content:""; position:absolute; inset:-60% auto auto -20%; width:46%; height:220%; background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform:rotate(18deg); animation:sweepLight 4.8s ease-in-out infinite; }
+        .mission-title, .mission-text, .mission-value, .energy-meter { position:relative; }
+        .mission-title { color:var(--accent-red); font-weight:900; margin-bottom:4px; }
+        .mission-text { color:var(--text-primary); font-size:.9rem; line-height:1.5; }
+        .mission-value { margin-top:5px; color:#b8321a; font-size:.82rem; line-height:1.45; }
+        .energy-meter { display:grid; gap:6px; }
+        .energy-label { display:flex; justify-content:space-between; color:var(--text-secondary); font-size:.78rem; }
+        .energy-track { height:10px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .energy-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold), #27c93f); animation:breatheWidth 2.4s ease-in-out infinite; }
+        .visualization-area { display:flex; flex-direction:column; gap:12px; min-height:420px; }
+        .viz-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(84px,1fr)); gap:8px; width:100%; }
+        .card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px; width:100%; }
+        .viz-card, .viz-panel, .metric-card, .node-card { background:rgba(255,255,255,.8); border:1px solid rgba(214,59,29,.16); border-radius:14px; box-shadow:var(--shadow-sm); padding:13px 15px; transition:transform .18s, box-shadow .18s, border-color .18s; }
+        .viz-card:hover, .metric-card:hover, .node-card:hover, .matrix-cell:hover, .flow-node:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:rgba(214,59,29,.32); }
+        .viz-card strong, .metric-card strong, .node-card strong { color:var(--accent-red); }
+        .matrix { display:grid; gap:4px; align-self:center; width:min(100%, 560px); margin:auto; }
+        .matrix-cell { min-height:38px; display:grid; place-items:center; border-radius:8px; border:1px solid rgba(214,59,29,.14); background:rgba(255,255,255,.82); font-family:'JetBrains Mono', Consolas, monospace; font-weight:800; transition:.18s; }
+        .matrix-cell.head { background:var(--accent-red); color:#fff; }
+        .matrix-cell.hit { background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; }
+        .matrix-cell.soft { background:rgba(255,180,0,.18); color:#7a3d12; }
+        .network-svg { width:100%; min-height:280px; border-radius:18px; background:linear-gradient(135deg, rgba(255,255,255,.84), rgba(255,244,229,.72)); border:1px solid rgba(214,59,29,.16); box-shadow:var(--shadow-sm); }
+        .flow-row { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:10px; width:100%; }
+        .flow-node { min-width:132px; flex:1 1 132px; max-width:230px; padding:13px; border-radius:14px; text-align:center; background:linear-gradient(135deg, rgba(214,59,29,.08), rgba(255,180,0,.12)); border:1px solid rgba(214,59,29,.16); }
+        .flow-node b { display:block; color:var(--accent-red); margin-bottom:6px; }
+        .flow-node span { color:var(--text-secondary); font-size:.82rem; line-height:1.45; }
+        .pill { display:inline-flex; align-items:center; justify-content:center; margin:3px; padding:5px 10px; border-radius:999px; background:rgba(255,180,0,.18); color:#7a3d12; font-size:.78rem; font-weight:800; border:1px solid rgba(255,180,0,.22); }
+        .pill.hot { background:var(--accent-red); color:#fff; border-color:var(--accent-red); }
+        .pill.good { background:#27c93f; color:#fff; border-color:#1f9d55; }
+        .bar-wrap { display:grid; gap:8px; }
+        .bar-row { display:grid; grid-template-columns:104px 1fr 54px; gap:8px; align-items:center; color:var(--text-secondary); font-size:.86rem; }
+        .bar { height:26px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .bar span { display:block; height:100%; min-width:8px; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold)); }
+        .layer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:4px; }
+        .layer-link { display:inline-flex; align-items:center; justify-content:center; padding:8px 14px; border-radius:11px; text-decoration:none; background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; font-size:.85rem; font-weight:800; box-shadow:var(--shadow-sm); }
+        .layer-link.secondary { background:#fff; color:var(--accent-red); border:1px solid rgba(214,59,29,.3); }
+        .legend { margin-top:10px; color:var(--text-secondary); font-size:.84rem; line-height:1.6; }
+        .legend-title { color:var(--accent-red); font-weight:900; margin-bottom:6px; }
+        .sparkle { position:fixed; z-index:10000; pointer-events:none; width:9px; height:9px; border-radius:50%; background:var(--accent-gold); box-shadow:0 0 0 6px rgba(255,180,0,.18); animation:sparkFly .62s ease-out forwards; }
+        @keyframes sweepLight { 0%,46% { left:-40%; opacity:0; } 58% { opacity:1; } 100% { left:130%; opacity:0; } }
+        @keyframes breatheWidth { 0%,100% { filter:saturate(1); } 50% { filter:saturate(1.35) brightness(1.05); } }
+        @keyframes sparkFly { from { transform:translate(-50%,-50%) scale(1); opacity:1; } to { transform:translate(-50%,-88px) scale(.2); opacity:0; } }
+        @media (max-width:900px) { body.interactive-layer-page { overflow:auto; } .app-container { height:auto; flex-direction:column; margin:66px auto 96px; } .sidebar { width:100%; flex:auto; } .visualizer-stage { min-height:620px; padding:16px; } .mission-card { grid-template-columns:1fr; } }
+    </style>
+    <link rel="stylesheet" href="../case_ui.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body class="interactive-layer-page">
+    <a class="home-link" href="../../index.html">首页</a>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                <h1>红色数理 <span class="highlight">拓展层</span></h1>
+                <p class="subtitle">宇宙尺度关系演示 · 用对角线论证说明：一段距离上的位置，多到排不成一队。</p>
+                <span class="layer-badge">高天花板 · 强迁移</span>
+            </div>
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>价值映射（与进阶层一致）</label>
+                    <div class="value-panel">
+                        <h3>探索无垠 · 自立自强</h3>
+                        <p>从『天问』到深空探测，中华民族对宇宙的求索从未止步。用无限与函数的数学理解宇宙模拟，既彰显仰望星空的科学精神，也激励青年勇攀科技高峰、把关键核心技术牢牢掌握在自己手中，为航天强国贡献力量。</p>
+                        <div class="value-dims"><span>科学精神</span><span>自立自强</span><span>探索创新</span></div>
+                        <div class="value-quote">可上九天揽月——探索宇宙无垠，靠的是一代代人把无限的好奇化为严谨的计算与自主的技术。</div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>怎样使用本页</label>
+                    <p class="case-note">先在表格下方逐位选择数字，造出新位置；再回答后面两个问题。</p>
+                </div>
+                <div class="control-group">
+                    <label>本层原理</label>
+                    <div class="info-panel">
+                        <h3>康托尔对角线论证</h3>
+                        <p>不管表怎样列，都能沿对角线造出一个与每一行都不同的数。所以 0 到 1 之间的实数不可数。</p>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>即时结果</label>
+                    <div class="result-panel">
+                        <div class="formula-display"><span id="formulaText">等待互动</span></div>
+                        <div class="result-display"><span class="result-label">判定 / 结论</span><span class="result-value" id="resultValue">--</span></div>
+                        <p id="resultExtra" class="political-text"></p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="stage-header">
+                    <h2>探索边界模拟舱</h2>
+                    <p>用对角线论证说明：一段距离上的位置，多到排不成一队。</p>
+                </div>
+                <div class="visualization-area" id="vizArea"></div>
+                <div class="legend" id="legendPanel"></div>
+            </div>
+        </main>
+    </div>
+    <footer class="site-footer" style="
+        position: fixed; bottom: 0; left: 0; width: 100%;
+        background: transparent;
+        color: inherit; opacity: 0.72; padding: 15px 10px; text-align: center;
+        box-shadow: none; z-index: 9999;">
+        <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+            © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+            版权所有 ｜ 项目总负责人：谢鑫
+        </p>
+    </footer>
+    <script src="../relation_math.js"></script>
+    <script src="../case_ui.js"></script>
+    <script>
+    const PROFILE = { title: "探索边界模拟舱", mission: "逐位选择数字，造出一个不在表里的位置，再判断把它添进去有没有用。" };
+    const MID_PAGE = "universe_exploration.html";
+    const OTHER_PAGE = "universe_exploration-basic.html";
+    const OTHER_TEXT = "回基础层";
+    window.SECTION_META = {"layers": [{"name": "天区编号=可数", "concepts": "ℤ×ℤ 与 ℕ 一一对应 / 一圈一圈编号", "task": "判断一种编号规则能不能轮到每个天区。", "page": "universe_exploration-basic.html"}, {"name": "有限观测与无限集合", "concepts": "真子集 / 有限与可数 / 模型假设", "task": "分清观测到的有限集合与假设中的无限集合。", "page": "universe_exploration.html"}, {"name": "位置数不完", "concepts": "对角线论证 / 不可数 / 有限位小数可数", "task": "造出一个不在表里的位置。", "page": "universe_exploration-extend.html"}], "chapter": "第4章 特殊关系与函数", "section": "4.13 探索宇宙边界的天文模拟案例", "title": "关系与函数应用 · 探索宇宙边界的天文模拟", "grounding": "本页主题：康托尔对角线论证（教材定理 4.3.2）。假设 0 到 1 之间的全部位置已经列成一张表，取新数的第 n 位与第 n 行的第 n 位不同，新数就与每一行都不同，矛盾，所以实数不可数。只用数字 1 到 8 可以避开一个数有两种小数写法的情形。有限位小数全体是可数的，计算机能写出的位置可数，模拟只能逼近。", "steps": [{"name": "情境引入", "desc": "0 到 1 光年之间的全部位置，能不能排成一张表？"}, {"name": "对象抽取", "desc": "把位置抽象为 0 到 1 之间的小数，把『排成表』抽象为与 ℕ 的双射。"}, {"name": "结构建模", "desc": "假设表已经列全，沿对角线造一个新数。"}, {"name": "推理求解", "desc": "逐位选择数字，让第 n 位与第 n 行的第 n 位不同。"}, {"name": "程序验证", "desc": "核对新数与每一行都不同，再判断把它添进表里有没有用。"}, {"name": "迁移反思", "desc": "迁移到不可计算的函数、浮点数的精度。"}], "ideology": {
+        "title": "探索无垠 · 自立自强",
+        "text": "从『天问』到深空探测，中华民族对宇宙的求索从未止步。用无限与函数的数学理解宇宙模拟，既彰显仰望星空的科学精神，也激励青年勇攀科技高峰、把关键核心技术牢牢掌握在自己手中，为航天强国贡献力量。",
+        "dims": [
+                "科学精神",
+                "自立自强",
+                "探索创新"
+        ],
+        "quote": "可上九天揽月——探索宇宙无垠，靠的是一代代人把无限的好奇化为严谨的计算与自主的技术。"
+}, "reflect": ["为什么只用数字 1 到 8？0.4999… 与 0.5 有什么关系？", "有限位小数全体可数，为什么对角线论证对它们不起作用？", "把新数添进表以后，能不能再造一个不在表里的数？"], "transfer": ["程序只有可数多个，实函数不可数，所以有的函数写不出程序。", {"t": "浮点数", "d": "计算机能表示的数只有有限多个，模拟连续的位置只能取近似值。"}],
+"uid": "4.13",
+"radar": true,
+"case": true};
+    const { $, ask, page } = CaseUI, M = RelationMath;
+    const ui = page(PROFILE, { mid: MID_PAGE, other: OTHER_PAGE, otherText: OTHER_TEXT });
+    const ROWS = ['314159', '271828', '414213', '577215', '618033', '693147'].map(r => [...r].map(Number)), N = ROWS.length;
+    const digits = ROWS.map((row, i) => row[i]);   // 开始时正好等于对角线，需要逐位改掉
+    function board(clashes) {
+      return '<div class="case-scroll"><table class="case-table"><caption>有人说，这张无限长的表已经列出 0 到 1 光年之间的全部位置。这里是前 6 行的前 6 位。</caption><thead><tr><th scope="col">行</th>' +
+        ROWS.map((_, i) => `<th scope="col">第 ${i + 1} 位</th>`).join('') + '</tr></thead><tbody>' + ROWS.map((row, i) => `<tr><th scope="row">${i + 1}：0.</th>` +
+          row.map((d, j) => `<td class="${i === j ? 'mark' : ''}${i === j && clashes.includes(i + 1) ? ' clash' : ''}">${d}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+    }
+    function render() {
+      $('vizArea').innerHTML = ui.mission() + '<div id="board"></div>' +
+        '<section class="case-ask"><h3>1. 造一个不在表里的位置：第 n 位要怎样选，才能和第 n 行不同？</h3><div class="case-digits" role="group" aria-label="新位置的前 6 位小数">' +
+        digits.map((d, i) => `<label>第 ${i + 1} 位<select data-digit="${i}">${[1, 2, 3, 4, 5, 6, 7, 8].map(v => `<option${v === d ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`).join('') +
+        '</div><p class="case-note">只用 1 到 8，避开 0.4999… = 0.5 这种一个数有两种写法的情形。</p><p class="case-reply" role="status" id="reply"></p></section><div id="questions" class="visualization-area"></div>' + ui.links();
+      document.querySelectorAll('[data-digit]').forEach(el => el.addEventListener('input', () => { digits[el.dataset.digit] = Number(el.value); check(); }));
+      ui.legend('读表', ['红底的数字在对角线上：第 n 行的第 n 位', '黑框表示新位置这一位还和对角线相同', '表可以一直往下列，做法对每一行都一样']);
+      check();
+      ask($('questions'), {
+        prompt: '2. 把这个新位置添进表里，表就完整了吗？',
+        options: [['yes', '完整了'], ['no', '还是不完整']],
+        judge: id => ({ ok: id === 'no', text: '对添过的新表再做一次同样的事，又得到一个不在新表里的位置。不管怎样列，总有漏掉的，所以 0 到 1 之间的实数排不成一队，是不可数的。' })
+      });
+      ask($('questions'), {
+        prompt: '3. 模拟程序只能写出有限位小数，位数不限。全部这样的小数能排成一队吗？',
+        options: [['yes', '能，它们可数'], ['no', '不能，它们也不可数']],
+        judge: id => ({ ok: id === 'yes', text: '先排一位小数，只有 10 个；再排两位小数，只有 100 个；这样按位数排下去，每个都在有限步内轮到。对角线的办法在这里不管用，因为造出的新数有无限多位，本来就不在这个集合里。所以程序能写出的位置可数，而全部位置不可数，模拟只能逼近。' })
+      });
+    }
+    function check() {
+      const clashes = M.diagonalClashes(ROWS, digits), done = !clashes.length, shown = '0.' + digits.join('') + '…';
+      $('board').innerHTML = board(clashes);
+      const text = done ? `${shown} 与第 1 行在第 1 位不同，与第 2 行在第 2 位不同，依次类推，与每一行都至少有一位不同，所以它不在表里。`
+        : `新位置的第 ${clashes.join('、')} 位还和同号的那一行相同，不能肯定它不是${clashes.length > 1 ? '那几行' : '那一行'}的数。把${clashes.length > 1 ? '这些位' : '这一位'}改成别的数字。`;
+      $('reply').className = 'case-reply ' + (done ? 'good' : 'bad');
+      $('reply').innerHTML = (done ? '<b>✓ 成功。</b>' : '<b>还没有完成。</b>') + text;
+      ui.result(`b = ${shown}`, done ? '不在表里' : '还可能在表里', done ? 'b 的第 n 位与第 n 行的第 n 位不同，对每个 n 都成立。' : '沿对角线逐位改动，每一位都要和同号的行不同。');
+    }
+    render();
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

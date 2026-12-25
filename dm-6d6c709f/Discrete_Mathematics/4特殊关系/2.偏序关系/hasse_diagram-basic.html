@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.2 偏序关系 · 基础层：偏序与哈斯图 | 离散数学课程资源库</title>
+    <meta name="description" content="第4章 特殊关系与函数 · 4.2 偏序关系 · 基础层：偏序与哈斯图（自反+反对称+传递 / 可比·不可比）。理解『部分可比』并画哈斯图。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/2.%E5%81%8F%E5%BA%8F%E5%85%B3%E7%B3%BB/hasse_diagram-basic.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="4.2 偏序关系 · 基础层：偏序与哈斯图 | 离散数学课程资源库">
+    <meta property="og:description" content="第4章 特殊关系与函数 · 4.2 偏序关系 · 基础层：偏序与哈斯图（自反+反对称+传递 / 可比·不可比）。理解『部分可比』并画哈斯图。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/2.%E5%81%8F%E5%BA%8F%E5%85%B3%E7%B3%BB/hasse_diagram-basic.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.2 偏序关系 · 基础层：偏序与哈斯图 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第4章 特殊关系与函数 · 4.2 偏序关系 · 基础层：偏序与哈斯图（自反+反对称+传递 / 可比·不可比）。理解『部分可比』并画哈斯图。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent-red:#D63B1D; --accent-gold:#FFB400; --text-primary:#2C1810; --text-secondary:#6B4A38; --paper:#FFF8F1; --line:rgba(214,59,29,.18); --shadow-sm:0 2px 10px rgba(214,59,29,.12); --shadow-md:0 10px 28px rgba(214,59,29,.18); --font-title:'Ma Shan Zheng', 'Noto Serif SC', cursive; --font-family:'Noto Serif SC','Microsoft YaHei',serif; }
+        * { box-sizing: border-box; }
+        body.interactive-layer-page { margin:0; min-height:100vh; padding-bottom:72px; font-family:var(--font-family); color:var(--text-primary); background: radial-gradient(circle at top left, #fff8ea 0, #fff 44%, #f1f6ff 100%); overflow:hidden; }
+        .home-link { position:fixed; top:14px; left:14px; z-index:9999; display:flex; align-items:center; gap:6px; background:rgba(30,30,40,.82); color:#fff; padding:7px 14px 7px 10px; border-radius:20px; font-size:13px; text-decoration:none; backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.15); box-shadow:0 2px 12px rgba(0,0,0,.35); }
+        .app-container { width:min(94vw,1420px); height:calc(100vh - 166px); min-height:640px; margin:74px auto 0; display:flex; border:1px solid rgba(214,59,29,.18); border-radius:22px; overflow:hidden; background:rgba(255,255,255,.68); box-shadow:0 18px 54px rgba(214,59,29,.14); }
+        .sidebar { width:352px; flex:0 0 352px; padding:24px; overflow:auto; background:linear-gradient(180deg, rgba(255,248,241,.92), rgba(255,238,230,.72)); border-right:1px solid rgba(214,59,29,.16); }
+        .window-controls { display:flex; gap:8px; margin-bottom:18px; }
+        .dot { width:12px; height:12px; border-radius:50%; display:block; }
+        .red { background:#ff5f57; } .yellow { background:#ffbd2e; } .green { background:#28c840; }
+        .sidebar h1 { font-family:var(--font-title); color:var(--accent-red); font-size:2.05rem; line-height:1.12; font-weight:400; margin:0 0 8px; }
+        .subtitle { margin:0 0 12px; color:var(--text-secondary); font-size:.9rem; line-height:1.5; }
+        .layer-badge { display:inline-flex; width:fit-content; padding:5px 12px; border-radius:999px; background:rgba(255,180,0,.18); border:1px solid rgba(214,59,29,.2); color:var(--accent-red); font-weight:800; font-size:.78rem; }
+        .controls-wrapper { margin-top:18px; display:grid; gap:14px; }
+        .control-group label { display:block; color:var(--text-secondary); font-size:.84rem; font-weight:800; margin-bottom:8px; }
+        .apple-select, .apple-input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(214,59,29,.22); background:rgba(255,255,255,.88); color:var(--text-primary); font-family:var(--font-family); font-size:.9rem; box-shadow:var(--shadow-sm); margin-bottom:8px; }
+        input[type=range] { width:100%; accent-color:var(--accent-red); }
+        .slider-container { display:grid; gap:4px; margin:8px 0; }
+        .slider-label { color:var(--text-secondary); font-size:.82rem; }
+        .info-panel, .result-panel, .value-panel { background:rgba(255,255,255,.76); border:1px solid rgba(214,59,29,.16); border-radius:14px; padding:13px 15px; box-shadow:var(--shadow-sm); }
+        .info-panel h3, .value-panel h3 { margin:0 0 7px; color:var(--accent-red); font-size:1rem; }
+        .info-panel p, .value-panel p { margin:0; color:var(--text-primary); font-size:.84rem; line-height:1.6; }
+        .value-panel { background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.13)); }
+        .value-dims { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+        .value-dims span { padding:3px 8px; border-radius:999px; color:#b8321a; background:rgba(255,255,255,.72); border:1px solid rgba(214,59,29,.16); font-size:.74rem; font-weight:800; }
+        .value-quote { margin-top:9px; padding-left:10px; border-left:3px solid var(--accent-red); color:var(--text-secondary); font-size:.78rem; line-height:1.5; }
+        .result-panel { min-height:124px; }
+        .formula-display { color:var(--accent-red); font-weight:800; line-height:1.45; word-break:break-word; }
+        .result-display { margin-top:8px; display:grid; gap:4px; }
+        .result-label { font-size:.78rem; color:var(--text-secondary); }
+        .result-value { color:var(--accent-red); font-size:1.14rem; font-weight:900; }
+        .political-text, .value-inline { display:block; margin-top:8px; color:var(--text-secondary); font-size:.81rem; line-height:1.55; }
+        .value-inline { padding:7px 9px; border-radius:10px; background:rgba(255,180,0,.13); border:1px solid rgba(214,59,29,.14); color:var(--text-primary); }
+        .visualizer-stage { flex:1; min-width:0; padding:32px; overflow:hidden; }
+        .glass-pane { height:100%; background:rgba(255,255,255,.72); border-radius:18px; padding:32px; overflow:auto; box-shadow:inset 0 0 40px rgba(255,255,255,.8); }
+        .stage-header { text-align:center; margin-bottom:14px; }
+        .stage-header h2 { margin:0 0 7px; font-family:var(--font-title); color:var(--accent-red); font-size:2rem; font-weight:400; }
+        .stage-header p { margin:0 auto; max-width:780px; color:var(--text-secondary); font-size:.95rem; line-height:1.6; }
+        .mission-card { position:relative; overflow:hidden; display:grid; grid-template-columns:1fr minmax(128px, 190px); gap:14px; align-items:center; padding:13px 15px; border-radius:16px; background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.16), rgba(39,201,63,.08)); border:1px solid rgba(214,59,29,.18); box-shadow:var(--shadow-sm); margin-bottom:12px; }
+        .mission-card::before { content:""; position:absolute; inset:-60% auto auto -20%; width:46%; height:220%; background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform:rotate(18deg); animation:sweepLight 4.8s ease-in-out infinite; }
+        .mission-title, .mission-text, .mission-value, .energy-meter { position:relative; }
+        .mission-title { color:var(--accent-red); font-weight:900; margin-bottom:4px; }
+        .mission-text { color:var(--text-primary); font-size:.9rem; line-height:1.5; }
+        .mission-value { margin-top:5px; color:#b8321a; font-size:.82rem; line-height:1.45; }
+        .energy-meter { display:grid; gap:6px; }
+        .energy-label { display:flex; justify-content:space-between; color:var(--text-secondary); font-size:.78rem; }
+        .energy-track { height:10px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .energy-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold), #27c93f); animation:breatheWidth 2.4s ease-in-out infinite; }
+        .visualization-area { display:flex; flex-direction:column; gap:12px; min-height:420px; }
+        .viz-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(84px,1fr)); gap:8px; width:100%; }
+        .card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px; width:100%; }
+        .viz-card, .viz-panel, .metric-card, .node-card { background:rgba(255,255,255,.8); border:1px solid rgba(214,59,29,.16); border-radius:14px; box-shadow:var(--shadow-sm); padding:13px 15px; transition:transform .18s, box-shadow .18s, border-color .18s; }
+        .viz-card:hover, .metric-card:hover, .node-card:hover, .matrix-cell:hover, .flow-node:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:rgba(214,59,29,.32); }
+        .viz-card strong, .metric-card strong, .node-card strong { color:var(--accent-red); }
+        .matrix { display:grid; gap:4px; align-self:center; width:min(100%, 560px); margin:auto; }
+        .matrix-cell { min-height:38px; display:grid; place-items:center; border-radius:8px; border:1px solid rgba(214,59,29,.14); background:rgba(255,255,255,.82); font-family:'JetBrains Mono', Consolas, monospace; font-weight:800; transition:.18s; }
+        .matrix-cell.head { background:var(--accent-red); color:#fff; }
+        .matrix-cell.hit { background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; }
+        .matrix-cell.soft { background:rgba(255,180,0,.18); color:#7a3d12; }
+        .network-svg { width:100%; min-height:320px; border-radius:18px; background:linear-gradient(135deg, rgba(255,255,255,.84), rgba(255,244,229,.72)); border:1px solid rgba(214,59,29,.16); box-shadow:var(--shadow-sm); overflow:visible; }
+        .flow-row { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:10px; width:100%; }
+        .flow-node { min-width:132px; flex:1 1 132px; max-width:230px; padding:13px; border-radius:14px; text-align:center; background:linear-gradient(135deg, rgba(214,59,29,.08), rgba(255,180,0,.12)); border:1px solid rgba(214,59,29,.16); }
+        .flow-node b { display:block; color:var(--accent-red); margin-bottom:6px; }
+        .flow-node span { color:var(--text-secondary); font-size:.82rem; line-height:1.45; }
+        .pill { display:inline-flex; align-items:center; justify-content:center; margin:3px; padding:5px 10px; border-radius:999px; background:rgba(255,180,0,.18); color:#7a3d12; font-size:.78rem; font-weight:800; border:1px solid rgba(255,180,0,.22); }
+        .pill.hot { background:var(--accent-red); color:#fff; border-color:var(--accent-red); }
+        .pill.good { background:#27c93f; color:#fff; border-color:#1f9d55; }
+        .bar-wrap { display:grid; gap:8px; }
+        .bar-row { display:grid; grid-template-columns:104px 1fr 54px; gap:8px; align-items:center; color:var(--text-secondary); font-size:.86rem; }
+        .bar { height:26px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .bar span { display:block; height:100%; min-width:8px; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold)); }
+        .layer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:4px; }
+        .layer-link { display:inline-flex; align-items:center; justify-content:center; padding:8px 14px; border-radius:11px; text-decoration:none; background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; font-size:.85rem; font-weight:800; box-shadow:var(--shadow-sm); }
+        .layer-link.secondary { background:#fff; color:var(--accent-red); border:1px solid rgba(214,59,29,.3); }
+        .legend { margin-top:10px; color:var(--text-secondary); font-size:.84rem; line-height:1.6; }
+        .legend-title { color:var(--accent-red); font-weight:900; margin-bottom:6px; }
+        .sparkle { position:fixed; z-index:10000; pointer-events:none; width:9px; height:9px; border-radius:50%; background:var(--accent-gold); box-shadow:0 0 0 6px rgba(255,180,0,.18); animation:sparkFly .62s ease-out forwards; }
+        @keyframes sweepLight { 0%,46% { left:-40%; opacity:0; } 58% { opacity:1; } 100% { left:130%; opacity:0; } }
+        @keyframes breatheWidth { 0%,100% { filter:saturate(1); } 50% { filter:saturate(1.35) brightness(1.05); } }
+        @keyframes sparkFly { from { transform:translate(-50%,-50%) scale(1); opacity:1; } to { transform:translate(-50%,-88px) scale(.2); opacity:0; } }
+        @media (max-width:900px) { body.interactive-layer-page { overflow:auto; } .app-container { height:auto; flex-direction:column; margin:66px auto 96px; } .sidebar { width:100%; flex:auto; } .visualizer-stage { min-height:620px; padding:16px; } .mission-card { grid-template-columns:1fr; } }
+    </style>
+    <link rel="stylesheet" href="../case_ui.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body class="interactive-layer-page">
+    <a class="home-link" href="../../index.html">首页</a>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                <h1>红色数理 <span class="highlight">基础层</span></h1>
+                <p class="subtitle">偏序与 Hasse 图实验 · 把可比关系去掉自环与传递边，留下最清晰的层级骨架。</p>
+                <span class="layer-badge">低门槛 · 强互动</span>
+            </div>
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>价值映射（与进阶层一致）</label>
+                    <div class="value-panel">
+                        <h3>统筹有序 · 把握重点</h3>
+                        <p>偏序承认『有的可比、有的不可比』，正如复兴战略既有先后次第，又有并行推进——统筹兼顾、分清主次而不强行排成一条直线。极大元、上确界的寻找，启示我们抓住关键节点与全局目标，体现系统思维与重点论。</p>
+                        <div class="value-dims"><span>系统观念</span><span>重点论</span><span>统筹智慧</span></div>
+                        <div class="value-quote">不谋万世者，不足谋一时——偏序的层级与确界，帮助我们在纷繁任务中把握轻重缓急。</div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>偏序模型</label>
+                    <select id="posetMode" class="apple-select" aria-label="偏序模型">
+                        <option value="divisor">整除偏序</option>
+                        <option value="subset">任务子集偏序</option>
+                        <option value="duty">职责层级偏序</option>
+                    </select>
+                    <div class="slider-container"><label class="slider-label" for="levelRange">节点规模：<span id="levelVal">8</span></label><input type="range" id="levelRange" min="5" max="10" value="8"></div>
+                </div>
+                <div class="control-group">
+                    <label>本层原理</label>
+                    <div class="info-panel">
+                        <h3>Hasse 层级图</h3>
+                        <p>切换偏序模型，辨认最小元、最大元、极小元与极大元。</p>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>即时结果</label>
+                    <div class="result-panel">
+                        <div class="formula-display"><span id="formulaText">等待互动</span></div>
+                        <div class="result-display"><span class="result-label">判定 / 结论</span><span class="result-value" id="resultValue">--</span></div>
+                        <p id="resultExtra" class="political-text"></p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="stage-header">
+                    <h2>偏序与 Hasse 图实验</h2>
+                    <p>把可比关系去掉自环与传递边，留下最清晰的层级骨架。</p>
+                </div>
+                <div class="visualization-area" id="vizArea"></div>
+                <div class="legend" id="legendPanel"></div>
+            </div>
+        </main>
+    </div>
+    <footer class="site-footer" style="
+        position: fixed; bottom: 0; left: 0; width: 100%;
+        background: transparent;
+        color: inherit; opacity: 0.72; padding: 15px 10px; text-align: center;
+        box-shadow: none; z-index: 9999;">
+        <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+            © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+            版权所有 ｜ 项目总负责人：谢鑫
+        </p>
+    </footer>
+    <script src="../relation_math.js"></script>
+    <script src="../case_ui.js"></script>
+    <script>
+    const PROFILE = { title: "偏序与 Hasse 图实验", mission: "切换偏序模型，在图上找出最小元、最大元、极小元与极大元，再展开核对。" };
+    const MID_PAGE = "hasse_diagram.html";
+    const OTHER_PAGE = "hasse_diagram-extend.html";
+    const OTHER_TEXT = "去拓展层";
+    window.SECTION_META = {"layers": [{"name": "偏序与哈斯图", "concepts": "自反+反对称+传递 / 可比·不可比", "task": "理解『部分可比』并画哈斯图。", "page": "hasse_diagram-basic.html"}, {"name": "特殊元", "concepts": "极大/极小 / 最大/最小 / 上下确界", "task": "在偏序中找各类特殊元。", "page": "hasse_diagram.html"}, {"name": "调度·依赖·格", "concepts": "拓扑排序 / 可并行的任务 / 是不是格", "task": "排出可行的任务顺序，判断偏序集是不是格。", "page": "hasse_diagram-extend.html"}], "chapter": "第4章 特殊关系与函数", "section": "4.2 偏序关系", "title": "偏序与哈斯图", "grounding": "本页主题：偏序=自反+反对称+传递。哈斯图只画盖住关系，小的在下，省略自环、箭头和能由传递推出的边。概念：可比与不可比，极小元与极大元，最小元与最大元。职责层级模型里，同一层的两项职责互不可比。", "steps": [{"name": "情境引入", "desc": "战略任务有的有先后、有的可并行——怎样画清楚？"}, {"name": "对象抽取", "desc": "把『整除』『包含』『职责在前』抽象为偏序关系。"}, {"name": "结构建模", "desc": "只画盖住关系，小的在下，就得到哈斯图。"}, {"name": "推理求解", "desc": "切换偏序模型，在图上找出极小元、极大元、最小元和最大元。"}, {"name": "程序验证", "desc": "展开核对，看自己找的对不对。"}, {"name": "迁移反思", "desc": "进阶层求一组元素的上界和下界，拓展层排出可行的顺序。"}], "ideology": {
+        "title": "统筹有序 · 把握重点",
+        "text": "偏序承认『有的可比、有的不可比』，正如复兴战略既有先后次第，又有并行推进——统筹兼顾、分清主次而不强行排成一条直线。极大元、上确界的寻找，启示我们抓住关键节点与全局目标，体现系统思维与重点论。",
+        "dims": [
+                "系统观念",
+                "重点论",
+                "统筹智慧"
+        ],
+        "quote": "不谋万世者，不足谋一时——偏序的层级与确界，帮助我们在纷繁任务中把握轻重缓急。"
+}, "reflect": ["极大元与最大元有何区别？为什么可能有多个极大元却至多一个最大元？", "哈斯图为何可以省略自反环和传递边？这样画的依据是什么？", "两个元素的上确界（最小上界）若不存在，意味着什么？"], "transfer": ["任务依赖构成偏序，拓扑排序把它线性化为可执行序列——本节通向第8.7根树/DAG。", {"t": "格的前奏", "d": "若任意两元都有上下确界，偏序就成了『格』——本节如何为第11章格论铺路？"}],
+"uid": "4.2"};
+    const { $, ask, esc, page } = CaseUI, M = RelationMath;
+    const ui = page(PROFILE, { mid: MID_PAGE, other: OTHER_PAGE, otherText: OTHER_TEXT });
+    const DUTIES = ['筹划', '统筹', '执行甲', '执行乙', '协同甲', '协同乙', '反馈甲', '反馈乙', '改进甲', '改进乙'];
+    const layer = v => Math.floor(v / 2);
+    // 职责层级：同一层的两项职责谁也不在谁之前，所以互不可比
+    const MODELS = {
+      divisor: { from: 1, rel: (a, b) => b % a === 0, label: String, means: 'a 整除 b' },
+      subset: { from: 0, rel: (a, b) => (a & b) === a, label: v => '{' + [0, 1, 2, 3].filter(i => v >> i & 1).map(i => i + 1).join(',') + '}', means: 'a 是 b 的子集' },
+      duty: { from: 0, rel: (a, b) => a === b || layer(a) < layer(b), label: v => DUTIES[v], means: 'a 与 b 相同，或 a 在更早的一层' }
+    };
+    function poset() {
+      const n = Number($('levelRange').value), model = MODELS[$('posetMode').value];
+      $('levelVal').textContent = n;
+      const items = Array.from({ length: n }, (_, i) => i + model.from), covers = M.covers(items, model.rel), height = {};
+      // 元素所在的层：以它结尾的最长链的边数
+      for (let round = 0; round < n; round++) for (const v of items) height[v] = Math.max(0, ...covers.filter(([, b]) => b === v).map(([a]) => (height[a] || 0) + 1));
+      return { items, covers, height, label: v => model.label(v).replace('{}', '∅'), rel: model.rel, means: model.means };
+    }
+    function diagram({ items, covers, height, label }, state = () => '') {
+      const top = Math.max(...items.map(v => height[v])), tall = 46 + top * 70 + 30, place = {};
+      for (let h = 0; h <= top; h++) {
+        const row = items.filter(v => height[v] === h);
+        row.forEach((v, i) => { place[v] = [420 * (i + 1) / (row.length + 1), tall - 28 - h * 70]; });
+      }
+      return `<svg class="case-figure" viewBox="0 0 420 ${tall}" role="img" aria-label="哈斯图，小的在下。连线：${covers.map(([a, b]) => label(a) + ' 到 ' + label(b)).join('，')}">` +
+        covers.map(([a, b]) => `<line x1="${place[a][0]}" y1="${place[a][1] - 16}" x2="${place[b][0]}" y2="${place[b][1] + 16}"/>`).join('') +
+        items.map(v => `<g class="${state(v)}"><rect x="${place[v][0] - 29}" y="${place[v][1] - 16}" width="58" height="32" rx="9"/><text x="${place[v][0]}" y="${place[v][1] + 5}">${esc(label(v))}</text></g>`).join('') + '</svg>';
+    }
+    function render() {
+      const p = poset(), show = list => list.map(p.label).join('、'), one = v => v === undefined ? '不存在' : p.label(v);
+      const low = M.minimal(p.items, p.rel), high = M.maximal(p.items, p.rel);
+      $('vizArea').innerHTML = ui.mission() + diagram(p) +
+        `<details class="case-ask"><summary>先在图上找出四种特殊元素，再展开核对</summary><p>极小元：${show(low)}（下面没有连线）。极大元：${show(high)}（上面没有连线）。</p><p>最小元：${one(M.least(p.items, p.rel))}。最大元：${one(M.greatest(p.items, p.rel))}。有两个或更多极小元时没有最小元，极大元同理。</p></details>` + ui.links();
+      ui.result('哈斯图只画盖住关系', `${p.covers.length} 条连线`, `这里的 a ≤ b 表示${p.means}。自环和能由传递推出的连线都不画。`);
+      ui.legend('读图', ['小的在下，大的在上', '沿连线一直向上能走到，就是小于', '走不到的两个元素不可比']);
+    }
+    ui.onChange(render);
+    render();
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.9 连通性进阶 · 进阶层：连通度与扩大路径 | 离散数学课程资源库</title>
+    <meta name="description" content="第7章 图论基础 · 7.9 连通性进阶 · 进阶层：连通度与扩大路径（κ≤λ≤δ / 强连通 / 极大路径）。求点连通度和边连通度，用扩大路径法找极大路径。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/7%E5%9B%BE%E8%AE%BA%E5%9F%BA%E7%A1%80/7.9%E8%BF%9E%E9%80%9A%E6%80%A7%E8%BF%9B%E9%98%B6/graph_connectivity.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="7.9 连通性进阶 · 进阶层：连通度与扩大路径 | 离散数学课程资源库">
+    <meta property="og:description" content="第7章 图论基础 · 7.9 连通性进阶 · 进阶层：连通度与扩大路径（κ≤λ≤δ / 强连通 / 极大路径）。求点连通度和边连通度，用扩大路径法找极大路径。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/7%E5%9B%BE%E8%AE%BA%E5%9F%BA%E7%A1%80/7.9%E8%BF%9E%E9%80%9A%E6%80%A7%E8%BF%9B%E9%98%B6/graph_connectivity.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="7.9 连通性进阶 · 进阶层：连通度与扩大路径 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第7章 图论基础 · 7.9 连通性进阶 · 进阶层：连通度与扩大路径（κ≤λ≤δ / 强连通 / 极大路径）。求点连通度和边连通度，用扩大路径法找极大路径。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* 扩展样式 */
+        .sidebar {
+            overflow-y: auto;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .concept-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .concept-btn {
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--accent-red);
+            background: #fff;
+            color: var(--accent-red);
+            font-family: var(--font-family);
+            text-align: center;
+        }
+
+        .concept-btn.active {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        .concept-btn:hover:not(.active) {
+            background: rgba(214, 59, 29, 0.1);
+        }
+
+        select {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 0, 0, 0.2);
+            background: #fff;
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--accent-red);
+        }
+
+        .result-display {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            border: 1px solid rgba(139, 0, 0, 0.1);
+            max-height: 180px;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+
+        .result-display strong {
+            color: var(--accent-red);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-display .cut-vertex {
+            display: inline-block;
+            background: rgba(214, 59, 29, 0.15);
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin: 2px;
+            font-weight: 600;
+            color: var(--accent-red);
+        }
+
+        .result-display .cut-edge {
+            display: inline-block;
+            background: rgba(255, 180, 0, 0.15);
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin: 2px;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        /* 右侧面板 */
+        .glass-pane {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .graph-canvas {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-panel-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .concept-explanation {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px solid rgba(139, 0, 0, 0.1);
+        }
+
+        .concept-explanation h3 {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            color: var(--accent-red);
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 0.5rem;
+        }
+
+        .concept-explanation p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .concept-explanation .formula {
+            background: rgba(139, 0, 0, 0.05);
+            padding: 0.5rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 0.8rem;
+            color: var(--accent-red);
+            margin: 0.5rem 0;
+        }
+
+        .steps-panel {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 1rem;
+            overflow-y: auto;
+            border: 1px solid rgba(139, 0, 0, 0.1);
+            flex: 1;
+        }
+
+        .steps-panel h3 {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            color: var(--accent-red);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 0.5rem;
+        }
+
+        .step-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid var(--text-secondary);
+            font-size: 0.8rem;
+            line-height: 1.5;
+            transition: all 0.2s ease;
+        }
+
+        .step-item.active {
+            background: rgba(214, 59, 29, 0.15);
+            border-left-color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        .step-item .step-num {
+            display: inline-block;
+            background: var(--accent-red);
+            color: #fff;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+            font-weight: 600;
+        }
+
+        .step-item.active .step-num {
+            background: var(--accent-gold);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* 节点特殊状态 */
+        .node-group.cut-vertex .node-circle {
+            fill: #ff6b6b;
+            stroke: #d32f2f;
+            stroke-width: 4px;
+            filter: drop-shadow(0px 0px 8px rgba(211, 47, 47, 0.5));
+        }
+
+        .node-group.cut-vertex .node-text {
+            fill: white;
+            font-weight: 700;
+        }
+
+        .edge-line.cut-edge {
+            stroke: var(--accent-gold);
+            stroke-width: 4px;
+            stroke-dasharray: 8, 4;
+            animation: dashMove 1s linear infinite;
+        }
+
+        @keyframes dashMove {
+            to { stroke-dashoffset: -12; }
+        }
+
+        .node-group.checking .node-circle {
+            fill: var(--accent-gold);
+            stroke: var(--accent-gold);
+            animation: checkPulse 1.5s infinite;
+        }
+
+        @keyframes checkPulse {
+            0%, 100% { r: 25; opacity: 1; }
+            50% { r: 28; opacity: 0.8; }
+        }
+
+        /* 连通分量高亮 */
+        .component-1 .node-circle { fill: #ffcdd2; stroke: #d32f2f; }
+        .component-2 .node-circle { fill: #c8e6c9; stroke: #388e3c; }
+        .component-3 .node-circle { fill: #bbdefb; stroke: #1976d2; }
+        .component-4 .node-circle { fill: #fff9c4; stroke: #fbc02d; }
+
+        /* 响应式 */
+        @media (max-width: 1200px) {
+            .glass-pane {
+                grid-template-columns: 1fr;
+            }
+            .info-panel-right {
+                max-height: 400px;
+                overflow-y: auto;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="stylesheet" href="style.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">割点桥梁识别器 · 连通度与扩大路径</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>概念选择</label>
+                    <div class="concept-selector">
+                        <button class="concept-btn active" data-concept="cut-vertex" aria-label="割点">割点</button>
+                        <button class="concept-btn" data-concept="cut-edge" aria-label="割边">割边</button>
+                        <button class="concept-btn" data-concept="vertex-connectivity" aria-label="点连通度">点连通度</button>
+                        <button class="concept-btn" data-concept="edge-connectivity" aria-label="边连通度">边连通度</button>
+                        <button class="concept-btn" data-concept="strong-connectivity" aria-label="强连通">强连通</button>
+                        <button class="concept-btn" data-concept="maximal-path" aria-label="扩大路径">扩大路径</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>选择案例</label>
+                    <select id="caseSelector">
+                        <!-- 动态生成 -->
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>演示速度</label>
+                    <input type="range" id="speed" min="1" max="100" value="50">
+                </div>
+
+                <div class="control-group">
+                    <label>分析结果</label>
+                    <div class="result-display" id="resultDisplay">
+                        <em style="color: var(--text-secondary);">执行算法后显示结果</em>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>价值内涵</label>
+                    <div class="info-panel" id="philosophyPanel">
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">选择案例查看价值内涵</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button id="analyzeBtn" class="apple-btn action-btn" aria-label="开始分析">开始分析</button>
+                <button id="resetBtn" class="apple-btn danger-btn" aria-label="重置">重置</button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="graph-canvas">
+                    <svg id="graphSvg" width="100%" height="100%" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
+                        <g id="edgesGroup"></g>
+                        <g id="nodesGroup"></g>
+                    </svg>
+                </div>
+                <div class="info-panel-right">
+                    <div class="concept-explanation" id="conceptExplanation">
+                        <h3>概念说明</h3>
+                        <p>选择上方的概念按钮查看详细说明</p>
+                    </div>
+                    <div class="steps-panel">
+                        <h3>分析步骤</h3>
+                        <div id="stepsList">
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">执行算法后显示步骤</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="connectivity-math.js"></script>
+    <script src="graph_connectivity.js"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "割点与桥",
+                  "concepts": "关节点 / 割边",
+                  "task": "识别网络的关键脆弱点。",
+                  "page": "graph_connectivity-basic.html"
+            },
+            {
+                  "name": "连通度与扩大路径",
+                  "concepts": "κ≤λ≤δ / 强连通 / 极大路径",
+                  "task": "求点连通度和边连通度，用扩大路径法找极大路径。",
+                  "page": "graph_connectivity.html"
+            },
+            {
+                  "name": "鲁棒性与 N−1 准则",
+                  "concepts": "失效检查 / 备用边 / κ≥2",
+                  "task": "添加备用边，使任一顶点或任一条边失效后网络仍连通。",
+                  "page": "graph_connectivity-extend.html"
+            }
+      ],
+      "chapter": "第7章 图论基础",
+      "section": "7.9 连通性进阶",
+      "title": "连通性进阶与网络鲁棒性",
+      "grounding": "本节主题：点连通度 κ、边连通度 λ、割点（关节点）、桥（割边）；κ≤λ≤δ（最小度）。N−1 准则：任一顶点或任一条边失效后，余下的图仍连通；顶点数不少于 3 时，等价于图连通且没有割点，即 κ≥2，这时也没有割边。这些刻画网络的『脆弱点与瓶颈』，是鲁棒性分析的核心。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "网络中哪个节点/链路一旦失效就会『瘫痪全局』？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把『关键脆弱点』抽象为割点、桥、连通度。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用割点、割边和点/边连通度刻画鲁棒性与瓶颈。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "求割点、桥、连通度，逐个元件检查 N−1 准则。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "用本页交互识别割点与桥，模拟失效。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到电网、通信网和供应链的容错设计。"
+            }
+      ],
+      "ideology": {
+            "title": "防范风险 · 居安思危",
+            "text": "识别割点与桥，正是『守住关键、防范系统性风险』的底线思维——一个关键节点的失守可能危及全局。增强连通度、消除单点故障，体现统筹发展与安全、居安思危、补短板强弱项的治理智慧。",
+            "dims": [
+                  "底线思维",
+                  "安全意识",
+                  "系统观念"
+            ],
+            "quote": "图之于未萌，虑之于未有——识别割点与桥，正是把风险化解于未然的智慧。"
+      },
+      "reflect": [
+            "为什么点连通度 κ ≤ 边连通度 λ ≤ 最小度 δ？",
+            "割点与桥有什么区别？去掉它们分别对连通性造成什么后果？",
+            "两个三角形共用一个顶点：图中没有割边，为什么仍不满足 N−1 准则？"
+      ],
+      "transfer": [
+            "电网、通信网的『N-1 安全准则』正是要求去掉任一元件仍连通。",
+            {
+                  "t": "供应链韧性",
+                  "d": "把供应商、仓库和运输线路画成图：哪个元件失效会中断供应？添加哪条备用线路能满足 N−1 准则？"
+            }
+      ],
+      "uid": "7.9"
+};
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+    <script>
+        window.addEventListener('load', function () {
+            var old = document.getElementById('graph-connectivity-runtime-layout');
+            if (old) old.remove();
+            var style = document.createElement('style');
+            style.id = 'graph-connectivity-runtime-layout';
+            style.textContent = `
+body {
+    min-height: 100vh !important;
+    height: auto !important;
+    overflow: auto !important;
+    overflow-x: hidden !important;
+    display: block !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding: 50px 0 0 !important;
+}
+.app-container[data-dm-side-shell] {
+    width: min(94vw, 1760px) !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    grid-template-columns: 360px minmax(0, 1fr) !important;
+    grid-template-areas: "side main" !important;
+    gap: 12px !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.app-container[data-dm-side-shell] > .sidebar {
+    grid-area: side !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 0 16px !important;
+}
+.app-container[data-dm-side-shell] > .visualizer-stage {
+    grid-area: main !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 16px !important;
+    overflow: hidden !important;
+}
+.app-container[data-dm-side-shell] > .visualizer-stage > #dm-page-layers,
+.app-container[data-dm-side-shell] > .visualizer-stage > .glass-pane {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+.app-container[data-dm-side-shell] > .visualizer-stage > #dm-page-layers .dm-ladder {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+.app-container[data-dm-side-shell] > .visualizer-stage > #dm-page-layers .dm-tier {
+    min-width: 0 !important;
+    padding: 12px 14px !important;
+}
+.app-container[data-dm-side-shell] .glass-pane {
+    padding: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 320px !important;
+    gap: 12px !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.app-container[data-dm-side-shell] .graph-canvas {
+    min-height: clamp(420px, 58vh, 620px) !important;
+}
+.app-container[data-dm-side-shell] .info-panel-right {
+    max-height: clamp(420px, 58vh, 620px) !important;
+}
+@media (max-width: 1000px) {
+    .app-container[data-dm-side-shell] {
+        width: min(94vw, 760px) !important;
+        grid-template-columns: 1fr !important;
+        grid-template-areas: "side" "main" !important;
+    }
+    .app-container[data-dm-side-shell] .glass-pane {
+        grid-template-columns: 1fr !important;
+    }
+    .app-container[data-dm-side-shell] .info-panel-right {
+        max-height: none !important;
+    }
+}`;
+            document.head.appendChild(style);
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,649 @@
+:root {
+    /* Livelihood Green & Warm Red Theme */
+    --app-bg: #fdfbf7;
+    --panel-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --text-primary: #2c1810;
+    --text-secondary: #6b4a38;
+
+    --domain-color: #0984e3;
+    /* Blue for People */
+    --codomain-color: #00b894;
+    /* Green for Well-being */
+    --mapping-color: #d63031;
+    /* Red for Policy */
+
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.08);
+
+    --font-family: "Noto Serif SC", "Microsoft YaHei", serif;
+    --font-mono: "JetBrains Mono", Consolas, monospace;
+    --font-title: "Ma Shan Zheng", "Noto Serif SC", cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f0ff;
+    background-image:
+        radial-gradient(circle at 30% 35%, rgba(108,92,231,0.17) 0 95px, transparent 97px),
+        radial-gradient(circle at 70% 65%, rgba(9,132,227,0.13) 0 82px, transparent 84px),
+        radial-gradient(circle at 50% 50%, rgba(253,203,110,0.08) 0 135px, transparent 137px),
+        repeating-linear-gradient(60deg, rgba(108,92,231,0.10) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(-60deg, rgba(9,132,227,0.07) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(0deg, rgba(108,92,231,0.04) 0 1px, transparent 1px 48px),
+        linear-gradient(135deg, #f5f0ff 0%, #eef4ff 50%, #f0f8ff 100%);
+    background-size: auto, auto, auto, 48px 48px, 48px 48px, 48px 48px, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.app-container {
+    width: 95vw;
+    height: 90vh;
+    max-width: 1600px;
+    background: rgba(255, 252, 245, 0.96);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header */
+.main-header {
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.header-content h1 {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--mapping-color);
+}
+
+.highlight {
+    color: var(--codomain-color);
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-top: -5px;
+}
+
+.header-controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.mode-toggle {
+    display: flex;
+    background: #fff;
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+    font-family: var(--font-family);
+    font-weight: 600;
+}
+
+.toggle-btn:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.toggle-btn.active {
+    opacity: 1;
+    background: var(--mapping-color);
+    color: white;
+    box-shadow: 0 2px 8px rgba(214, 48, 49, 0.3);
+}
+
+.apple-btn {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-secondary);
+}
+
+.apple-btn:hover {
+    background: #f5f5f5;
+    transform: scale(1.05);
+}
+
+/* Main Stage */
+.main-stage {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(130px, 0.55fr) minmax(220px, 1fr) minmax(280px, 0.95fr);
+    gap: 2px;
+    background: rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+}
+
+.set-panel {
+    background: var(--panel-bg);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-right: 1px solid var(--glass-border);
+    position: relative;
+}
+
+.domain-panel {
+    border-left: 1px solid var(--glass-border);
+}
+
+.codomain-panel {
+    border-right: 1px solid var(--glass-border);
+}
+
+.panel-header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.panel-header h3 {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.math-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+}
+
+.elements-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.selection-count {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(0, 0, 0, 0.1);
+}
+
+/* Elements */
+.element-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.element-item:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+}
+
+.domain-panel .element-item.selected {
+    border-color: var(--domain-color);
+    background: rgba(9, 132, 227, 0.05);
+}
+
+.codomain-panel .element-item.selected {
+    border-color: var(--codomain-color);
+    background: rgba(0, 184, 148, 0.05);
+}
+
+.codomain-panel .element-item.highlighted {
+    border-color: var(--mapping-color);
+    background: rgba(214, 48, 49, 0.05);
+    box-shadow: 0 0 8px rgba(214, 48, 49, 0.2);
+}
+
+.elem-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f5f6fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.elem-info h4 {
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.elem-info p {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Mapping Area */
+.mapping-area {
+    position: relative;
+    background: rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+    min-width: 120px;
+}
+
+.mapping-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.function-label {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--mapping-color);
+    font-weight: 600;
+}
+
+.mapping-path {
+    fill: none;
+    stroke: #ccc;
+    stroke-width: 1.5px;
+    opacity: 0.2;
+    transition: all 0.4s ease;
+    marker-end: url(#arrow-default);
+    vector-effect: non-scaling-stroke;
+}
+
+.mapping-path.active {
+    stroke: var(--mapping-color);
+    stroke-width: 3px;
+    opacity: 0.8;
+    marker-end: url(#arrow-active);
+    filter: drop-shadow(0 2px 4px rgba(214, 48, 49, 0.2));
+}
+
+/* Insight Panel */
+.insight-panel {
+    background: var(--panel-bg);
+    padding: 24px;
+    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--glass-border);
+    overflow-y: auto;
+}
+
+@media (max-width: 1280px) {
+    .main-stage {
+        grid-template-columns: minmax(190px, 1fr) minmax(120px, 0.55fr) minmax(190px, 1fr);
+        grid-template-rows: minmax(0, 1fr) minmax(150px, auto);
+    }
+
+    .insight-panel {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 16px 20px;
+        max-height: 190px;
+        border-left: 0;
+        border-top: 1px solid var(--glass-border);
+    }
+
+    .function-label {
+        top: 16px;
+        padding: 7px 10px;
+    }
+
+    .function-label .func-name {
+        display: none;
+    }
+
+    .function-label::after {
+        content: "f";
+        font-family: var(--font-mono);
+        font-weight: 700;
+    }
+}
+
+@media (max-width: 760px) {
+    body {
+        overflow: auto;
+        align-items: flex-start;
+    }
+
+    .app-container {
+        height: auto;
+        min-height: 90vh;
+        margin: 64px auto 96px;
+    }
+
+    .main-stage {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 220px auto auto;
+        overflow: visible;
+    }
+
+    .mapping-area {
+        min-height: 220px;
+    }
+
+    .insight-panel {
+        display: flex;
+        max-height: none;
+    }
+}
+
+.concept-card,
+.insight-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.concept-card {
+    border-top: 4px solid var(--mapping-color);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.card-icon {
+    font-size: 1.6rem;
+}
+
+.card-header h4 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.card-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.math-box {
+    background: rgba(0, 0, 0, 0.03);
+    padding: 12px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    text-align: center;
+    border: 1px dashed rgba(0, 0, 0, 0.2);
+}
+
+/* Insight */
+.insight-card {
+    background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+    border: 1px solid rgba(214, 48, 49, 0.2);
+}
+
+.insight-card h4 {
+    color: var(--mapping-color);
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.insight-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Keep this page's interactive layout after the shared AI helper injects the
+   tier navigation. The shared shell is useful, but this page needs its own
+   fixed-height mapping grid. */
+body:has(.app-container[data-dm-self-layout]) {
+    min-height: 100vh !important;
+    height: auto !important;
+    overflow: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding-bottom: 0 !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] {
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    width: 95vw !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    max-width: 1600px !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(230px, 0.38fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    grid-template-areas: "side main" !important;
+    gap: 12px !important;
+    padding: 12px !important;
+    align-items: start !important;
+    align-content: start !important;
+    overflow: visible !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] > .main-header {
+    grid-area: side !important;
+    height: auto !important;
+    align-self: start !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    border-right: 1px solid var(--glass-border) !important;
+    border-bottom: 0 !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] > .main-stage {
+    grid-area: main !important;
+    height: auto !important;
+    align-self: start !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(220px, 1fr) minmax(120px, 0.5fr) minmax(220px, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    gap: 2px !important;
+    overflow: visible !important;
+    align-content: start !important;
+    align-items: start !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] #dm-page-layers {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    margin: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 10px 14px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] #dm-page-layers .dm-pl-head {
+    margin-bottom: 6px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] #dm-page-layers .dm-ladder {
+    gap: 8px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] #dm-page-layers .dm-tier {
+    padding: 7px 9px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] #dm-page-layers .dm-tier-name {
+    margin: 5px 0 1px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] #dm-page-layers .dm-tier-task {
+    display: none !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] #dm-page-layers .dm-tier-btn {
+    min-height: 26px !important;
+    padding: 5px 10px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .domain-panel {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .mapping-area {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .codomain-panel {
+    grid-column: 3 !important;
+    grid-row: 3 !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .domain-panel,
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .codomain-panel,
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .mapping-area {
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .elements-container {
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .element-item {
+    padding: 9px 10px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .panel-header {
+    margin-bottom: 12px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .insight-panel {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border-left: 0 !important;
+    border-top: 1px solid var(--glass-border) !important;
+    padding: 10px 16px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .concept-card,
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .insight-card {
+    padding: 12px 16px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .card-header {
+    margin-bottom: 7px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .card-desc {
+    margin-bottom: 8px !important;
+}
+
+body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] .math-box {
+    padding: 8px !important;
+}
+
+@media (max-width: 1000px) {
+    body:has(.app-container[data-dm-self-layout]) {
+        overflow: auto !important;
+        align-items: flex-start !important;
+    }
+
+    body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] {
+        height: auto !important;
+        max-height: none !important;
+        grid-template-columns: 1fr !important;
+        grid-template-areas: "side" "main" !important;
+        margin: 64px auto 96px !important;
+    }
+
+    body:has(.app-container[data-dm-self-layout]) > .app-container[data-dm-self-layout] > .main-stage {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto auto auto 220px auto !important;
+        overflow: visible !important;
+    }
+
+    .app-container[data-dm-self-layout] .domain-panel,
+    .app-container[data-dm-self-layout] .mapping-area,
+    .app-container[data-dm-self-layout] .codomain-panel,
+    .app-container[data-dm-self-layout] .insight-panel {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+    }
+
+    .app-container[data-dm-self-layout] .insight-panel {
+        grid-template-columns: 1fr !important;
+        max-height: none !important;
+    }
+}

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.12 地理信息处理系统案例 · 进阶层：复合与可逆变换 | 离散数学课程资源库</title>
+    <meta name="description" content="第4章 特殊关系与函数 · 4.12 地理信息处理系统案例 · 进阶层：复合与可逆变换（多重坐标变换复合 / 双射可逆）。用复合表达多重变换、用双射保证可逆。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/12%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E5%A4%84%E7%90%86%E7%B3%BB%E7%BB%9F%E6%A1%88%E4%BE%8B/heritage_gis.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="4.12 地理信息处理系统案例 · 进阶层：复合与可逆变换 | 离散数学课程资源库">
+    <meta property="og:description" content="第4章 特殊关系与函数 · 4.12 地理信息处理系统案例 · 进阶层：复合与可逆变换（多重坐标变换复合 / 双射可逆）。用复合表达多重变换、用双射保证可逆。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/12%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E5%A4%84%E7%90%86%E7%B3%BB%E7%BB%9F%E6%A1%88%E4%BE%8B/heritage_gis.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.12 地理信息处理系统案例 · 进阶层：复合与可逆变换 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第4章 特殊关系与函数 · 4.12 地理信息处理系统案例 · 进阶层：复合与可逆变换（多重坐标变换复合 / 双射可逆）。用复合表达多重变换、用双射保证可逆。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="heritage_gis.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        ,
+            startup: { typeset: true }
+        };
+    </script>
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">地理信息关系图谱 · 文化遗产地理信息系统</p>
+            </div>
+            <div class="header-badge">
+                <span class="icon">🏛</span>
+                <span>守护中华文明</span>
+            </div>
+        </header>
+
+        <main class="main-stage">
+            <div class="visualization-area">
+                <div class="canvas-wrapper">
+                    <div class="coordinate-system left-system">
+                        <h3>原始坐标 (Original)</h3>
+                        <canvas id="originalCanvas"></canvas>
+                        <div class="system-info">
+                            <span>历史记录坐标</span>
+                        </div>
+                    </div>
+
+                    <div class="transform-indicator">
+                        <div class="transform-arrow"></div>
+                        <div class="transform-label">
+                            <strong>坐标变换</strong>
+                            <p>旋转 + 缩放</p>
+                        </div>
+                        <div class="transform-arrow reverse"></div>
+                        <div class="inverse-label">
+                            <strong>逆变</strong>
+                            <p>恢复原始</p>
+                        </div>
+                    </div>
+
+                    <div class="coordinate-system right-system">
+                        <h3>变换坐标 (Transformed)</h3>
+                        <canvas id="transformedCanvas"></canvas>
+                        <div class="system-info">
+                            <span>现代地图坐标，两图比例相同</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls-section">
+                    <div class="control-group">
+                        <label>
+                            <span class="control-icon">🔄</span>
+                            <span class="control-name">旋转角度 (θ)</span>
+                            <span class="control-value" id="rotationValue">30°</span>
+                        </label>
+                        <input type="range" id="rotationSlider" min="0" max="360" value="30" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            <span class="control-icon">📏</span>
+                            <span class="control-name">缩放系数 (s)</span>
+                            <span class="control-value" id="scaleValue">1.0</span>
+                        </label>
+                        <input type="range" id="scaleSlider" min="0.5" max="2.0" value="1.0" step="0.1">
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn primary" id="applyBtn" aria-label="应用变换">
+                            <span>应用变换</span>
+                        </button>
+                        <button class="action-btn secondary" id="inverseBtn" disabled aria-label="逆变换恢复">
+                            <span>逆变换恢复</span>
+                        </button>
+                        <button class="action-btn" id="resetBtn" aria-label="重置">
+                            <span>重置</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <div class="panel-section">
+                    <div class="panel-header">
+                        <span class="panel-icon">🏛</span>
+                        <h3>文化遗产</h3>
+                    </div>
+                    <div class="heritage-list" id="heritageList">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <div class="panel-header">
+                        <span class="panel-icon">📐</span>
+                        <h3>变换公式</h3>
+                    </div>
+                    <div class="formula-display">
+                        <h4>正变换 (Forward)</h4>
+                        <div class="formula-box">
+                            $$f(x,y) = \begin{pmatrix}
+                            s \cdot (x\cos\theta - y\sin\theta) \\
+                            s \cdot (x\sin\theta + y\cos\theta)
+                            \end{pmatrix}$$
+                        </div>
+
+                        <h4>逆变换 (Inverse)</h4>
+                        <div class="formula-box">
+                            $$f^{-1}(x',y') = \begin{pmatrix}
+                            \frac{1}{s}(x'\cos\theta + y'\sin\theta) \\
+                            \frac{1}{s}(-x'\sin\theta + y'\cos\theta)
+                            \end{pmatrix}$$
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section insight-panel">
+                    <div class="panel-header">
+                        <span class="panel-icon">💡</span>
+                        <h3>价值启示</h3>
+                    </div>
+                    <div class="insight-content">
+                        <h4>🏮 文化自信：守护遗产</h4>
+                        <p>从长城到故宫，从敦煌到兵马俑，每一处文化遗产都承载着中华文明的记忆。精确的坐标记录是保护工作的基础。</p>
+
+                        <h4>🔬 科技创新：现代手段</h4>
+                        <p>运用现代 GIS 技术，将古代遗址坐标与现代地图系统对接，实现历史与现代的融合，让文物保护更加精准高效。</p>
+
+                        <h4>📜 历史传承：薪火相传</h4>
+                        <p>通过逆变换恢复原始坐标，我们可以追溯历史、对比研究，确保每一次修复和保护都尊重历史原貌。</p>
+                    </div>
+                </div>
+
+                <div class="panel-section stats-panel">
+                    <div class="panel-header">
+                        <span class="panel-icon">📊</span>
+                        <h3>统计信息</h3>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">遗产点数</span>
+                            <span class="stat-value" id="siteCount">6</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">当前角度</span>
+                            <span class="stat-value" id="currentAngle">30°</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">当前缩放</span>
+                            <span class="stat-value" id="currentScale">1.0×</span>
+                        </div>
+                        <div class="stat-item highlight">
+                            <span class="stat-label">变换状态</span>
+                            <span class="stat-value" id="transformStatus">原始</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script>
+        (function () {
+            var sidebar = document.querySelector('main.main-stage > .sidebar');
+            var header = document.querySelector('.main-header');
+            if (sidebar && header && !header.contains(sidebar)) {
+                sidebar.classList.add('left-info-panel');
+                header.appendChild(sidebar);
+            }
+        })();
+    </script>
+<script src="heritage_gis.js"></script>
+
+<!-- 固定底部版权信息 -->
+<footer class="page-footer">
+    <p>© 2025-2026 湖南信息学院 · 计算机科学与工程课程资源库建设团队<br>
+        版权所有 · 项目总负责人：谢鑫</p>
+</footer>
+    <script>
+    window.SECTION_META = {
+      "layers": [
+        {
+          "name": "坐标映射=函数",
+          "concepts": "遗产地→格子 / 单射·满射 / 陪域",
+          "task": "判断定位函数是单射、满射还是双射。",
+          "page": "heritage_gis-basic.html"
+        },
+        {
+          "name": "复合与可逆变换",
+          "concepts": "多重坐标变换复合 / 双射可逆",
+          "task": "用复合表达多重变换、用双射保证可逆。",
+          "page": "heritage_gis.html"
+        },
+        {
+          "name": "影像配准与还原",
+          "concepts": "两步变换复合 / 单射才能还原 / 后做的先撤销",
+          "task": "判断配准能不能撤销，说出撤销的次序。",
+          "page": "heritage_gis-extend.html"
+        }
+      ],
+      "chapter": "第4章 特殊关系与函数",
+      "section": "4.12 地理信息处理系统案例",
+      "title": "关系与函数应用 · 地理信息处理系统",
+      "grounding": "本节主题：坐标变换的复合与逆。f 先旋转 θ 再按系数 s 缩放，是两步的复合；s≠0 时 f 是双射，f⁻¹ 先缩放 1/s 再转回 −θ。页面对六处遗产地的坐标施加一次变换，再用同一组 θ、s 撤销，坐标回到原处（误差来自小数舍入）。两幅图用同一个比例，并列出变换前后的坐标。",
+      "steps": [
+        {
+          "name": "情境引入",
+          "desc": "换一张底图，六处遗产的坐标全变了，还能回到原来的坐标吗？"
+        },
+        {
+          "name": "对象抽取",
+          "desc": "把坐标变换抽象为函数 f，输入和输出都是平面上的点。"
+        },
+        {
+          "name": "结构建模",
+          "desc": "f 是旋转与缩放的复合，s≠0 时是双射，有逆函数。"
+        },
+        {
+          "name": "推理求解",
+          "desc": "选 θ 和 s，先估计哪一处遗产转到哪里，再点“应用变换”。"
+        },
+        {
+          "name": "程序验证",
+          "desc": "点“逆变换恢复”，核对六处坐标都回到原处。"
+        },
+        {
+          "name": "迁移反思",
+          "desc": "迁移到地图投影、图像配准、数字孪生。"
+        }
+      ],
+      "ideology": {
+        "title": "守护根脉 · 数字赋能",
+        "text": "用 GIS 为文化遗产精准定位、建档管理，是以数字技术守护中华文明根脉的实践。函数的精确映射确保每处遗产都被准确标定、可追溯、可保护，体现科技赋能文化传承、坚定文化自信的时代担当。",
+        "dims": [
+          "文化自信",
+          "科技赋能",
+          "责任担当"
+        ],
+        "quote": "保护文物功在当代、利在千秋。精确的坐标映射，让每一处文化根脉都被妥善标定与守护。"
+      },
+      "reflect": [
+        "坐标投影变换要求双射可逆，否则会发生什么？",
+        "多重坐标变换是函数复合，为什么变换顺序不能随意交换？",
+        "地名到坐标的映射若非单值，会带来什么定位歧义？"
+      ],
+      "transfer": [
+        "图像配准把不同来源影像对齐，本质是寻找坐标间的双射变换。",
+        {
+          "t": "数字孪生",
+          "d": "把现实空间映射为数字模型，函数的精确映射如何保证孪生的可信？"
+        }
+      ],
+      "uid": "4.12",
+      "radar": true,
+      "case": true
+    };
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8.6 生成树 · 最小生成树 · 基础层：最小生成树 MST | 离散数学课程资源库</title>
+  <meta name="description" content="第8章 特殊图 · 8.6 生成树 · 最小生成树 · 基础层：最小生成树 MST（总权最小连通 / 边权）。理解最省成本连通问题。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="theme-color" content="#D63B1D">
+  <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/8%E7%89%B9%E6%AE%8A%E5%9B%BE/8.6%E7%94%9F%E6%88%90%E6%A0%912/mst-index-basic.html">
+  <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+  <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="8.6 生成树 · 最小生成树 · 基础层：最小生成树 MST | 离散数学课程资源库">
+  <meta property="og:description" content="第8章 特殊图 · 8.6 生成树 · 最小生成树 · 基础层：最小生成树 MST（总权最小连通 / 边权）。理解最省成本连通问题。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/8%E7%89%B9%E6%AE%8A%E5%9B%BE/8.6%E7%94%9F%E6%88%90%E6%A0%912/mst-index-basic.html">
+  <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="8.6 生成树 · 最小生成树 · 基础层：最小生成树 MST | 离散数学课程资源库">
+  <meta name="twitter:description" content="第8章 特殊图 · 8.6 生成树 · 最小生成树 · 基础层：最小生成树 MST（总权最小连通 / 边权）。理解最省成本连通问题。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+
+:root {
+  --ink: #2c1810;
+  --muted: #6b4a38;
+  --paper: #fff8ec;
+  --card: rgba(255, 253, 246, 0.92);
+  --line: rgba(116, 55, 31, 0.18);
+  --red: #d63b1d;
+  --red-2: #de5b3d;
+  --gold: #c58a1f;
+  --green: #2f7d57;
+  --blue: #2f5f9f;
+  --shadow: 0 18px 50px rgba(69, 31, 15, 0.14);
+  /* 与进阶层 (mst-index.html) 完全一致的图形配色 */
+  --node-default: #fff8f0;
+  --node-border: #d63b1d;
+  --node-start: #b8321a;
+  --node-current: #ffb400;
+  --node-visited: #ff8c75;
+  --edge-default: rgba(139, 0, 0, 0.2);
+  --edge-candidate: rgba(255, 180, 0, 0.7);
+  --edge-mst: #27c93f;
+  --edge-rejected: #c0392b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Noto Serif SC", "Microsoft YaHei", serif;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(222, 91, 61, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 8%, rgba(47, 95, 159, 0.14), transparent 26%),
+    linear-gradient(135deg, #fff7e6 0%, #f8ead3 45%, #f3dfc7 100%);
+  overflow: hidden;
+}
+.home-link {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(44, 24, 16, 0.82);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  backdrop-filter: blur(10px);
+}
+.app-container {
+  width: min(1440px, calc(100vw - 32px));
+  height: calc(100vh - 166px);
+  min-height: 640px;
+  margin: 74px auto 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 18px;
+}
+.side-panel,
+.glass-pane {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.side-panel {
+  border-radius: 8px;
+  padding: 20px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.glass-pane {
+  border-radius: 8px;
+  padding: 18px;
+  overflow: auto;
+}
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  order: 1;
+}
+.sidebar-header h1 {
+  margin: 0 0 6px;
+  font-family: "Ma Shan Zheng", "Noto Serif SC", cursive;
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #d63b1d;
+  letter-spacing: 0;
+}
+.sidebar-header h1 .highlight { color: #ffb400; }
+.sidebar-header .subtitle {
+  margin: 0;
+  color: #6b4a38;
+  font-size: 0.96rem;
+  font-style: normal;
+  line-height: 1.6;
+}
+.intro {
+  margin: 0 0 16px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+  order: 2;
+}
+.side-panel > #dm-ideo-page,
+.side-panel > .value-panel { order: 3; }
+.side-panel > #controls { order: 4; }
+.mission-card,
+.control-group,
+.value-panel {
+  border-radius: 8px;
+  border: 1px solid rgba(116, 55, 31, 0.16);
+  background: rgba(255,255,255,0.66);
+}
+.mission-card {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.mission-card b { color: var(--red); }
+.mission-card span { color: var(--muted); line-height: 1.6; }
+.visual-badge {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgba(47,95,159,0.1);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+.value-panel {
+  padding: 14px;
+  margin: 14px 0;
+  border-left: 4px solid var(--red);
+}
+.value-panel h3 { margin: 0 0 8px; font-size: 17px; color: var(--red); }
+.value-panel p { margin: 0; line-height: 1.7; color: #563c31; font-size: 14px; }
+.dim-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dim-list span {
+  border-radius: 999px;
+  background: rgba(197, 138, 31, 0.13);
+  color: #8a5d0b;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+#controls { display: grid; gap: 10px; }
+.control-group { padding: 12px; }
+.control-group label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #4e362d;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.control-group small { color: var(--muted); font-weight: 400; }
+.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ctl-btn {
+  border: 1px solid rgba(214, 59, 29, 0.35);
+  background: #fff;
+  color: var(--red);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+.ctl-btn:hover { background: var(--red); color: #fff; }
+.ctl-btn.full { grid-column: 1 / -1; }
+.ctl-btn.solid { background: var(--red); color: #fff; border-color: var(--red); }
+.ctl-btn.solid:hover { background: #b8321a; }
+.ctl-btn.ghost { border-color: rgba(116,55,31,0.3); color: var(--muted); }
+.ctl-btn.ghost:hover { background: rgba(116,55,31,0.08); color: var(--ink); }
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 9px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(116,55,31,0.12);
+  border-radius: 8px;
+}
+.stat-item.wide { grid-column: 1 / -1; }
+.stat-item.good { background: rgba(39, 201, 63, 0.1); border-color: rgba(39, 201, 63, 0.3); }
+.stat-label { font-size: 0.78rem; color: var(--muted); }
+.stat-value {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--red);
+  font-family: "JetBrains Mono", Consolas, monospace;
+}
+.stat-item.good .stat-value { color: #1f9d55; }
+
+/* ============ 右侧舞台 ============ */
+.logic-board {
+  display: grid;
+  grid-template-rows: minmax(330px, 1fr) auto;
+  gap: 12px;
+  min-height: 0;
+}
+.board-stage {
+  position: relative;
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.16);
+  background:
+    linear-gradient(90deg, rgba(116,55,31,0.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(116,55,31,0.05) 1px, transparent 1px),
+    rgba(255,255,255,0.58);
+  background-size: 28px 28px;
+  overflow: hidden;
+  min-height: 330px;
+}
+.board-stage svg { display: block; width: 100%; height: 100%; }
+.legend {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 12px;
+  border-radius: 10px;
+  display: flex;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(139, 0, 0, 0.08);
+  z-index: 10;
+  flex-wrap: wrap;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: #b8321a; }
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+.legend-line { width: 20px; height: 3px; border-radius: 2px; }
+
+/* —— 与进阶层一致的边/节点状态样式 —— */
+.edge-line { stroke: var(--edge-default); stroke-width: 2.5px; transition: all 0.3s ease; }
+.edge-hit { stroke: transparent; stroke-width: 18px; cursor: pointer; }
+.edge-hit:hover + .edge-line,
+.edge-line.hover { stroke-width: 4px; stroke: rgba(139, 0, 0, 0.4); }
+.edge-line.candidate {
+  stroke: var(--edge-candidate);
+  stroke-width: 4.5px;
+  stroke-dasharray: 8, 4;
+  animation: edgePulse 1.5s infinite;
+}
+.edge-line.mst { stroke: var(--edge-mst); stroke-width: 4.5px; }
+.edge-line.rejected {
+  stroke: var(--edge-rejected);
+  stroke-width: 3.5px;
+  stroke-dasharray: 4, 4;
+}
+@keyframes edgePulse { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+.edge-weight {
+  font-family: "Noto Serif SC", "Microsoft YaHei", serif;
+  font-size: 13px;
+  font-weight: 800;
+  fill: #fff;
+  pointer-events: none;
+  user-select: none;
+  paint-order: stroke;
+  stroke: #d63b1d;
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.edge-weight.on-mst { stroke: #1aab29; }
+.node-circle {
+  fill: var(--node-default);
+  stroke: var(--node-border);
+  stroke-width: 3px;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1));
+}
+.node-text {
+  font-family: "Noto Serif SC", "Microsoft YaHei", serif;
+  font-size: 13px;
+  font-weight: 700;
+  fill: #b8321a;
+  pointer-events: none;
+  user-select: none;
+}
+.node-circle.visited { fill: var(--node-visited); stroke: var(--node-visited); }
+.node-circle.visited + .node-text { fill: #fff; }
+.node-circle.current {
+  fill: var(--node-current);
+  stroke: var(--node-current);
+  stroke-width: 5px;
+  animation: nodePulse 1s infinite;
+}
+@keyframes nodePulse { 0%,100% { r: 26; } 50% { r: 29; } }
+
+/* —— 反馈区 —— */
+.board-feedback { display: grid; gap: 10px; }
+.judge-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.16);
+  background: rgba(255,255,255,0.78);
+  line-height: 1.6;
+  color: #5e4338;
+}
+.truth-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--green);
+  flex-shrink: 0;
+}
+.truth-chip.false { background: var(--red); }
+.truth-chip.wait { background: var(--gold); }
+.formula-panel {
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.16);
+  background: rgba(255,250,242,0.86);
+  padding: 12px 14px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--blue);
+  line-height: 1.9;
+  overflow-x: auto;
+}
+.formula-panel .fx-label { color: var(--muted); font-weight: 700; font-size: 13px; margin-right: 8px; font-family: "Noto Serif SC", serif; }
+.fx-term {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 1px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+.fx-term:hover { background: rgba(255,180,0,0.28); color: var(--red); }
+.fx-term.hot {
+  background: linear-gradient(135deg, rgba(255,180,0,0.32), rgba(222,91,61,0.22));
+  box-shadow: 0 0 0 2px rgba(197,138,31,0.45);
+  color: var(--red);
+  transform: translateY(-2px) scale(1.06);
+}
+.fx-sum { color: var(--red); }
+.chips-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chips-row .chips-label { font-size: 13px; color: var(--muted); font-weight: 700; }
+.edge-chip {
+  border: 1px solid rgba(116,55,31,0.25);
+  border-radius: 999px;
+  background: #fff;
+  color: #53362c;
+  padding: 6px 12px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.edge-chip:hover { border-color: var(--red); color: var(--red); transform: translateY(-1px); }
+.edge-chip.on {
+  background: rgba(39,201,63,0.14);
+  border-color: rgba(39,201,63,0.55);
+  color: #1a7d2c;
+}
+.edge-chip.on::before { content: "✓ "; }
+.edge-chip.err {
+  background: rgba(192,57,43,0.12);
+  border-color: var(--edge-rejected);
+  color: var(--edge-rejected);
+  animation: chipShake .4s ease;
+}
+.edge-chip.err::before { content: "✗ "; }
+.edge-chip.hint {
+  border-color: var(--edge-candidate);
+  background: rgba(255,180,0,0.16);
+  color: #8a5d0b;
+  animation: edgePulse 1.2s infinite;
+}
+@keyframes chipShake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  min-height: 72px;
+  padding: 14px 10px;
+  text-align: center;
+  color: inherit;
+  opacity: 0.72;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 920px) {
+  body { overflow: auto; }
+  .app-container {
+    width: min(100vw - 22px, 720px);
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    margin-bottom: 96px;
+  }
+  .side-panel, .glass-pane { max-height: none; }
+  .mission-card { grid-template-columns: 1fr; }
+  .board-stage { min-height: 300px; }
+  .btn-row { grid-template-columns: 1fr; }
+}
+
+  </style>
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body>
+  <a class="home-link" href="../../index.html">← 返回课程主页</a>
+  <div class="app-container">
+    <aside class="side-panel">
+      <div class="sidebar-header">
+        <h1>红色数理 <span class="highlight">基础层</span></h1>
+        <p class="subtitle">Kruskal 最小生成树 · 亲手搭一棵树</p>
+      </div>
+      <p class="intro">点击图中的边亲手搭建生成树：成圈会被拒绝，每加一条边公式逐项累加。完成后看看你的成本是否恰好最优。</p>
+
+      <div class="value-panel">
+        <h3>精打细算 · 普惠共享</h3>
+        <p>最小生成树以最低成本把所有节点连通，象征『用最少投入惠及所有人、不让一个村庄掉队』的普惠发展理念。贪心『步步选最优』汇成全局最优，启示我们：既要精打细算、勤俭办事，又要心怀全局、共享发展成果。</p>
+        <div class="dim-list"><span>普惠共享</span><span>勤俭节约</span><span>系统观念</span></div>
+      </div>
+
+      <div id="controls">
+        <div class="control-group">
+          <label><span>动手操作</span><small>点边 = 加入 / 撤销</small></label>
+          <div class="btn-row">
+            <button class="ctl-btn" id="hintBtn">💡 提示一步</button>
+            <button class="ctl-btn solid" id="autoBtn">▶ 自动一步</button>
+            <button class="ctl-btn ghost" id="shuffleBtn">🎲 换一张图</button>
+            <button class="ctl-btn ghost" id="resetBtn">↺ 重新开始</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label><span>建设进度</span><small>生成树需 n−1 条边</small></label>
+          <div class="stats-grid">
+            <div class="stat-item"><span class="stat-label">顶点数</span><strong class="stat-value" id="statN">6</strong></div>
+            <div class="stat-item"><span class="stat-label">已选边</span><strong class="stat-value" id="statK">0 / 5</strong></div>
+            <div class="stat-item"><span class="stat-label">当前成本</span><strong class="stat-value" id="statCost">0</strong></div>
+            <div class="stat-item good"><span class="stat-label">最优成本</span><strong class="stat-value" id="statBest">?</strong></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="glass-pane">
+      <section class="mission-card">
+        <span><b>互动任务：</b>亲手点边把六个根据地全部连通——不许成圈，尽量最省。</span>
+        <div class="visual-badge">点边搭树 + 判圈反馈</div>
+      </section>
+
+      <section class="logic-board">
+        <div class="board-stage">
+          <div class="legend">
+            <div class="legend-item"><span class="legend-line" style="background: var(--edge-mst)"></span><span>已选边</span></div>
+            <div class="legend-item"><span class="legend-line" style="background: var(--edge-candidate)"></span><span>提示/联动</span></div>
+            <div class="legend-item"><span class="legend-line" style="background: var(--edge-rejected)"></span><span>成圈被拒</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--node-visited)"></span><span>已连通</span></div>
+          </div>
+          <svg id="graphSvg" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid meet">
+            <g id="edgesGroup"></g>
+            <g id="nodesGroup"></g>
+          </svg>
+        </div>
+
+        <div class="board-feedback">
+          <div class="judge-strip">
+            <span class="truth-chip wait" id="judgeChip">开始吧</span>
+            <div id="judgeText">点击图中任意一条边，把它加入你的生成树。橙色虚线是提示；<b>再点一次绿边可以撤销</b>。</div>
+          </div>
+          <div class="formula-panel" id="formulaPanel"></div>
+          <div class="chips-row" id="edgeChips"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>© 2025-2026 湖南信息学院 · 计算机科学与工程课程资源库建设团队</div>
+    <div>版权所有 · 项目总负责人：谢鑫</div>
+  </footer>
+
+  <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "最小生成树 MST",
+                  "concepts": "总权最小连通 / 边权",
+                  "task": "理解最省成本连通问题。",
+                  "page": "mst-index-basic.html"
+            },
+            {
+                  "name": "Kruskal 与 Prim",
+                  "concepts": "并查集判圈 / 割边贪心",
+                  "task": "用两种贪心算法求 MST。",
+                  "page": "mst-index.html"
+            },
+            {
+                  "name": "网络规划与聚类",
+                  "concepts": "电网管网 / 单连接聚类",
+                  "task": "迁移到基建规划与聚类。",
+                  "page": "mst-index-extend.html"
+            }
+      ],
+      "chapter": "第8章 特殊图",
+      "section": "8.6 生成树 · 最小生成树",
+      "title": "最小生成树",
+      "grounding": "本节主题：带权连通图的最小生成树(MST)=总权最小的生成树。Kruskal（按边权升序加边、并查集判圈，O(E log E)）；Prim（从一点生长、每次加最小割边，O(E log V)）。MST 用于最省成本连通。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "要把所有村庄通上路/电，怎样连通总造价最低？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把建设成本抽象为边权，把『最省连通』抽象为 MST。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用 Kruskal/Prim 的贪心策略构造最小生成树。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "执行算法求 MST，理解贪心的正确性（割性质）。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "用本页交互运行 Kruskal/Prim，观察选边。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到电网/管网/通信网规划、聚类。"
+            }
+      ],
+      "ideology": {
+            "title": "精打细算 · 普惠共享",
+            "text": "最小生成树以最低成本把所有节点连通，象征『用最少投入惠及所有人、不让一个村庄掉队』的普惠发展理念。贪心『步步选最优』汇成全局最优，启示我们：既要精打细算、勤俭办事，又要心怀全局、共享发展成果。",
+            "dims": [
+                  "普惠共享",
+                  "勤俭节约",
+                  "系统观念"
+            ],
+            "quote": "全面建成小康社会，一个都不能少——最小生成树正是用最省的成本连通每一个节点。"
+      },
+      "reflect": [
+            "Kruskal 用并查集『判圈』，Prim 用优先队列『取最小割边』——两者贪心策略有何异同？",
+            "为什么贪心选择能得到全局最优的 MST（割性质/环性质）？",
+            "边权全不相同时 MST 唯一吗？有相等边权时呢？"
+      ],
+      "transfer": [
+            "电网、自来水管网、光纤网络的最省成本布设都是 MST 问题。",
+            {
+                  "t": "层次聚类",
+                  "d": "基于 MST 的单连接聚类如何把数据分组？与社区发现有何联系？"
+            }
+      ],
+      "uid": "8.6b",
+      "legacySection": "8.6 生成树（二）· 最小生成树"
+};
+  </script>
+  <script>
+(function () {
+  "use strict";
+  /* ================= 基础层：亲手搭最小生成树 =================
+   * 交互：点边加入 / 撤销；成圈判定 + 反馈；公式逐项累加、项↔边联动高亮；
+   *       排序边芯片；提示一步 / 自动一步（Kruskal 单步）；换图；最优判定。
+   * 图形样式与进阶层 (mst-index.html) 完全一致。 */
+
+  var SITES = ["上海", "嘉兴", "瑞金", "遵义", "延安", "西柏坡"];
+  var N = SITES.length;
+  var NODE_R = 26;
+  /* 固定拓扑（环 + 3 条弦），权重可重洗，全不相同 → MST 唯一 */
+  var TOPO = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,2],[1,4],[2,5]];
+
+  var svg = document.getElementById("graphSvg");
+  var edgesGroup = document.getElementById("edgesGroup");
+  var nodesGroup = document.getElementById("nodesGroup");
+  var judgeChip = document.getElementById("judgeChip");
+  var judgeText = document.getElementById("judgeText");
+  var formulaPanel = document.getElementById("formulaPanel");
+  var edgeChips = document.getElementById("edgeChips");
+  var statK = document.getElementById("statK");
+  var statCost = document.getElementById("statCost");
+  var statBest = document.getElementById("statBest");
+
+  var edges = [];        /* {u,v,w,id, line, hit, label} */
+  var chosenOrder = [];  /* 依加入顺序的 edge 引用 */
+  var hintEdge = null;
+  var nodeEls = [];
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
+  function positions() {
+    var cx = 450, cy = 232, r = 168;
+    return SITES.map(function (_, i) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / N;
+      return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+    });
+  }
+  function shuffledWeights() {
+    var pool = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    return pool;
+  }
+  function buildGraph(randomize) {
+    edgesGroup.innerHTML = ""; nodesGroup.innerHTML = "";
+    edges = []; chosenOrder = []; hintEdge = null; nodeEls = [];
+    var ws = randomize ? shuffledWeights() : [3, 5, 2, 4, 6, 7, 8, 9, 10];
+    var pos = positions();
+    TOPO.forEach(function (p, i) {
+      var u = p[0], v = p[1], w = ws[i];
+      var a = pos[u], b = pos[v];
+      var hit = svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, "class": "edge-hit" });
+      var line = svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, "class": "edge-line" });
+      var label = svgEl("text", { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, "class": "edge-weight", "text-anchor": "middle", dy: ".35em" });
+      label.textContent = w;
+      edgesGroup.appendChild(hit); edgesGroup.appendChild(line); edgesGroup.appendChild(label);
+      var e = { u: u, v: v, w: w, id: u + "-" + v, line: line, hit: hit, label: label };
+      hit.addEventListener("click", function () { tryToggle(e); });
+      hit.addEventListener("mouseenter", function () { if (!isChosen(e)) e.line.classList.add("hover"); });
+      hit.addEventListener("mouseleave", function () { e.line.classList.remove("hover"); });
+      edges.push(e);
+    });
+    pos.forEach(function (p, i) {
+      var g = svgEl("g", { transform: "translate(" + p.x + "," + p.y + ")" });
+      var c = svgEl("circle", { r: NODE_R, "class": "node-circle" });
+      var t = svgEl("text", { "class": "node-text", "text-anchor": "middle", dy: ".35em" });
+      t.textContent = SITES[i];
+      g.appendChild(c); g.appendChild(t); nodesGroup.appendChild(g);
+      nodeEls.push(c);
+    });
+    setJudge("wait", "开始吧", "点击图中任意一条边，把它加入你的生成树。橙色虚线是提示；<b>再点一次绿边可以撤销</b>。");
+    render();
+  }
+
+  /* ---------- 并查集 & 最优解 ---------- */
+  function unionFind(sel) {
+    var p = []; for (var i = 0; i < N; i++) p.push(i);
+    function find(x) { while (p[x] !== x) { p[x] = p[p[x]]; x = p[x]; } return x; }
+    sel.forEach(function (e) { p[find(e.u)] = find(e.v); });
+    return find;
+  }
+  function isChosen(e) { return chosenOrder.indexOf(e) >= 0; }
+  function optimal() {
+    var sorted = edges.slice().sort(function (a, b) { return a.w - b.w; });
+    var sel = [], cost = 0;
+    sorted.forEach(function (e) {
+      var f = unionFind(sel);
+      if (f(e.u) !== f(e.v)) { sel.push(e); cost += e.w; }
+    });
+    return { edges: sel, cost: cost };
+  }
+  function safeMinEdge() {
+    var f = unionFind(chosenOrder);
+    var best = null;
+    edges.forEach(function (e) {
+      if (f(e.u) !== f(e.v) && (!best || e.w < best.w)) best = e;
+    });
+    return best;
+  }
+  function cyclePath(e) {
+    /* 已选边构成森林，找 u→v 的树路径（若连通则形成回路） */
+    var adj = {}; chosenOrder.forEach(function (t) {
+      (adj[t.u] = adj[t.u] || []).push([t.v, t]);
+      (adj[t.v] = adj[t.v] || []).push([t.u, t]);
+    });
+    var prev = {}, q = [e.u], seen = {}; seen[e.u] = true;
+    while (q.length) {
+      var x = q.shift();
+      if (x === e.v) break;
+      (adj[x] || []).forEach(function (pair) {
+        if (!seen[pair[0]]) { seen[pair[0]] = true; prev[pair[0]] = x; q.push(pair[0]); }
+      });
+    }
+    var path = [], cur = e.v;
+    while (cur !== undefined && cur !== e.u) { path.push(cur); cur = prev[cur]; }
+    path.push(e.u); path.reverse();
+    return path;
+  }
+
+  /* ---------- 交互 ---------- */
+  function tryToggle(e) {
+    clearHint();
+    if (isChosen(e)) {
+      chosenOrder.splice(chosenOrder.indexOf(e), 1);
+      setJudge("wait", "已撤销", "撤下了 " + edgeName(e) + "。继续挑选更省的连接吧。");
+      render();
+      return;
+    }
+    var f = unionFind(chosenOrder);
+    if (f(e.u) === f(e.v)) {
+      var path = cyclePath(e);
+      flashReject(e);
+      setJudge("false", "成圈被拒", "加入 " + edgeName(e) + " 会形成回路 <b>" +
+        path.map(function (i) { return esc(SITES[i]); }).join(" → ") + " → " + esc(SITES[e.u]) +
+        "</b>——树中任意两点只能有一条通路，这笔钱花得冤枉。");
+      render(e);
+      return;
+    }
+    chosenOrder.push(e);
+    var done = chosenOrder.length === N - 1;
+    if (done) { judgeDone(); } else {
+      setJudge("ok", "已加入", "接入 " + edgeName(e) + "（成本 " + e.w + "）。还差 " + (N - 1 - chosenOrder.length) + " 条边连通全网。");
+    }
+    render(null, e);
+  }
+  function judgeDone() {
+    var cost = sum();
+    var best = optimal().cost;
+    if (cost === best) {
+      setJudge("ok", "恰好最优", "全部根据地已连通！你的总成本 <b>" + cost + "</b> 恰好等于最小生成树成本 w(MST)=" + best + "。一分钱都没多花。");
+    } else {
+      setJudge("false", "仍可更省", "已连通，但总成本 <b>" + cost + "</b> 比最优的 " + best + " 多了 <b>" + (cost - best) + "</b>。点掉一条贵边（绿边可撤销），换条便宜的试试。");
+    }
+  }
+  function edgeName(e) { return esc(SITES[e.u]) + "–" + esc(SITES[e.v]) + "(" + e.w + ")"; }
+  function sum() { return chosenOrder.reduce(function (s, e) { return s + e.w; }, 0); }
+  function flashReject(e) {
+    e.line.classList.add("rejected");
+    setTimeout(function () { e.line.classList.remove("rejected"); syncEdgeClasses(); }, 900);
+  }
+  function clearHint() {
+    if (hintEdge) { hintEdge = null; syncEdgeClasses(); renderChips(); }
+  }
+  function setJudge(kind, chip, html) {
+    judgeChip.className = "truth-chip" + (kind === "false" ? " false" : kind === "wait" ? " wait" : "");
+    judgeChip.textContent = chip;
+    judgeText.innerHTML = html;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function syncEdgeClasses(rejectedEdge) {
+    edges.forEach(function (e) {
+      var cls = "edge-line";
+      if (isChosen(e)) cls += " mst";
+      else if (e === hintEdge) cls += " candidate";
+      if (e === rejectedEdge) cls += " rejected";
+      e.line.setAttribute("class", cls);
+      e.label.setAttribute("class", "edge-weight" + (isChosen(e) ? " on-mst" : ""));
+    });
+  }
+  function syncNodes() {
+    var touched = {};
+    chosenOrder.forEach(function (e) { touched[e.u] = touched[e.v] = true; });
+    nodeEls.forEach(function (c, i) {
+      c.setAttribute("class", "node-circle" + (touched[i] ? " visited" : ""));
+    });
+  }
+  function renderFormula(newEdge) {
+    if (!chosenOrder.length) {
+      formulaPanel.innerHTML = '<span class="fx-label">成本累计</span>w(T) = 0　<span style="color:#9b7a68;font-size:13px;font-family:\'Noto Serif SC\',serif;font-weight:400">（每加一条边，这里就多一项；悬停某一项可在图中定位对应的边）</span>';
+      return;
+    }
+    var parts = chosenOrder.map(function (e, i) {
+      return '<span class="fx-term' + (e === newEdge ? " hot" : "") + '" data-i="' + i + '">' + e.w + "</span>";
+    });
+    formulaPanel.innerHTML = '<span class="fx-label">成本累计</span>w(T) = ' + parts.join(" + ") +
+      ' = <span class="fx-sum">' + sum() + "</span>" +
+      (chosenOrder.length === N - 1 ? '　<span style="color:#1a7d2c;font-family:\'Noto Serif SC\',serif;font-size:13px;font-weight:700">n−1 条边已集齐 ✓</span>' : "");
+    Array.prototype.forEach.call(formulaPanel.querySelectorAll(".fx-term"), function (span) {
+      var e = chosenOrder[Number(span.getAttribute("data-i"))];
+      span.addEventListener("mouseenter", function () { e.line.classList.add("candidate"); });
+      span.addEventListener("mouseleave", function () { syncEdgeClasses(); });
+      span.addEventListener("click", function () { tryToggle(e); });
+    });
+  }
+  function renderChips() {
+    var sorted = edges.slice().sort(function (a, b) { return a.w - b.w; });
+    edgeChips.innerHTML = '<span class="chips-label">按权排序：</span>';
+    sorted.forEach(function (e) {
+      var b = document.createElement("button");
+      b.className = "edge-chip" + (isChosen(e) ? " on" : e === hintEdge ? " hint" : "");
+      b.textContent = SITES[e.u] + "–" + SITES[e.v] + " (" + e.w + ")";
+      b.addEventListener("mouseenter", function () { if (!isChosen(e)) e.line.classList.add("candidate"); });
+      b.addEventListener("mouseleave", function () { syncEdgeClasses(); });
+      b.addEventListener("click", function () {
+        var wasChosen = isChosen(e);
+        tryToggle(e);
+        if (!wasChosen && !isChosen(e)) { b.classList.add("err"); setTimeout(function () { b.classList.remove("err"); }, 800); }
+      });
+      edgeChips.appendChild(b);
+    });
+  }
+  function render(rejectedEdge, newEdge) {
+    syncEdgeClasses(rejectedEdge);
+    syncNodes();
+    renderFormula(newEdge);
+    renderChips();
+    statK.textContent = chosenOrder.length + " / " + (N - 1);
+    statCost.textContent = sum();
+    statBest.textContent = optimal().cost;
+  }
+
+  /* ---------- 按钮 ---------- */
+  document.getElementById("hintBtn").addEventListener("click", function () {
+    if (chosenOrder.length === N - 1) { setJudge("ok", "已完成", "树已经搭好了。想再来一次可点「重新开始」或「换一张图」。"); return; }
+    hintEdge = safeMinEdge();
+    if (hintEdge) {
+      setJudge("wait", "提示", "当前最省的安全选择是 <b>" + edgeName(hintEdge) + "</b>（橙色虚线）——这正是 Kruskal 下一步会选的边。");
+      syncEdgeClasses(); renderChips();
+    }
+  });
+  document.getElementById("autoBtn").addEventListener("click", function () {
+    if (chosenOrder.length === N - 1) { setJudge("ok", "已完成", "树已经搭好了。想再来一次可点「重新开始」或「换一张图」。"); return; }
+    var e = safeMinEdge();
+    if (e) tryToggle(e);
+  });
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    chosenOrder = []; hintEdge = null;
+    setJudge("wait", "重新开始", "边已全部撤下。这次试试完全不用提示？");
+    render();
+  });
+  document.getElementById("shuffleBtn").addEventListener("click", function () { buildGraph(true); });
+
+  buildGraph(false);
+})();
+  </script>
+  <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+  <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

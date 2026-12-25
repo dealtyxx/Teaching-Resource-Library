@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9.10 智能制造工艺流程案例 · 拓展层：工作流与并行 | 离散数学课程资源库</title>
+  <meta name="description" content="第9章 代数系统 · 9.10 智能制造工艺流程案例 · 拓展层：工作流与并行（先后相加 / 同时取较大）。安排能同时做的工序，算出最短工时。案例互动页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="theme-color" content="#D63B1D">
+  <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/9%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F/9.10%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E5%B7%A5%E8%89%BA%E6%B5%81%E7%A8%8B%E6%A1%88%E4%BE%8B/smart_manufacturing_optimization-extend.html">
+  <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+  <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="9.10 智能制造工艺流程案例 · 拓展层：工作流与并行 | 离散数学课程资源库">
+  <meta property="og:description" content="第9章 代数系统 · 9.10 智能制造工艺流程案例 · 拓展层：工作流与并行（先后相加 / 同时取较大）。安排能同时做的工序，算出最短工时。案例互动页面，湖南信息学院离散数学课程思政资源。">
+  <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/9%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F/9.10%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E5%B7%A5%E8%89%BA%E6%B5%81%E7%A8%8B%E6%A1%88%E4%BE%8B/smart_manufacturing_optimization-extend.html">
+  <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="9.10 智能制造工艺流程案例 · 拓展层：工作流与并行 | 离散数学课程资源库">
+  <meta name="twitter:description" content="第9章 代数系统 · 9.10 智能制造工艺流程案例 · 拓展层：工作流与并行（先后相加 / 同时取较大）。安排能同时做的工序，算出最短工时。案例互动页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+
+:root {
+  --ink: #2c1810;
+  --muted: #6b4a38;
+  --paper: #fff8ec;
+  --card: rgba(255, 253, 246, 0.92);
+  --line: rgba(116, 55, 31, 0.18);
+  --red: #d63b1d;
+  --red-2: #de5b3d;
+  --gold: #c58a1f;
+  --green: #2f7d57;
+  --blue: #2f5f9f;
+  --shadow: 0 18px 50px rgba(69, 31, 15, 0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Noto Serif SC", "Microsoft YaHei", serif;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(222, 91, 61, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 8%, rgba(47, 95, 159, 0.14), transparent 26%),
+    linear-gradient(135deg, #fff7e6 0%, #f8ead3 45%, #f3dfc7 100%);
+  overflow: hidden;
+}
+.home-link {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(44, 24, 16, 0.82);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  backdrop-filter: blur(10px);
+}
+.app-container {
+  width: min(1440px, calc(100vw - 32px));
+  height: calc(100vh - 166px);
+  min-height: 640px;
+  margin: 74px auto 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 18px;
+}
+.side-panel,
+.glass-pane {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.side-panel {
+    display: flex;
+  flex-direction: column;
+border-radius: 8px;
+  padding: 20px;
+  overflow: auto;
+}
+.glass-pane {
+  border-radius: 8px;
+  padding: 18px;
+  overflow: auto;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 59, 29, 0.22);
+  color: var(--red);
+  background: rgba(214, 59, 29, 0.08);
+  font-size: 12px;
+  font-weight: 700;
+}
+h1 {
+  margin: 14px 0 8px;
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  order: 1;
+}
+.side-panel > * {
+  order: 5;
+}
+.side-panel > .sidebar-header {
+  order: 1;
+}
+.window-controls {
+  height: 1.1em;
+  line-height: 1.1;
+}
+.sidebar-header.no-controls .window-controls {
+  display: none;
+}
+.sidebar-header h1 {
+  margin: 0;
+  font-family: "Ma Shan Zheng", "Noto Serif SC", cursive;
+  font-size: var(--sidebar-title-size, 1.8rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: #d63b1d;
+  letter-spacing: 0;
+}
+.sidebar-header h1 .highlight {
+  color: #ffb400;
+  font-weight: 700;
+}
+.sidebar-header .subtitle {
+  margin: -5px 0 0;
+  color: #6b4a38;
+  font-size: 0.96rem;
+  font-style: normal;
+  line-height: 1.6;
+}
+.intro {
+    order: 2;
+  margin: 0 0 16px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.side-panel > #dm-ideo-page,
+.side-panel > .value-panel {
+  order: 3;
+}
+.side-panel > #controls,
+.side-panel > .controls-wrapper {
+  order: 4;
+}
+.mission-card,
+.control-group,
+.value-panel,
+.result-card {
+  border-radius: 8px;
+  border: 1px solid rgba(116, 55, 31, 0.16);
+  background: rgba(255,255,255,0.66);
+}
+.mission-card {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.mission-card b { color: var(--red); }
+.mission-card span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.visual-badge {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgba(47,95,159,0.1);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+.value-panel {
+  padding: 14px;
+  margin: 14px 0;
+  border-left: 4px solid var(--red);
+}
+.value-panel h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: var(--red);
+}
+.value-panel p {
+  margin: 0;
+  line-height: 1.7;
+  color: #563c31;
+  font-size: 14px;
+}
+.dim-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.dim-list span {
+  border-radius: 999px;
+  background: rgba(197, 138, 31, 0.13);
+  color: #8a5d0b;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+#controls {
+  display: grid;
+  gap: 10px;
+}
+.control-group {
+  padding: 12px;
+}
+.control-group label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #4e362d;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.control-group small {
+  color: var(--muted);
+  font-weight: 400;
+}
+select,
+input[type="range"] {
+  width: 100%;
+}
+select {
+  min-height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.22);
+  background: #fffaf2;
+  color: var(--ink);
+  padding: 0 10px;
+  font: inherit;
+}
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--red);
+}
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.logic-board {
+  min-height: 360px;
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.16);
+  background:
+    linear-gradient(90deg, rgba(116,55,31,0.06) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(116,55,31,0.06) 1px, transparent 1px),
+    rgba(255,255,255,0.56);
+  background-size: 28px 28px;
+  padding: 18px;
+  overflow: hidden;
+}
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.node-card,
+.gate-card,
+.table-wrap,
+.proof-card,
+.meter-card {
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.18);
+  background: rgba(255,255,255,0.84);
+  padding: 14px;
+  box-shadow: 0 8px 22px rgba(69,31,15,0.08);
+}
+.node-card strong,
+.gate-card strong,
+.proof-card strong,
+.meter-card strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.truth-on { border-color: rgba(47,125,87,0.5); background: rgba(47,125,87,0.12); }
+.truth-off { border-color: rgba(214, 59, 29,0.4); background: rgba(214, 59, 29,0.09); }
+.truth-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  height: 34px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: #fff;
+  background: var(--green);
+}
+.truth-chip.false { background: var(--red); }
+.gate-symbol {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(214, 59, 29,0.12), rgba(47,95,159,0.13));
+  font-size: 42px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: var(--red);
+}
+.formula-line {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: #2c1810;
+}
+.stack {
+  display: grid;
+  gap: 10px;
+}
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.flow .node-card { min-height: 112px; }
+.arrow {
+  color: var(--gold);
+  font-weight: 800;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+}
+th, td {
+  border-bottom: 1px solid rgba(116,55,31,0.14);
+  padding: 8px 7px;
+  text-align: center;
+}
+th {
+  background: rgba(214, 59, 29,0.08);
+  color: var(--red);
+}
+tr.hot td { background: rgba(47,125,87,0.1); }
+tr.warn td { background: rgba(214, 59, 29,0.08); }
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pill {
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: #53362c;
+  background: rgba(197,138,31,0.14);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 700;
+}
+.result-card {
+  margin-top: 14px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 12px;
+  align-items: stretch;
+}
+#formulaText,
+#resultValue,
+#resultExtra {
+  border-radius: 8px;
+  padding: 12px;
+  background: rgba(255,250,242,0.86);
+  line-height: 1.7;
+}
+#formulaText {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: var(--blue);
+}
+#resultValue {
+  font-weight: 800;
+  color: var(--red);
+}
+#resultExtra {
+  grid-column: 1 / -1;
+  color: #5e4338;
+}
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  min-height: 72px;
+  padding: 14px 10px;
+  text-align: center;
+  color: inherit;
+    opacity: 0.72;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 920px) {
+  body { overflow: auto; }
+  .app-container {
+    width: min(100vw - 22px, 720px);
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    margin-bottom: 96px;
+  }
+  .side-panel, .glass-pane { max-height: none; }
+  .viz-grid, .flow, .result-card { grid-template-columns: 1fr; }
+  #resultExtra { grid-column: auto; }
+  .mission-card { grid-template-columns: 1fr; }
+}
+
+.logic-board {
+  display: grid;
+  grid-template-rows: 318px auto;
+  gap: 12px;
+  min-height: 0;
+}
+.graph-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border-radius: 8px;
+  display: block;
+  background:
+    linear-gradient(90deg, rgba(116,55,31,0.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(116,55,31,0.05) 1px, transparent 1px),
+    rgba(255,255,255,0.58);
+  background-size: 28px 28px;
+}
+#vizText {
+  display: grid;
+  gap: 8px;
+}
+.graph-summary {
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.16);
+  background: rgba(255,255,255,0.78);
+  padding: 12px;
+  color: #5e4338;
+  line-height: 1.65;
+}
+.matrix-grid {
+  display: inline-grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.82);
+  border: 1px solid rgba(116,55,31,0.18);
+}
+.matrix-cell {
+  min-width: 28px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  background: rgba(47,95,159,0.08);
+  color: #253447;
+  font-weight: 800;
+}
+.matrix-cell.hot {
+  background: rgba(214, 59, 29,0.14);
+  color: var(--red);
+}
+@media (max-width: 920px) {
+  .logic-board { grid-template-rows: 300px auto; }
+  .graph-canvas { min-height: 280px; }
+}
+
+  .math-table { width: 100%; border-collapse: collapse; margin-top: 10px; overflow: hidden; border-radius: 8px; }
+  .math-table th, .math-table td { border: 1px solid rgba(151, 64, 45, .16); padding: 6px 8px; text-align: center; }
+  .math-table th { background: rgba(213, 73, 43, .08); color: #b8321a; }
+  .math-table td.hot { background: rgba(213, 73, 43, .13); color: #971f15; font-weight: 800; }
+  .truth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin-top: 10px; }
+  .truth-grid span { border: 1px solid rgba(151, 64, 45, .16); border-radius: 8px; padding: 8px; background: rgba(255,255,255,.72); }
+  .truth-grid b { color: #d63b1d; }
+  .meter { height: 9px; border-radius: 999px; background: rgba(42,82,152,.12); overflow: hidden; margin-top: 6px; }
+  .meter i { display: block; height: 100%; background: linear-gradient(90deg,#2f7d57,#d33a24); border-radius: inherit; }
+
+  </style>
+    <link rel="stylesheet" href="../lib/lab_kit.css">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body>
+  <a class="home-link" href="../../index.html">← 返回课程主页</a>
+  <div class="app-container">
+    <aside class="side-panel">
+      <div class="sidebar-header" style="--sidebar-title-size: 2rem;">
+        <div class="window-controls">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <h1>红色数理 <span class="highlight">拓展层</span></h1>
+        <p class="subtitle">工艺流程闭环运算台</p>
+      </div>
+      <p class="intro">两台机器可以同时开工，但有的工序必须等。先理清谁等谁，再算最短工时。</p>
+
+      <div class="value-panel">
+        <h3>制造强国 · 精益求精</h3>
+        <p>智能制造的工艺优化追求精益求精、提质增效。用代数系统刻画工序组合、用同态映射成本时间，使优化有章可循，体现工匠精神与制造强国的奋斗目标——把每一道工序都做到极致，把核心技术握在自己手中。</p>
+        <div class="dim-list"><span>制造强国</span><span>工匠精神</span><span>精益求精</span></div>
+      </div>
+
+      <div id="controls"></div>
+    </aside>
+
+    <main class="glass-pane">
+      <section class="mission-card">
+        <span><b>互动任务：</b>选出能同时做的工序，算出最快几分钟做完。</span>
+        <div class="visual-badge">先后相加 · 同时取较大</div>
+      </section>
+
+      <section class="logic-board" id="vizArea"></section>
+
+      <section class="result-card">
+        <div id="formulaText">等待交互</div>
+        <div id="resultValue">等待判定</div>
+        <div id="resultExtra"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>© 2025-2026 湖南信息学院 · 计算机科学与工程课程资源库建设团队</div>
+    <div>版权所有 · 项目总负责人：谢鑫</div>
+  </footer>
+
+  <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "工序串联运算",
+                  "concepts": "工序段 / 串联 / 空工序",
+                  "task": "判断工序串联满足哪些运算律。",
+                  "page": "smart_manufacturing_optimization-basic.html"
+            },
+            {
+                  "name": "半群与同态",
+                  "concepts": "混合的结合律 / 映射到用量向量",
+                  "task": "检验映射是否保持混合运算，再解配料方程。",
+                  "page": "smart_manufacturing_optimization.html"
+            },
+            {
+                  "name": "工作流与并行",
+                  "concepts": "先后相加 / 同时取较大",
+                  "task": "安排能同时做的工序，算出最短工时。",
+                  "page": "smart_manufacturing_optimization-extend.html"
+            }
+      ],
+      "chapter": "第9章 代数系统",
+      "section": "9.10 智能制造工艺流程案例",
+      "title": "代数系统应用 · 智能制造工艺优化",
+      "grounding": "本节主题：用代数系统/半群刻画工艺流程的串联组合——把工序抽象为元素、工序串联抽象为运算（结合律保证分段合并一致），用单位元表示空操作，用同态把工艺映射到成本/时间，体会代数结构在流程优化中的应用。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "复杂工艺由工序串联而成，如何用代数刻画并优化组合？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把工序与串联抽象为半群的元素与运算。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用结合律保证分段合并一致、用同态映射到成本。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "分析工艺组合的代数性质，优化流程顺序。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "用本页交互组合工艺，验证一致性与优化。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到流程自动化、工作流引擎、编译优化。"
+            }
+      ],
+      "ideology": {
+            "title": "制造强国 · 精益求精",
+            "text": "智能制造的工艺优化追求精益求精、提质增效。用代数系统刻画工序组合、用同态映射成本时间，使优化有章可循，体现工匠精神与制造强国的奋斗目标——把每一道工序都做到极致，把核心技术握在自己手中。",
+            "dims": [
+                  "制造强国",
+                  "工匠精神",
+                  "精益求精"
+            ],
+            "quote": "执着专注、精益求精——工艺流程的每一次代数化优化，都是迈向智能制造的扎实一步。"
+      },
+      "reflect": [
+            "工序串联满足结合律意味着什么（分段合并与整体合并一致）？",
+            "用同态把工艺映射到『总耗时/总成本』，为什么要求映射保持串联运算？",
+            "工艺组合一般不交换（顺序不能乱），这给优化带来什么约束？"
+      ],
+      "transfer": [
+            "工作流引擎、编译器的指令流水都用半群/幺半群刻画可结合的串联。",
+            {
+                  "t": "流程并行化",
+                  "d": "哪些工序可并行（交换）、哪些必须串行？如何用代数性质判断？"
+            }
+      ],
+      "uid": "9.10",
+      "radar": true,
+      "case": true
+};
+  </script>
+  <script>window.ALGEBRA_LAB = "process-extend";</script>
+  <script src="../lib/algebra_math.js"></script>
+  <script src="../lib/lab_kit.js"></script>
+  <script src="../lib/system_labs.js"></script>
+  <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+  <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

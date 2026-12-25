@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.6 二元关系的闭包 · 进阶层：传递闭包 | 离散数学课程资源库</title>
+    <meta name="description" content="第3章 二元关系 · 3.6 二元关系的闭包 · 进阶层：传递闭包（r(R)·s(R)·t(R) / t(R)=R∪R²∪… / 新增的边）。会求传递闭包并理解最小性。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/3%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB/3.6%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB%E7%9A%84%E9%97%AD%E5%8C%85/closures.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="3.6 二元关系的闭包 · 进阶层：传递闭包 | 离散数学课程资源库">
+    <meta property="og:description" content="第3章 二元关系 · 3.6 二元关系的闭包 · 进阶层：传递闭包（r(R)·s(R)·t(R) / t(R)=R∪R²∪… / 新增的边）。会求传递闭包并理解最小性。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/3%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB/3.6%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB%E7%9A%84%E9%97%AD%E5%8C%85/closures.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3.6 二元关系的闭包 · 进阶层：传递闭包 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第3章 二元关系 · 3.6 二元关系的闭包 · 进阶层：传递闭包（r(R)·s(R)·t(R) / t(R)=R∪R²∪… / 新增的边）。会求传递闭包并理解最小性。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="closures.css?v=graph-fix-20260617c">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">关系闭包 · 完善社会网络</p>
+            </div>
+            <div class="header-controls">
+                <div class="closure-buttons">
+                    <button class="apple-btn closure-btn" data-closure="reflexive" aria-label="自反闭包 Reflexive">
+                        <span class="btn-icon">🌟</span>
+                        <div class="btn-content">
+                            <span class="btn-text">自反闭包</span>
+                            <span class="btn-sub">Reflexive</span>
+                        </div>
+                    </button>
+                    <button class="apple-btn closure-btn" data-closure="symmetric" aria-label="对称闭包 Symmetric">
+                        <span class="btn-icon">🤝</span>
+                        <div class="btn-content">
+                            <span class="btn-text">对称闭包</span>
+                            <span class="btn-sub">Symmetric</span>
+                        </div>
+                    </button>
+                    <button class="apple-btn closure-btn" data-closure="transitive" aria-label="传递闭包 Transitive">
+                        <span class="btn-icon">🔗</span>
+                        <div class="btn-content">
+                            <span class="btn-text">传递闭包</span>
+                            <span class="btn-sub">Transitive</span>
+                        </div>
+                    </button>
+                </div>
+                <button id="resetBtn" class="apple-btn secondary-btn">
+                    <span class="btn-icon">🔄</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="comparison-stage">
+            <!-- Left: Original Relation -->
+            <section class="view-panel original-panel">
+                <div class="panel-header">
+                    <h3>原始关系 (Original Relation)</h3>
+                    <p class="panel-sub">R = {(1,2), (2,3), (3,4)}</p>
+                </div>
+                <div class="graph-container" id="graphOriginal">
+                    <svg class="graph-svg" id="svgOriginal">
+                        <defs>
+                            <marker id="arrow-original" markerWidth="12" markerHeight="8" refX="12" refY="4"
+                                orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 8">
+                                <polygon points="0 0, 12 4, 0 8" fill="#7a7a7a" />
+                            </marker>
+                        </defs>
+                    </svg>
+                    <div class="nodes-layer" id="nodesOriginal"></div>
+                </div>
+            </section>
+
+            <!-- Right: Closure Result -->
+            <section class="view-panel closure-panel">
+                <div class="panel-header">
+                    <h3 id="closureTitle">闭包结果 (Closure Result)</h3>
+                    <p class="panel-sub" id="closureSub">选择一个闭包操作</p>
+                </div>
+                <div class="graph-container" id="graphClosure">
+                    <svg class="graph-svg" id="svgClosure">
+                        <defs>
+                            <marker id="arrow-original-c" markerWidth="12" markerHeight="8" refX="12" refY="4"
+                                orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 8">
+                                <polygon points="0 0, 12 4, 0 8" fill="#7a7a7a" />
+                            </marker>
+                            <marker id="arrow-added" markerWidth="12" markerHeight="8" refX="12" refY="4"
+                                orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 8">
+                                <polygon points="0 0, 12 4, 0 8" fill="#c58a1f" />
+                            </marker>
+                        </defs>
+                    </svg>
+                    <div class="nodes-layer" id="nodesClosure"></div>
+                </div>
+                <div class="stats-bar" id="statsBar">
+                    <div class="stat-item">
+                        <span class="stat-label">原始边数:</span>
+                        <span class="stat-value" id="originalCount">3</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">新增边数:</span>
+                        <span class="stat-value added" id="addedCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">总边数:</span>
+                        <span class="stat-value" id="totalCount">3</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="insight-footer">
+            <div class="insight-content">
+                <h4 id="insightTitle">准备就绪</h4>
+                <p id="insightText">点击闭包按钮，探索三种闭包如何完善网络，构建更加紧密的联系。</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="closures.js?v=graph-fix-20260617c"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+        {"name": "自反闭包与对称闭包", "concepts": "r(R)=R∪I / s(R)=R∪R⁻¹ / 最小添加", "task": "理解『最小补全使其具备某性质』。", "page": "closures-basic.html"},
+        {"name": "传递闭包", "concepts": "r(R)·s(R)·t(R) / t(R)=R∪R²∪… / 新增的边", "task": "会求传递闭包并理解最小性。", "page": "closures.html"},
+        {"name": "三闭包对照与可达应用", "concepts": "r/s/t 对照 / 可达性 / 祖先·递归查询", "task": "迁移到可达、族谱与数据库递归。", "page": "closures-extend.html"}
+      ],
+      "chapter": "第3章 二元关系",
+      "section": "3.6 二元关系的闭包",
+      "title": "二元关系的闭包",
+      "grounding": "本节主题：闭包是『最小地添加有序对使其具备某性质』。自反闭包 r(R)=R∪I_A；对称闭包 s(R)=R∪R⁻¹；传递闭包 t(R)=R∪R²∪…∪Rⁿ（n=|A|）。本页固定 R={(1,2),(2,3),(3,4)}，左图是 R，右图是闭包，另列新增的边数；只显示结果，不演示求 t(R) 的算法。",
+      "steps": [
+        {
+          "name": "情境引入",
+          "desc": "已知部分直接联系，如何补全所有『应当存在』的间接联系？"
+        },
+        {
+          "name": "对象抽取",
+          "desc": "把『最小补全』抽象为闭包运算。"
+        },
+        {
+          "name": "结构建模",
+          "desc": "用 r(R)、s(R)、t(R) 建模三类闭包。"
+        },
+        {
+          "name": "推理求解",
+          "desc": "先写出每种闭包要补哪些有序对，再点按钮核对。"
+        },
+        {
+          "name": "程序验证",
+          "desc": "对照左右两图和新增边数，想一想少补一条会缺什么。"
+        },
+        {
+          "name": "迁移反思",
+          "desc": "迁移到可达性、祖先推断、知识推理。"
+        }
+      ],
+      "ideology": {
+        "title": "完善网络 · 推己及人",
+        "text": "传递闭包把『一步联系』推演成『可达全局』，体现由点及面、推己及人、完善社会网络的治理理念。闭包的『最小性』提醒我们：补全联系要恰如其分、不画蛇添足——既不遗漏应然，也不臆造虚假联系。",
+        "dims": [
+          "系统观念",
+          "辩证思维",
+          "治理智慧"
+        ],
+        "quote": "老吾老以及人之老——传递闭包正是把仁爱与联系『由近及远』推及全局的数学过程。"
+      },
+      "reflect": [
+        "为什么传递闭包只需算到 Rⁿ（n=|A|）就够了？再高次幂为何不产生新联系？",
+        "闭包强调『最小性』——若多加了有序对，还算闭包吗？为什么最小性重要？",
+        "Warshall 算法为何比逐次求幂再取并更高效？"
+      ],
+      "transfer": [
+        "祖先关系=亲子关系的传递闭包；可达性=邻接关系的传递闭包——本节直通第3.8节与图论。",
+        {
+          "t": "数据库递归查询",
+          "d": "SQL 的 WITH RECURSIVE 求层级闭包，正是传递闭包的工程实现。"
+        }
+      ],
+      "uid": "3.6"
+    };
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9.10 智能制造工艺流程案例 · 进阶层：半群与同态 | 离散数学课程资源库</title>
+    <meta name="description" content="第9章 代数系统 · 9.10 智能制造工艺流程案例 · 进阶层：半群与同态（混合的结合律 / 映射到用量向量）。检验映射是否保持混合运算，再解配料方程。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/9%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F/9.10%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E5%B7%A5%E8%89%BA%E6%B5%81%E7%A8%8B%E6%A1%88%E4%BE%8B/smart_manufacturing_optimization.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="9.10 智能制造工艺流程案例 · 进阶层：半群与同态 | 离散数学课程资源库">
+    <meta property="og:description" content="第9章 代数系统 · 9.10 智能制造工艺流程案例 · 进阶层：半群与同态（混合的结合律 / 映射到用量向量）。检验映射是否保持混合运算，再解配料方程。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/9%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F/9.10%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E5%B7%A5%E8%89%BA%E6%B5%81%E7%A8%8B%E6%A1%88%E4%BE%8B/smart_manufacturing_optimization.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="9.10 智能制造工艺流程案例 · 进阶层：半群与同态 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第9章 代数系统 · 9.10 智能制造工艺流程案例 · 进阶层：半群与同态（混合的结合律 / 映射到用量向量）。检验映射是否保持混合运算，再解配料方程。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--glass-border);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px 8px 0 0;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background: rgba(214, 59, 29, 0.1);
+            color: var(--accent-red);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-red);
+            color: white;
+            border-color: var(--accent-red);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .process-step {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid var(--glass-border);
+            flex: 1;
+            min-width: 150px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-red);
+        }
+
+        .process-step.active {
+            border-color: var(--accent-red);
+            background: rgba(214, 59, 29, 0.1);
+        }
+
+        .process-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .process-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .process-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .arrow {
+            font-size: 1.5rem;
+            color: var(--accent-red);
+        }
+
+        /* Data Table */
+        .data-table {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: var(--accent-red);
+            color: white;
+            padding: 12px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-primary);
+        }
+
+        .data-table tr:hover {
+            background: rgba(214, 59, 29, 0.05);
+        }
+
+        /* Mapping Visual */
+        .mapping-container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 20px;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .mapping-box {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid var(--glass-border);
+        }
+
+        .mapping-box h3 {
+            color: var(--accent-red);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .mapping-item {
+            background: linear-gradient(135deg, rgba(214, 59, 29, 0.1), rgba(255, 180, 0, 0.1));
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 8px 0;
+            border-left: 3px solid var(--accent-red);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mapping-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mapping-item.active {
+            background: var(--accent-gold);
+            transform: scale(1.05);
+        }
+
+        .mapping-arrow {
+            font-size: 3rem;
+            color: var(--accent-red);
+            text-align: center;
+        }
+
+        /* Matrix Display */
+        .matrix-display {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid var(--glass-border);
+        }
+
+        .matrix {
+            display: inline-block;
+            padding: 10px;
+            border-left: 2px solid var(--accent-red);
+            border-right: 2px solid var(--accent-red);
+            margin: 0 10px;
+        }
+
+        .matrix-row {
+            display: flex;
+            gap: 15px;
+            margin: 5px 0;
+        }
+
+        .matrix-cell {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(214, 59, 29, 0.1);
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .matrix-cell:hover {
+            background: var(--accent-gold);
+            transform: scale(1.1);
+        }
+
+        .equation {
+            font-size: 1.2rem;
+            color: var(--accent-red);
+            font-weight: 700;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        /* Result Card */
+        .result-card {
+            background: linear-gradient(135deg, rgba(214, 59, 29, 0.1), rgba(255, 180, 0, 0.1));
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .result-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-red);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: var(--accent-red);
+            font-size: 1.1rem;
+        }
+
+        .improvement-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--accent-gold);
+            color: var(--text-primary);
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        /* Chart */
+        .chart-container {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid var(--glass-border);
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 20px;
+            height: 200px;
+            margin-top: 20px;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--accent-red), var(--accent-gold));
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.5s ease;
+            min-height: 20px;
+        }
+
+        .bar:hover {
+            opacity: 0.8;
+            transform: scaleY(1.05);
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            color: var(--accent-red);
+            font-size: 0.9rem;
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.05), rgba(214, 59, 29, 0.05));
+            border-left: 4px solid var(--accent-red);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .insight-title {
+            font-weight: 700;
+            color: var(--accent-red);
+            margin-bottom: 8px;
+        }
+
+        .innovation-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: var(--accent-gold);
+            color: var(--text-primary);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        select.apple-btn {
+            appearance: none;
+            cursor: pointer;
+            padding: 10px 15px;
+        }
+
+        .slider-container {
+            margin: 15px 0;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .slider-value {
+            font-weight: 700;
+            color: var(--accent-red);
+        }
+    </style>
+    <link rel="stylesheet" href="../lib/lab_kit.css">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+  <link rel="stylesheet" href="../lib/readable.css">
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">工艺流程闭环运算台 · 流程优化</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>功能模块</label>
+                    <div class="tab-navigation" style="flex-direction: column; border: none; padding: 0;">
+                        <button class="tab-btn active" data-tab="tab1" aria-label="数据收集分析">
+                            <span>📊</span>
+                            <span>数据收集分析</span>
+                        </button>
+                        <button class="tab-btn" data-tab="tab2" aria-label="同态映射定义">
+                            <span>🔄</span>
+                            <span>同态映射定义</span>
+                        </button>
+                        <button class="tab-btn" data-tab="tab3" aria-label="优化方案求解">
+                            <span>⚡</span>
+                            <span>优化方案求解</span>
+                        </button>
+                        <button class="tab-btn" data-tab="tab4" aria-label="方案实施评估">
+                            <span>✅</span>
+                            <span>方案实施评估</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="sidebarContent"></div>
+
+                <div class="control-group">
+                    <label>新质生产力</label>
+                    <div class="info-panel">
+                        <p style="font-size: 0.85rem;">以科技创新为引领,以智能制造为抓手,推动产业升级</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-footer" id="actionButtons"></div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane" style="padding: 30px; overflow-y: auto;">
+                <!-- Tab 1: 数据收集与分析 -->
+                <div class="tab-content active" id="tab1">
+                    <h2 style="color: var(--accent-red); margin-bottom: 20px;">示例生产数据</h2>
+
+                    <div class="process-flow">
+                        <div class="process-step active">
+                            <div class="process-icon">📦</div>
+                            <div class="process-name">原料投入</div>
+                            <div class="process-desc">材料A、B、C</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="process-step">
+                            <div class="process-icon">⚙️</div>
+                            <div class="process-name">混合加工</div>
+                            <div class="process-desc">工艺参数</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="process-step">
+                            <div class="process-icon">🔍</div>
+                            <div class="process-name">质量检测</div>
+                            <div class="process-desc">性能指标</div>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="process-step">
+                            <div class="process-icon">📦</div>
+                            <div class="process-name">成品输出</div>
+                            <div class="process-desc">合格产品</div>
+                        </div>
+                    </div>
+
+                    <div class="data-table">
+                        <table id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th>批次</th>
+                                    <th>材料A (kg)</th>
+                                    <th>材料B (kg)</th>
+                                    <th>材料C (kg)</th>
+                                    <th>加工时间 (h)</th>
+                                    <th>成本 (¥)</th>
+                                    <th>质量评分</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="insight-box">
+                        <div class="insight-title">💡 关键影响因素分析</div>
+                        <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.6;">
+                            表中是六个批次的示例数据，用来说明怎样把一次投料写成三个数。
+                            六个批次不足以断定哪个因素起决定作用，真实分析需要更多数据和对照。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab 2: 同态映射定义 -->
+                <div class="tab-content" id="tab2">
+                    <h2 style="color: var(--accent-red); margin-bottom: 20px;">从生产过程到数学模型的映射</h2>
+
+                    <div class="mapping-container">
+                        <div class="mapping-box">
+                            <h3>🏭 生产过程集合 P</h3>
+                            <div class="mapping-item" data-process="p1">
+                                <div style="font-weight: 700; margin-bottom: 5px;">p₁: 材料A投入</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">基础原料</div>
+                            </div>
+                            <div class="mapping-item" data-process="p2">
+                                <div style="font-weight: 700; margin-bottom: 5px;">p₂: 材料B投入</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">增强材料</div>
+                            </div>
+                            <div class="mapping-item" data-process="p3">
+                                <div style="font-weight: 700; margin-bottom: 5px;">p₃: 材料C投入</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">辅助材料</div>
+                            </div>
+                            <div class="mapping-item" data-process="p4">
+                                <div style="font-weight: 700; margin-bottom: 5px;">*: 混合</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">两次投料合在一起</div>
+                            </div>
+                        </div>
+
+                        <div class="mapping-arrow">
+                            <div>φ</div>
+                            <div style="font-size: 1.5rem;">⇒</div>
+                            <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 10px;">同态映射</div>
+                        </div>
+
+                        <div class="mapping-box">
+                            <h3>📐 数学模型集合 M</h3>
+                            <div class="mapping-item" data-model="m1">
+                                <div style="font-weight: 700; margin-bottom: 5px;">m₁: 向量 [1, 0, 0]</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">材料A系数</div>
+                            </div>
+                            <div class="mapping-item" data-model="m2">
+                                <div style="font-weight: 700; margin-bottom: 5px;">m₂: 向量 [0, 1, 0]</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">材料B系数</div>
+                            </div>
+                            <div class="mapping-item" data-model="m3">
+                                <div style="font-weight: 700; margin-bottom: 5px;">m₃: 向量 [0, 0, 1]</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">材料C系数</div>
+                            </div>
+                            <div class="mapping-item" data-model="m4">
+                                <div style="font-weight: 700; margin-bottom: 5px;">+: 向量加法</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">线性组合</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="equation">
+                        φ(a * b) = φ(a) + φ(b)
+                    </div>
+                    <div style="text-align: center; color: var(--text-secondary); margin-bottom: 20px;">
+                        两次投料先混合再记用量，等于分别记用量再相加
+                    </div>
+
+                    <div class="insight-box">
+                        <div class="insight-title">🔬 同态系统的核心价值</div>
+                        <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.6;">
+                            把材料混合看作运算 *：先混合哪两批都一样，满足结合律，所以所有投料配 * 是半群；什么也不投是单位元，所以还是独异点。
+                            映射 φ 把一次投料对应到它的三种用量。混合对应用量相加，所以 φ 是同态，配料问题就能用向量来算。反过来，用量相同的投料次序可能不同，从用量推不回次序。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab 3: 优化方案求解 -->
+                <div class="tab-content" id="tab3">
+                    <h2 style="color: var(--accent-red); margin-bottom: 20px;">解配料方程</h2>
+
+                    <div class="matrix-display">
+                        <h3 style="color: var(--text-primary); margin-bottom: 15px;">线性方程组: Ax = b</h3>
+
+                        <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px;">
+                            <div>
+                                <div style="text-align: center; margin-bottom: 10px; color: var(--text-secondary); font-weight: 700;">系数矩阵 A</div>
+                                <div class="matrix" id="matrixA"></div>
+                            </div>
+
+                            <div style="font-size: 2rem; color: var(--accent-red);">×</div>
+
+                            <div>
+                                <div style="text-align: center; margin-bottom: 10px; color: var(--text-secondary); font-weight: 700;">配比向量 x</div>
+                                <div class="matrix" id="vectorX"></div>
+                            </div>
+
+                            <div style="font-size: 2rem; color: var(--accent-red);">=</div>
+
+                            <div>
+                                <div style="text-align: center; margin-bottom: 10px; color: var(--text-secondary); font-weight: 700;">目标向量 b</div>
+                                <div class="matrix" id="vectorB"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card" id="optimizationResult" style="display: none;">
+                        <div class="result-title">
+                            <span>🎯</span>
+                            <span>方程的解</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">材料A用量</span>
+                            <span class="result-value" id="optimalA">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">材料B用量</span>
+                            <span class="result-value" id="optimalB">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">材料C用量</span>
+                            <span class="result-value" id="optimalC">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">代回检验</span>
+                            <span class="result-value" id="costReduction">-</span>
+                        </div>
+                    </div>
+
+                    <div class="insight-box">
+                        <div class="insight-title">⚙️ 智能制造的数学支撑</div>
+                        <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.6;">
+                            方程的解是满足三条要求的配料，不一定成本最低。要说“最优”，还得写出成本，再在所有可行的配料里比较。模型给出的结果，最后要回到车间检验。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab 4: 方案实施与评估 -->
+                <div class="tab-content" id="tab4">
+                    <h2 style="color: var(--accent-red); margin-bottom: 20px;">方案前后对比（示例数据）</h2>
+
+                    <div class="result-card">
+                        <div class="result-title">
+                            <span>📈</span>
+                            <span>示例指标，不是实测结果</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">生产效率</span>
+                            <span>
+                                <span class="result-value" id="efficiencyBefore">100%</span>
+                                <span style="margin: 0 10px;">→</span>
+                                <span class="result-value" id="efficiencyAfter">125%</span>
+                                <span class="improvement-badge">↑ 25%</span>
+                            </span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">生产成本</span>
+                            <span>
+                                <span class="result-value" id="costBefore">¥10000</span>
+                                <span style="margin: 0 10px;">→</span>
+                                <span class="result-value" id="costAfter">¥8200</span>
+                                <span class="improvement-badge">↓ 18%</span>
+                            </span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">产品质量评分</span>
+                            <span>
+                                <span class="result-value" id="qualityBefore">85分</span>
+                                <span style="margin: 0 10px;">→</span>
+                                <span class="result-value" id="qualityAfter">92分</span>
+                                <span class="improvement-badge">↑ 8.2%</span>
+                            </span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">资源利用率</span>
+                            <span>
+                                <span class="result-value" id="utilizationBefore">78%</span>
+                                <span style="margin: 0 10px;">→</span>
+                                <span class="result-value" id="utilizationAfter">91%</span>
+                                <span class="improvement-badge">↑ 16.7%</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 style="color: var(--text-primary); margin-bottom: 15px;">优化前后对比分析</h3>
+                        <div class="bar-chart" id="comparisonChart"></div>
+                    </div>
+
+                    <div class="insight-box">
+                        <div class="insight-title">🏮 新质生产力的实践路径</div>
+                        <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.6;">
+                            上面的数字用来说明怎样比较方案。真实的改进要先定好指标，再用实际数据核对。精益求精，靠的是每一步都能算清、能检验。
+                        </p>
+                        <div style="margin-top: 15px;">
+                            <span class="innovation-badge">科技创新</span>
+                            <span class="innovation-badge">降本增效</span>
+                            <span class="innovation-badge">绿色发展</span>
+                            <span class="innovation-badge">质量提升</span>
+                            <span class="innovation-badge">智能制造</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../lib/keys.js" data-click=".mapping-item[data-process]"></script>
+    <script>
+        // ==================== 全局变量 ====================
+        let currentTab = 'tab1';
+
+        // 生产数据
+        const productionData = [
+            { batch: 1, A: 45, B: 30, C: 25, time: 8.5, cost: 10200, quality: 82 },
+            { batch: 2, A: 50, B: 25, C: 25, time: 9.2, cost: 10500, quality: 85 },
+            { batch: 3, A: 40, B: 35, C: 25, time: 8.8, cost: 10300, quality: 83 },
+            { batch: 4, A: 48, B: 28, C: 24, time: 8.3, cost: 9900, quality: 88 },
+            { batch: 5, A: 42, B: 33, C: 25, time: 9.0, cost: 10400, quality: 84 },
+            { batch: 6, A: 46, B: 29, C: 25, time: 8.6, cost: 10100, quality: 86 }
+        ];
+
+        // 配料方程 Ax = b，页面显示的就是这一组数
+        const SYSTEM = { A: [[2, 3, 1], [1, 2, 2], [3, 1, 1]], b: [100, 100, 100] };
+        /** 克拉默法则解三元一次方程组。 */
+        function solveLinear(A, b) {
+            const det = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+            return [0, 1, 2].map(k => det(A.map((row, i) => row.map((v, j) => j === k ? b[i] : v))) / det(A));
+        }
+
+        // ==================== Tab 切换 ====================
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.dataset.tab;
+                switchTab(tabId);
+            });
+        });
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.toggle('active', content.id === tabId);
+            });
+
+            updateSidebar(tabId);
+        }
+
+        function updateSidebar(tabId) {
+            const sidebarContent = document.getElementById('sidebarContent');
+            const actionButtons = document.getElementById('actionButtons');
+
+            if (tabId === 'tab1') {
+                sidebarContent.innerHTML = `
+                    <div class="control-group">
+                        <label>数据源选择</label>
+                        <select id="dataSource" class="apple-btn primary-btn" style="width: 100%;">
+                            <option value="production">示例批次数据</option>
+                            <option value="historical">历史批次数据</option>
+                            <option value="simulation">模拟测试数据</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>数据统计</label>
+                        <div class="info-panel">
+                            <p style="font-size: 0.85rem; margin-bottom: 8px;">
+                                <strong style="color: var(--accent-red);">6</strong> 个批次样本
+                            </p>
+                            <p style="font-size: 0.85rem;">
+                                平均成本: <strong style="color: var(--accent-red);">¥10,233</strong>
+                            </p>
+                        </div>
+                    </div>
+                `;
+                actionButtons.innerHTML = `
+                    <button id="analyzeBtn" class="apple-btn action-btn" aria-label="分析数据">分析数据</button>
+                `;
+                initTab1();
+            } else if (tabId === 'tab2') {
+                sidebarContent.innerHTML = `
+                    <div class="control-group">
+                        <label>映射类型</label>
+                        <select id="mappingType" class="apple-btn primary-btn" style="width: 100%;">
+                            <option value="linear">记录每种材料的用量</option>
+                            <option value="nonlinear">记录用量的平方</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>同态性验证</label>
+                        <div class="info-panel">
+                            <p id="homCheck" role="status" style="font-size: 0.85rem; color: #7d2412;">选一种映射，再点“验证映射”。</p>
+                        </div>
+                    </div>
+                `;
+                actionButtons.innerHTML = `
+                    <button id="verifyBtn" class="apple-btn action-btn" aria-label="验证映射">验证映射</button>
+                `;
+                initTab2();
+            } else if (tabId === 'tab3') {
+                sidebarContent.innerHTML = `
+                    <div class="control-group">
+                        <label>求解方法</label>
+                        <select id="solverMethod" class="apple-btn primary-btn" style="width: 100%;">
+                            <option value="gaussian">高斯消元法</option>
+                            <option value="matrix">矩阵求逆法</option>
+                            <option value="iterative">迭代优化法</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>约束条件</label>
+                        <div class="info-panel">
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>质量下限</span>
+                                    <span class="slider-value" id="qualityMin">85分</span>
+                                </div>
+                                <input type="range" id="qualitySlider" min="80" max="95" value="85">
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>成本上限</span>
+                                    <span class="slider-value" id="costMax">¥9500</span>
+                                </div>
+                                <input type="range" id="costSlider" min="8000" max="11000" step="100" value="9500">
+                            </div>
+                        </div>
+                    </div>
+                `;
+                actionButtons.innerHTML = `
+                    <button id="solveBtn" class="apple-btn action-btn" aria-label="求解优化">求解优化</button>
+                `;
+                initTab3();
+            } else if (tabId === 'tab4') {
+                sidebarContent.innerHTML = `
+                    <div class="control-group">
+                        <label>实施阶段</label>
+                        <select id="implementPhase" class="apple-btn primary-btn" style="width: 100%;">
+                            <option value="pilot">试点运行</option>
+                            <option value="fullscale">全面推广</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>监控周期</label>
+                        <div class="info-panel">
+                            <p style="font-size: 0.85rem;">
+                                实时监控: <strong style="color: var(--accent-red);">7天</strong>
+                            </p>
+                            <p style="font-size: 0.85rem;">
+                                数据采集点: <strong style="color: var(--accent-red);">24个</strong>
+                            </p>
+                        </div>
+                    </div>
+                `;
+                actionButtons.innerHTML = `
+                    <button id="simulateBtn" class="apple-btn action-btn" aria-label="模拟实施">模拟实施</button>
+                `;
+                initTab4();
+            }
+        }
+
+        // ==================== Tab 1: 数据收集 ====================
+        function initTab1() {
+            const tbody = document.querySelector('#dataTable tbody');
+            tbody.innerHTML = '';
+
+            productionData.forEach(data => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${data.batch}</td>
+                    <td>${data.A}</td>
+                    <td>${data.B}</td>
+                    <td>${data.C}</td>
+                    <td>${data.time}</td>
+                    <td>¥${data.cost}</td>
+                    <td>${data.quality}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            document.getElementById('analyzeBtn')?.addEventListener('click', () => {
+                alert('六个批次的平均成本是 ¥' + Math.round(productionData.reduce((a, d) => a + d.cost, 0) / productionData.length) + '。数据太少，只能描述，不能判断原因。');
+            });
+        }
+
+        // ==================== Tab 2: 同态映射 ====================
+        function initTab2() {
+            const processItems = document.querySelectorAll('[data-process]');
+            const modelItems = document.querySelectorAll('[data-model]');
+
+            processItems.forEach((item, idx) => {
+                item.addEventListener('click', () => {
+                    processItems.forEach(i => i.classList.remove('active'));
+                    modelItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    if (modelItems[idx]) {
+                        modelItems[idx].classList.add('active');
+                    }
+                });
+            });
+
+            document.getElementById('verifyBtn')?.addEventListener('click', () => {
+                const square = document.getElementById('mappingType').value === 'nonlinear', phi = v => v.map(x => square ? x * x : x), add = (u, v) => u.map((x, i) => x + v[i]), show = v => '(' + v.join(', ') + ')';
+                const [a, b] = productionData.slice(0, 2).map(d => [d.A, d.B, d.C]), first = phi(add(a, b)), second = add(phi(a), phi(b)), same = first.join() === second.join();
+                document.getElementById('homCheck').textContent = '取第 1、2 批 ' + show(a) + ' 和 ' + show(b) + '。先混合再映射得 ' + show(first) + '，先映射再相加得 ' + show(second) + (same ? '，两者相同。对任意两批，用量总是分别相加，所以它是同态。' : '，两者不同，所以它不是同态。一个反例就够了。');
+            });
+        }
+
+        // ==================== Tab 3: 优化求解 ====================
+        function initTab3() {
+            // 初始化矩阵显示
+            const matrixA = document.getElementById('matrixA');
+            const vectorX = document.getElementById('vectorX');
+            const vectorB = document.getElementById('vectorB');
+
+            matrixA.innerHTML = `
+                <div class="matrix-row">
+                    <div class="matrix-cell">2</div>
+                    <div class="matrix-cell">3</div>
+                    <div class="matrix-cell">1</div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell">1</div>
+                    <div class="matrix-cell">2</div>
+                    <div class="matrix-cell">2</div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell">3</div>
+                    <div class="matrix-cell">1</div>
+                    <div class="matrix-cell">1</div>
+                </div>
+            `;
+
+            vectorX.innerHTML = `
+                <div class="matrix-row">
+                    <div class="matrix-cell">x₁</div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell">x₂</div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell">x₃</div>
+                </div>
+            `;
+
+            vectorB.innerHTML = `
+                <div class="matrix-row">
+                    <div class="matrix-cell">100</div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell">100</div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-cell">100</div>
+                </div>
+            `;
+
+            // 滑块事件
+            document.getElementById('qualitySlider')?.addEventListener('input', (e) => {
+                document.getElementById('qualityMin').textContent = `${e.target.value}分`;
+            });
+
+            document.getElementById('costSlider')?.addEventListener('input', (e) => {
+                document.getElementById('costMax').textContent = `¥${e.target.value}`;
+            });
+
+            // 求解按钮
+            document.getElementById('solveBtn')?.addEventListener('click', async () => {
+                await solveOptimization();
+            });
+        }
+
+        async function solveOptimization() {
+            const result = document.getElementById('optimizationResult');
+            result.style.display = 'block';
+
+            const x = solveLinear(SYSTEM.A, SYSTEM.b);
+            ['A', 'B', 'C'].forEach((name, i) => { document.getElementById('optimal' + name).textContent = `${x[i]} kg`; });
+            document.getElementById('costReduction').textContent = 'Ax = (' + SYSTEM.A.map(row => row.reduce((s, v, i) => s + v * x[i], 0)).join(', ') + ')';
+
+            result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // ==================== Tab 4: 方案评估 ====================
+        function initTab4() {
+            initComparisonChart();
+
+            document.getElementById('simulateBtn')?.addEventListener('click', async () => {
+                await simulateImplementation();
+            });
+        }
+
+        function initComparisonChart() {
+            const chart = document.getElementById('comparisonChart');
+            const metrics = [
+                { label: '效率', before: 70, after: 87.5 },
+                { label: '成本', before: 100, after: 82 },
+                { label: '质量', before: 85, after: 92 },
+                { label: '资源利用', before: 78, after: 91 }
+            ];
+
+            chart.innerHTML = '';
+            metrics.forEach(m => {
+                const barGroup = document.createElement('div');
+                barGroup.style.flex = '1';
+                barGroup.style.display = 'flex';
+                barGroup.style.gap = '5px';
+                barGroup.style.alignItems = 'flex-end';
+                barGroup.style.position = 'relative';
+                barGroup.style.height = '100%';
+
+                const barBefore = document.createElement('div');
+                barBefore.className = 'bar';
+                barBefore.style.height = `${m.before * 0.85}%`;
+                barBefore.style.background = 'linear-gradient(to top, #b8321a, #d63b1d)';
+                barBefore.innerHTML = `<div class="bar-value">${m.before}</div>`;
+
+                const barAfter = document.createElement('div');
+                barAfter.className = 'bar';
+                barAfter.style.height = `${m.after * 0.85}%`;
+                barAfter.style.background = 'linear-gradient(to top, #d63b1d, #ffb400)';
+                barAfter.innerHTML = `<div class="bar-value">${m.after}</div>`;
+
+                barGroup.appendChild(barBefore);
+                barGroup.appendChild(barAfter);
+
+                const label = document.createElement('div');
+                label.style.position = 'absolute';
+                label.style.bottom = '-40px';
+                label.style.left = '50%';
+                label.style.transform = 'translateX(-50%)';
+                label.style.fontSize = '0.8rem';
+                label.style.color = 'var(--text-secondary)';
+                label.style.whiteSpace = 'nowrap';
+                label.textContent = m.label;
+
+                barGroup.appendChild(label);
+                chart.appendChild(barGroup);
+            });
+        }
+
+        async function simulateImplementation() {
+            const metrics = ['efficiencyAfter', 'costAfter', 'qualityAfter', 'utilizationAfter'];
+            const values = ['125%', '¥8200', '92分', '91%'];
+
+            for (let i = 0; i < metrics.length; i++) {
+                await sleep(500);
+                const elem = document.getElementById(metrics[i]);
+                elem.style.transform = 'scale(1.2)';
+                elem.style.color = 'var(--accent-gold)';
+                setTimeout(() => {
+                    elem.style.transform = 'scale(1)';
+                    elem.style.color = 'var(--accent-red)';
+                }, 300);
+            }
+        }
+
+        // ==================== 工具函数 ====================
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // ==================== 初始化 ====================
+        updateSidebar('tab1');
+    </script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "工序串联运算",
+                  "concepts": "工序段 / 串联 / 空工序",
+                  "task": "判断工序串联满足哪些运算律。",
+                  "page": "smart_manufacturing_optimization-basic.html"
+            },
+            {
+                  "name": "半群与同态",
+                  "concepts": "混合的结合律 / 映射到用量向量",
+                  "task": "检验映射是否保持混合运算，再解配料方程。",
+                  "page": "smart_manufacturing_optimization.html"
+            },
+            {
+                  "name": "工作流与并行",
+                  "concepts": "先后相加 / 同时取较大",
+                  "task": "安排能同时做的工序，算出最短工时。",
+                  "page": "smart_manufacturing_optimization-extend.html"
+            }
+      ],
+      "chapter": "第9章 代数系统",
+      "section": "9.10 智能制造工艺流程案例",
+      "title": "代数系统应用 · 智能制造工艺优化",
+      "grounding": "本节主题：用代数系统/半群刻画工艺流程的串联组合——把工序抽象为元素、工序串联抽象为运算（结合律保证分段合并一致），用单位元表示空操作，用同态把工艺映射到成本/时间，体会代数结构在流程优化中的应用。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "复杂工艺由工序串联而成，如何用代数刻画并优化组合？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把工序与串联抽象为半群的元素与运算。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用结合律保证分段合并一致、用同态映射到成本。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "分析工艺组合的代数性质，优化流程顺序。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "用本页交互组合工艺，验证一致性与优化。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到流程自动化、工作流引擎、编译优化。"
+            }
+      ],
+      "ideology": {
+            "title": "制造强国 · 精益求精",
+            "text": "智能制造的工艺优化追求精益求精、提质增效。用代数系统刻画工序组合、用同态映射成本时间，使优化有章可循，体现工匠精神与制造强国的奋斗目标——把每一道工序都做到极致，把核心技术握在自己手中。",
+            "dims": [
+                  "制造强国",
+                  "工匠精神",
+                  "精益求精"
+            ],
+            "quote": "执着专注、精益求精——工艺流程的每一次代数化优化，都是迈向智能制造的扎实一步。"
+      },
+      "reflect": [
+            "工序串联满足结合律意味着什么（分段合并与整体合并一致）？",
+            "用同态把工艺映射到『总耗时/总成本』，为什么要求映射保持串联运算？",
+            "工艺组合一般不交换（顺序不能乱），这给优化带来什么约束？"
+      ],
+      "transfer": [
+            "工作流引擎、编译器的指令流水都用半群/幺半群刻画可结合的串联。",
+            {
+                  "t": "流程并行化",
+                  "d": "哪些工序可并行（交换）、哪些必须串行？如何用代数性质判断？"
+            }
+      ],
+      "uid": "9.10",
+      "radar": true,
+      "case": true
+};
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

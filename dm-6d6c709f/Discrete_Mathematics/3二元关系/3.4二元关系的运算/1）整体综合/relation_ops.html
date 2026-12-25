@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.4 二元关系的运算 · 进阶层：关系运算综合 | 离散数学课程资源库</title>
+    <meta name="description" content="第3章 二元关系 · 3.4 二元关系的运算 · 进阶层：关系运算综合（R⁻¹ / R∘R / R³ / 定义域·值域）。进阶层：在一条接力链上写出逆、复合与幂的有序对。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/3%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB/3.4%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB%E7%9A%84%E8%BF%90%E7%AE%97/1%EF%BC%89%E6%95%B4%E4%BD%93%E7%BB%BC%E5%90%88/relation_ops.html">
+    <link rel="icon" type="image/svg+xml" href="../../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="3.4 二元关系的运算 · 进阶层：关系运算综合 | 离散数学课程资源库">
+    <meta property="og:description" content="第3章 二元关系 · 3.4 二元关系的运算 · 进阶层：关系运算综合（R⁻¹ / R∘R / R³ / 定义域·值域）。进阶层：在一条接力链上写出逆、复合与幂的有序对。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/3%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB/3.4%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB%E7%9A%84%E8%BF%90%E7%AE%97/1%EF%BC%89%E6%95%B4%E4%BD%93%E7%BB%BC%E5%90%88/relation_ops.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3.4 二元关系的运算 · 进阶层：关系运算综合 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第3章 二元关系 · 3.4 二元关系的运算 · 进阶层：关系运算综合（R⁻¹ / R∘R / R³ / 定义域·值域）。进阶层：在一条接力链上写出逆、复合与幂的有序对。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="relation_ops.css">
+    <link rel="stylesheet" href="../../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="../../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>红色数理 <span class="highlight">伟大的接力</span></h1>
+                <p class="subtitle">The Great Relay & Relation Ops</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>基础属性 (Properties)</label>
+                    <div class="ops-grid">
+                        <button class="apple-btn op-btn" data-op="domain" aria-label="定义域 (Domain)">
+                            <span class="btn-icon">🚩</span>
+                            <span>定义域 (Domain)</span>
+                        </button>
+                        <button class="apple-btn op-btn" data-op="range" aria-label="值域 (Range)">
+                            <span class="btn-icon">🏁</span>
+                            <span>值域 (Range)</span>
+                        </button>
+                        <button class="apple-btn op-btn full-width" data-op="field" aria-label="域 (Field)">
+                            <span class="btn-icon">🌍</span>
+                            <span>域 (Field)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>关系运算 (Operations)</label>
+                    <div class="ops-list">
+                        <button class="apple-btn op-btn" data-op="inverse" aria-label="逆运算 (Inverse) R⁻¹: 回望历史">
+                            <div class="btn-content">
+                                <span class="btn-icon">🔄</span>
+                                <div class="btn-text">
+                                    <span>逆运算 (Inverse)</span>
+                                    <span class="btn-sub">R⁻¹: 回望历史</span>
+                                </div>
+                            </div>
+                        </button>
+                        <button class="apple-btn op-btn" data-op="composition" aria-label="复合运算 (Composition) R ∘ R: 接力传递">
+                            <div class="btn-content">
+                                <span class="btn-icon">🔗</span>
+                                <div class="btn-text">
+                                    <span>复合运算 (Composition)</span>
+                                    <span class="btn-sub">R ∘ R: 接力传递</span>
+                                </div>
+                            </div>
+                        </button>
+                        <button class="apple-btn op-btn" data-op="power" aria-label="幂运算 (Power) R³: 深远影响">
+                            <div class="btn-content">
+                                <span class="btn-icon">🌟</span>
+                                <div class="btn-text">
+                                    <span>幂运算 (Power)</span>
+                                    <span class="btn-sub">R³: 深远影响</span>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>运算日志 (Operation Log)</label>
+                    <div class="log-card">
+                        <h3 id="logTitle">就绪 Ready</h3>
+                        <p id="logText">点击上方按钮，探索二元关系的运算性质及其在"薪火相传"中的体现。</p>
+                        <div class="math-display" id="mathDisplay">R = {(1,2), (2,3), (3,4), (4,5)}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button id="resetBtn" class="apple-btn secondary-btn" aria-label="重置视图 (Reset)">重置视图 (Reset)</button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="stage-header">
+                    <h2 id="stageTitle">接力网络</h2>
+                    <p id="stageSubtitle">Relay Network Topology</p>
+                </div>
+
+                <div class="graph-container" id="graphContainer">
+                    <svg class="graph-svg" id="graphSvg">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="28" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#d63b1d" />
+                            </marker>
+                            <marker id="arrowhead-gold" markerWidth="10" markerHeight="7" refX="28" refY="3.5"
+                                orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#c58a1f" />
+                            </marker>
+                            <marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="28" refY="3.5"
+                                orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#2f5f9f" />
+                            </marker>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <!-- Edges injected here -->
+                    </svg>
+
+                    <div class="nodes-layer" id="nodesLayer">
+                        <!-- Nodes injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="relation_ops.js"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "ideologyPanel": true,
+      "layers": [
+        {"name": "逆运算基础", "concepts": "R⁻¹ / 方向反转 / 矩阵转置", "task": "基础层：先掌握关系求逆，理解有序对方向反转与矩阵转置。", "page": "../2）逆运算/inverse.html"},
+        {"name": "关系运算综合", "concepts": "R⁻¹ / R∘R / R³ / 定义域·值域", "task": "进阶层：在一条接力链上写出逆、复合与幂的有序对。", "page": "../1）整体综合/relation_ops.html"},
+        {"name": "幂运算与可达", "concepts": "Rⁿ / 恰好 n 步可达 / 幂的重复", "task": "拓展层：逐次求幂，看恰好 n 步能到哪里、从哪一次起重复。", "page": "../4）幂运算/power.html"}
+      ],
+      "chapter": "第3章 二元关系",
+      "section": "3.4 二元关系的运算",
+      "title": "二元关系的运算 · 综合",
+      "grounding": "本节主题：关系运算综合。逆 R⁻¹={⟨b,a⟩|⟨a,b⟩∈R}，复合 R∘S 先 R 后 S（教材定义 3.2.5），幂 Rⁿ 是 n 个 R 的复合，R⁰=I_A。本页在五个人的接力 R={⟨1,2⟩,⟨2,3⟩,⟨3,4⟩,⟨4,5⟩} 上演示 R⁻¹、R∘R、R³ 和定义域、值域、域；每次演示一种运算，不画矩阵。矩阵的做法见逆运算页和幂运算页。",
+      "steps": [
+        {
+          "name": "情境引入",
+          "desc": "由『直接传给谁』怎样得到『隔一棒传给谁』『隔两棒传给谁』？"
+        },
+        {
+          "name": "对象抽取",
+          "desc": "把一次传递抽象为有序对，R={⟨1,2⟩,⟨2,3⟩,⟨3,4⟩,⟨4,5⟩}。"
+        },
+        {
+          "name": "结构建模",
+          "desc": "用 R⁻¹ 表示反向，用 R∘R 和 R³ 表示两步和三步。"
+        },
+        {
+          "name": "推理求解",
+          "desc": "先自己写出一种运算得到的有序对，再点它的按钮。"
+        },
+        {
+          "name": "程序验证",
+          "desc": "把列出的有序对与图上的箭头逐条对照，看有没有漏写。"
+        },
+        {
+          "name": "迁移反思",
+          "desc": "迁移到可达性、传递闭包、最短路径。"
+        }
+      ],
+      "ideology": {
+        "title": "由表及里 · 见微知著",
+        "text": "关系运算让我们从直接联系推演出间接、多跳的深层联系——正是透过现象看本质、由表及里的认识规律。事物的联系往往不是一步直达，而需多次传递；掌握运算之道，方能洞察网络背后的全局结构。",
+        "dims": [
+          "辩证思维",
+          "系统观念",
+          "由表及里"
+        ],
+        "quote": "不积跬步，无以至千里——关系的『幂』正是把一步步联系累积为可达全局的过程。"
+      },
+      "reflect": [
+        "(R⁻¹)⁻¹=R 吗？合成运算满足结合律但一般不满足交换律，为什么？",
+        "Rⁿ 的含义是『恰好 n 步可达』还是『n 步内可达』？如何用并集得到『若干步可达』？",
+        "为什么 R⁰ 规定为恒等关系 I_A？这与数的零次幂有何类比？"
+      ],
+      "transfer": [
+        "传递闭包 R⁺=R∪R²∪… 正是『若干步可达』，本节运算是它的构件。",
+        {
+          "t": "可达性矩阵",
+          "d": "用布尔矩阵幂求图的可达性，Warshall 算法如何把它做到 O(n³)？"
+        }
+      ],
+      "uid": "3.4",
+      "legacySection": "3.4 二元关系的运算（综合）"
+    };
+    </script>
+    <script src="../../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

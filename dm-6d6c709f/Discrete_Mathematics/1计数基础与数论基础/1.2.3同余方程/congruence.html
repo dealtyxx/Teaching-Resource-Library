@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.2.3 同余方程 · 进阶层：逆元与一次同余方程 | 离散数学课程资源库</title>
+    <meta name="description" content="第1章 计数基础与数论基础 · 1.2.3 同余方程 · 进阶层：逆元与一次同余方程（扩展欧几里得 / 逆元 / 解的个数）。会求乘法逆元，并用它解一次同余方程。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/1%E8%AE%A1%E6%95%B0%E5%9F%BA%E7%A1%80%E4%B8%8E%E6%95%B0%E8%AE%BA%E5%9F%BA%E7%A1%80/1.2.3%E5%90%8C%E4%BD%99%E6%96%B9%E7%A8%8B/congruence.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="1.2.3 同余方程 · 进阶层：逆元与一次同余方程 | 离散数学课程资源库">
+    <meta property="og:description" content="第1章 计数基础与数论基础 · 1.2.3 同余方程 · 进阶层：逆元与一次同余方程（扩展欧几里得 / 逆元 / 解的个数）。会求乘法逆元，并用它解一次同余方程。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/1%E8%AE%A1%E6%95%B0%E5%9F%BA%E7%A1%80%E4%B8%8E%E6%95%B0%E8%AE%BA%E5%9F%BA%E7%A1%80/1.2.3%E5%90%8C%E4%BD%99%E6%96%B9%E7%A8%8B/congruence.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="1.2.3 同余方程 · 进阶层：逆元与一次同余方程 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第1章 计数基础与数论基础 · 1.2.3 同余方程 · 进阶层：逆元与一次同余方程（扩展欧几里得 / 逆元 / 解的个数）。会求乘法逆元，并用它解一次同余方程。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="congruence.css">
+        <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="stylesheet" href="../chapter1-compact.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&display=swap"
+        rel="stylesheet">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+    <style>
+    /* 小字加深，对比度不低于 4.5:1 */
+    .layer-badge, .slider-label span, .mission-title, .flow-node b, .metric-card strong, .metric-card h4, #resultValue, .result-value, .principle-btn .highlight { color: #a82c15 !important; }
+    .num-cell.muted, .pill.muted, .skill-dot.warn { color: #6b4a38 !important; }
+    .pill.good, .skill-dot.good, .num-cell.good, .network-member.good { background: #1b7a41 !important; }
+    select:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid #2c5c9a; outline-offset: 2px; }
+    .result-value[style*="accent-green"] { color: #1b6b3a !important; }
+    .legend-panel { position: static; margin-top: 14px; } .legend-panel:empty { display: none; } .test-card.non-solution { color: #4a5758; } .test-card.solution { background: #1b7a41; } .political-application { background: #a82c15; }
+    .result-value[style*="e74c3c"], .step-formula { color: #a82c15 !important; }
+    </style>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>同余方程 <span class="highlight">可视化</span></h1>
+                <p class="subtitle">平衡协调·和谐统一 Congruence Equation</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>价值主题</label>
+                    <select id="themeSelect" class="apple-select">
+                        <option value="balance">平衡分配</option>
+                        <option value="coordination">协调发展</option>
+                        <option value="harmony">和谐统一</option>
+                        <option value="resolution">矛盾解决</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>同余方程参数</label>
+                    <div class="equation-display">
+                        <span class="eq-text">
+                            <span id="aValue" class="eq-number">3</span>x ≡
+                            <span id="bValue" class="eq-number">2</span> (mod
+                            <span id="mValue" class="eq-number">7</span>)
+                        </span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>系数 a</label>
+                    <div class="slider-container">
+                        <span class="slider-label">a = <span id="aDisplay">3</span></span>
+                        <input type="range" id="aSlider" aria-label="系数 a" min="1" max="10" value="3">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>常数 b</label>
+                    <div class="slider-container">
+                        <span class="slider-label">b = <span id="bDisplay">2</span></span>
+                        <input type="range" id="bSlider" aria-label="常数 b" min="0" max="10" value="2">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>模数 m</label>
+                    <div class="slider-container">
+                        <span class="slider-label">m = <span id="mDisplay">7</span></span>
+                        <input type="range" id="mSlider" aria-label="模数 m" min="3" max="12" value="7">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>数学原理</label>
+                    <div class="info-panel">
+                        <h3>同余方程</h3>
+                        <p>ax ≡ b (mod m)</p>
+                        <p>gcd(a,m)=1 时，a 有模 m 的逆元，两边同乘逆元就得到 x</p>
+                        <p id="politicalMeaning" class="political-text">象征平衡分配，寻找平衡点</p>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>计算结果</label>
+                    <div class="result-panel" id="resultPanel">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button id="solveBtn" class="apple-btn action-btn" aria-label="求解方程">🎯 求解方程</button>
+                <button id="resetBtn" class="apple-btn secondary-btn" aria-label="重置">🔄 重置</button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="stage-header">
+                    <h2 id="stageTitle">同余方程求解可视化</h2>
+                    <p id="stageDescription">展示方程求解过程和价值引领应用</p>
+                </div>
+
+                <div class="visualization-area" id="vizArea">
+                    <!-- 可视化内容动态生成 -->
+                </div>
+
+                <div class="legend-panel" id="legendPanel">
+                    <!-- 图例 -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../1.2.2素数和最大公因数/gcd_math.js"></script>
+    <script src="congruence.js"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "chapter": "第1章 计数基础与数论基础",
+      "section": "1.2.3 同余方程",
+      "title": "逆元与一次同余方程",
+      "grounding": "本节主题：一次同余方程 ax≡b (mod m)。有解的充要条件是 gcd(a,m)|b；当 gcd(a,m)=1 时解唯一（模 m），可用扩展欧几里得求 a 的逆元。中国剩余定理（CRT）：若 m₁,…,m_k 两两互素，则同余方程组对模 M=∏mᵢ 有唯一解，体现『分而治之、合而为一』。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "『物不知数』：一个数除以3余2、除以5余3、除以7余2，它是几？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把多条余数约束抽象为同余方程组，把未知量抽象为模 M 的剩余类。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用 gcd 判定单个方程可解性，用 CRT 把方程组合并求解。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "扩展欧几里得求逆元，CRT 构造法拼出唯一解。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "用本页交互改变 a、b、m，观察方程是否有解、模 m 有几个解。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到密码学加速、并行计算、误差校验。"
+            }
+      ],
+      "ideology": {
+            "title": "分而治之 · 合而为一",
+            "text": "中国剩余定理源自《孙子算经》『物不知数』，是中华数学智慧的瑰宝，早于西方千余年。它把一个难题拆成若干互素的子问题分别求解、再合成全局唯一答案——正是『分工协作、统一领导』『局部服从全局』的方法论写照，彰显文化自信与系统思维。",
+            "dims": [
+                  "文化自信",
+                  "系统观念",
+                  "辩证思维"
+            ],
+            "quote": "三人同行七十稀，五树梅花廿一支——古人用一首歌诀，道尽了中国剩余定理的构造之美。"
+      },
+      "reflect": [
+            "ax≡b (mod m) 何时无解、何时唯一解、何时多解？判据是什么？",
+            "中国剩余定理要求模数『两两互素』——若不互素会发生什么？",
+            "为什么求逆元要用扩展欧几里得，而不能简单地『除以 a』？"
+      ],
+      "transfer": [
+            "RSA 解密用 CRT 把模 n 的大运算拆成模 p、模 q 的小运算，可提速约 4 倍。",
+            {
+                  "t": "并行与分布",
+                  "d": "把大数运算按互素模数拆分到多机并行，再用 CRT 合并——这是什么思想？"
+            },
+            {
+                  "t": "古今对话",
+                  "d": "《孙子算经》的歌诀与现代构造法殊途同归，你能把歌诀翻译成公式吗？"
+            }
+      ],
+      "layers": [
+            {
+                  "name": "一次同余方程",
+                  "concepts": "ax≡b(mod m) / 有解判据",
+                  "task": "判断方程是否有解、解是否唯一。",
+                  "page": "congruence-basic.html"
+            },
+            {
+                  "name": "逆元与一次同余方程",
+                  "concepts": "扩展欧几里得 / 逆元 / 解的个数",
+                  "task": "会求乘法逆元，并用它解一次同余方程。",
+                  "page": "congruence.html"
+            },
+            {
+                  "name": "中国剩余定理与工程",
+                  "concepts": "孙子算经 / 两两互素 / 余数拼图",
+                  "task": "用中国剩余定理由几个余数求出整数，并迁移到密码加速与并行计算。",
+                  "page": "congruence-extend.html"
+            }
+      ],
+      "uid": "1.2.3"
+};
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

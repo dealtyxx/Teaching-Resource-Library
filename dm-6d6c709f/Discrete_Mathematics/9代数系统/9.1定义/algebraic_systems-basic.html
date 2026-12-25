@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9.1 代数系统的定义 · 基础层：代数系统 ⟨S,∘⟩ | 离散数学课程资源库</title>
+    <meta name="description" content="第9章 代数系统 · 9.1 代数系统的定义 · 基础层：代数系统 ⟨S,∘⟩（非空集合 / 运算 / 封闭）。认清代数系统的三件套。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/9%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F/9.1%E5%AE%9A%E4%B9%89/algebraic_systems-basic.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="9.1 代数系统的定义 · 基础层：代数系统 ⟨S,∘⟩ | 离散数学课程资源库">
+    <meta property="og:description" content="第9章 代数系统 · 9.1 代数系统的定义 · 基础层：代数系统 ⟨S,∘⟩（非空集合 / 运算 / 封闭）。认清代数系统的三件套。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/9%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F/9.1%E5%AE%9A%E4%B9%89/algebraic_systems-basic.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="9.1 代数系统的定义 · 基础层：代数系统 ⟨S,∘⟩ | 离散数学课程资源库">
+    <meta name="twitter:description" content="第9章 代数系统 · 9.1 代数系统的定义 · 基础层：代数系统 ⟨S,∘⟩（非空集合 / 运算 / 封闭）。认清代数系统的三件套。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="stylesheet" href="style.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body>
+    <a class="home-link" href="../../index.html">⌂ 课程主页</a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>代数系统 <span class="highlight">基础层</span></h1>
+                <p class="subtitle">从集合与运算表开始</p>
+            </div>
+
+            <p class="intro">先抓住最小结构：非空集合 S、一个运算 ∘、结果是否仍在 S 中。</p>
+            <div class="layer-note" id="philosophyPanel"></div>
+
+            <div class="controls-wrapper" id="controlsArea">
+                <div class="control-group">
+                    <label><span>运算类型</span><small>基础只看二元</small></label>
+                    <div class="operation-selector">
+                        <button class="op-btn" data-type="unary">一元运算</button>
+                        <button class="op-btn active" data-type="binary">二元运算</button>
+                        <button class="op-btn" data-type="nary">n 元运算</button>
+                        <button class="op-btn" data-type="system">代数系统</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label><span>选择案例</span><small>封闭/反例</small></label>
+                    <select id="caseSelector"></select>
+                </div>
+
+                <div class="step-panel">
+                    <div class="step-label" id="stepLabel"></div>
+                    <div class="step-progress" id="stepProgress"><i></i></div>
+                    <div class="step-row">
+                        <button class="step-btn" id="prevStepBtn">上一步</button>
+                        <button class="step-btn" id="nextStepBtn">下一步</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label><span>运算表</span><small>当前格高亮</small></label>
+                    <div class="operation-table" id="operationTable"></div>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button id="demoBtn" class="apple-btn action-btn">演示下一步</button>
+                <button id="resetBtn" class="apple-btn danger-btn">重置</button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <section class="mission-card">
+                    <span id="missionText"></span>
+                    <div class="visual-badge" id="visualBadge"></div>
+                </section>
+
+                <section class="visualization-area">
+                    <div class="operation-demo" id="operationDemo"></div>
+                    <div class="properties-display" id="propertiesDisplay"></div>
+                </section>
+
+                <section class="result-card">
+                    <div id="formulaText"></div>
+                    <div id="resultValue"></div>
+                    <div id="resultExtra"></div>
+                </section>
+
+                <section class="info-panel-right">
+                    <div class="definition-panel" id="definitionPanel"></div>
+                    <div class="examples-panel">
+                        <h3>本层案例</h3>
+                        <div id="examplesList"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div>© 2025-2026 湖南信息学院 · 计算机科学与工程课程资源库建设团队</div>
+        <div>版权所有 · 项目总负责人：谢鑫</div>
+    </footer>
+
+    <script>
+        window.ALGEBRA_PAGE_CONFIG = {
+            layer: "basic",
+            layerLabel: "基础层",
+            initialType: "binary",
+            mission: "点一步，检查一对输入的运算结果是否仍属于集合 S。",
+            badge: "S + ∘ + 封闭性",
+            note: "低门槛：只判断“结果还在不在集合里”。"
+        };
+        window.SECTION_META = {
+            layers: [
+                { name: "代数系统 ⟨S,∘⟩", concepts: "非空集合 / 运算 / 封闭", task: "认清代数系统的三件套。", page: "algebraic_systems-basic.html" },
+                { name: "运算与性质", concepts: "封闭 / 单位元 / 逆元", task: "逐步检验结构性质。", page: "algebraic_systems.html" },
+                { name: "结构迁移", concepts: "多运算 / 同态 / 积结构", task: "迁移到更复杂的系统。", page: "algebraic_systems-extend.html" }
+            ],
+            chapter: "第9章 代数系统",
+            section: "9.1 代数系统的定义",
+            title: "代数系统的定义",
+            grounding: "代数系统由非空集合和定义在集合上的运算组成。基础层聚焦封闭性：输入来自集合，输出也必须仍属于该集合。",
+            steps: [
+                { name: "找集合", desc: "确定载体集合 S。" },
+                { name: "看输入", desc: "选择当前运算格中的 a 与 b。" },
+                { name: "算结果", desc: "观察 a∘b 的输出。" },
+                { name: "判封闭", desc: "检查输出是否仍属于 S。" }
+            ],
+            reflect: [
+                "为什么同一个运算换到不同集合上，封闭性可能改变？",
+                "一个反例为什么足以否定封闭性？"
+            ],
+            uid: "9.1"
+        };
+    </script>
+    <script src="algebraic_systems.js"></script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10.8 密码学中对称群应用案例 · 基础层：陪集编码 | 离散数学课程资源库</title>
+  <meta name="description" content="第10章 群论基础 · 10.8 密码学中对称群应用案例 · 基础层：陪集编码（左陪集 gH / 运算表）。把字母写成陪集里的置换，再读回来。案例互动页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="theme-color" content="#D63B1D">
+  <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/10%E7%BE%A4%E8%AE%BA%E5%9F%BA%E7%A1%80/10.8%E5%AF%86%E7%A0%81%E5%AD%A6%E4%B8%AD%E5%AF%B9%E7%A7%B0%E7%BE%A4%E5%BA%94%E7%94%A8%E6%A1%88%E4%BE%8B/coset-crypto-index-basic.html">
+  <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+  <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="10.8 密码学中对称群应用案例 · 基础层：陪集编码 | 离散数学课程资源库">
+  <meta property="og:description" content="第10章 群论基础 · 10.8 密码学中对称群应用案例 · 基础层：陪集编码（左陪集 gH / 运算表）。把字母写成陪集里的置换，再读回来。案例互动页面，湖南信息学院离散数学课程思政资源。">
+  <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/10%E7%BE%A4%E8%AE%BA%E5%9F%BA%E7%A1%80/10.8%E5%AF%86%E7%A0%81%E5%AD%A6%E4%B8%AD%E5%AF%B9%E7%A7%B0%E7%BE%A4%E5%BA%94%E7%94%A8%E6%A1%88%E4%BE%8B/coset-crypto-index-basic.html">
+  <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="10.8 密码学中对称群应用案例 · 基础层：陪集编码 | 离散数学课程资源库">
+  <meta name="twitter:description" content="第10章 群论基础 · 10.8 密码学中对称群应用案例 · 基础层：陪集编码（左陪集 gH / 运算表）。把字母写成陪集里的置换，再读回来。案例互动页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+
+:root {
+  --ink: #2c1810;
+  --muted: #6b4a38;
+  --paper: #fff8ec;
+  --card: rgba(255, 253, 246, 0.92);
+  --line: rgba(116, 55, 31, 0.18);
+  --red: #d63b1d;
+  --red-2: #de5b3d;
+  --gold: #c58a1f;
+  --green: #2f7d57;
+  --blue: #2f5f9f;
+  --shadow: 0 18px 50px rgba(69, 31, 15, 0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Noto Serif SC", "Microsoft YaHei", serif;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(222, 91, 61, 0.18), transparent 28%),
+    radial-gradient(circle at 82% 8%, rgba(47, 95, 159, 0.14), transparent 26%),
+    linear-gradient(135deg, #fff7e6 0%, #f8ead3 45%, #f3dfc7 100%);
+  overflow: hidden;
+}
+.home-link {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: rgba(44, 24, 16, 0.82);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  backdrop-filter: blur(10px);
+}
+.app-container {
+  width: min(1440px, calc(100vw - 32px));
+  height: calc(100vh - 166px);
+  min-height: 640px;
+  margin: 74px auto 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 18px;
+}
+.side-panel,
+.glass-pane {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.side-panel {
+    display: flex;
+  flex-direction: column;
+border-radius: 8px;
+  padding: 20px;
+  overflow: auto;
+}
+.glass-pane {
+  border-radius: 8px;
+  padding: 18px;
+  overflow: auto;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 59, 29, 0.22);
+  color: var(--red);
+  background: rgba(214, 59, 29, 0.08);
+  font-size: 12px;
+  font-weight: 700;
+}
+h1 {
+  margin: 14px 0 8px;
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  order: 1;
+}
+.side-panel > * {
+  order: 5;
+}
+.side-panel > .sidebar-header {
+  order: 1;
+}
+.window-controls {
+  height: 1.1em;
+  line-height: 1.1;
+}
+.sidebar-header.no-controls .window-controls {
+  display: none;
+}
+.sidebar-header h1 {
+  margin: 0;
+  font-family: "Ma Shan Zheng", "Noto Serif SC", cursive;
+  font-size: var(--sidebar-title-size, 1.8rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: #d63b1d;
+  letter-spacing: 0;
+}
+.sidebar-header h1 .highlight {
+  color: #ffb400;
+  font-weight: 700;
+}
+.sidebar-header .subtitle {
+  margin: -5px 0 0;
+  color: #6b4a38;
+  font-size: 0.96rem;
+  font-style: normal;
+  line-height: 1.6;
+}
+.intro {
+    order: 2;
+  margin: 0 0 16px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.side-panel > #dm-ideo-page,
+.side-panel > .value-panel {
+  order: 3;
+}
+.side-panel > #controls,
+.side-panel > .controls-wrapper {
+  order: 4;
+}
+.mission-card,
+.control-group,
+.value-panel,
+.result-card {
+  border-radius: 8px;
+  border: 1px solid rgba(116, 55, 31, 0.16);
+  background: rgba(255,255,255,0.66);
+}
+.mission-card {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.mission-card b { color: var(--red); }
+.mission-card span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.visual-badge {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgba(47,95,159,0.1);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+.value-panel {
+  padding: 14px;
+  margin: 14px 0;
+  border-left: 4px solid var(--red);
+}
+.value-panel h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: var(--red);
+}
+.value-panel p {
+  margin: 0;
+  line-height: 1.7;
+  color: #563c31;
+  font-size: 14px;
+}
+.dim-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.dim-list span {
+  border-radius: 999px;
+  background: rgba(197, 138, 31, 0.13);
+  color: #8a5d0b;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+#controls {
+  display: grid;
+  gap: 10px;
+}
+.control-group {
+  padding: 12px;
+}
+.control-group label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #4e362d;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.control-group small {
+  color: var(--muted);
+  font-weight: 400;
+}
+select,
+input[type="range"] {
+  width: 100%;
+}
+select {
+  min-height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.22);
+  background: #fffaf2;
+  color: var(--ink);
+  padding: 0 10px;
+  font: inherit;
+}
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--red);
+}
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.logic-board {
+  min-height: 360px;
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.16);
+  background:
+    linear-gradient(90deg, rgba(116,55,31,0.06) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(116,55,31,0.06) 1px, transparent 1px),
+    rgba(255,255,255,0.56);
+  background-size: 28px 28px;
+  padding: 18px;
+  overflow: hidden;
+}
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.node-card,
+.gate-card,
+.table-wrap,
+.proof-card,
+.meter-card {
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.18);
+  background: rgba(255,255,255,0.84);
+  padding: 14px;
+  box-shadow: 0 8px 22px rgba(69,31,15,0.08);
+}
+.node-card strong,
+.gate-card strong,
+.proof-card strong,
+.meter-card strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.truth-on { border-color: rgba(47,125,87,0.5); background: rgba(47,125,87,0.12); }
+.truth-off { border-color: rgba(214, 59, 29,0.4); background: rgba(214, 59, 29,0.09); }
+.truth-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  height: 34px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: #fff;
+  background: var(--green);
+}
+.truth-chip.false { background: var(--red); }
+.gate-symbol {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(214, 59, 29,0.12), rgba(47,95,159,0.13));
+  font-size: 42px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: var(--red);
+}
+.formula-line {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: #2c1810;
+}
+.stack {
+  display: grid;
+  gap: 10px;
+}
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.flow .node-card { min-height: 112px; }
+.arrow {
+  color: var(--gold);
+  font-weight: 800;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+}
+th, td {
+  border-bottom: 1px solid rgba(116,55,31,0.14);
+  padding: 8px 7px;
+  text-align: center;
+}
+th {
+  background: rgba(214, 59, 29,0.08);
+  color: var(--red);
+}
+tr.hot td { background: rgba(47,125,87,0.1); }
+tr.warn td { background: rgba(214, 59, 29,0.08); }
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pill {
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: #53362c;
+  background: rgba(197,138,31,0.14);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 700;
+}
+.result-card {
+  margin-top: 14px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 12px;
+  align-items: stretch;
+}
+#formulaText,
+#resultValue,
+#resultExtra {
+  border-radius: 8px;
+  padding: 12px;
+  background: rgba(255,250,242,0.86);
+  line-height: 1.7;
+}
+#formulaText {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  color: var(--blue);
+}
+#resultValue {
+  font-weight: 800;
+  color: var(--red);
+}
+#resultExtra {
+  grid-column: 1 / -1;
+  color: #5e4338;
+}
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  min-height: 72px;
+  padding: 14px 10px;
+  text-align: center;
+  color: inherit;
+    opacity: 0.72;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 920px) {
+  body { overflow: auto; }
+  .app-container {
+    width: min(100vw - 22px, 720px);
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    margin-bottom: 96px;
+  }
+  .side-panel, .glass-pane { max-height: none; }
+  .viz-grid, .flow, .result-card { grid-template-columns: 1fr; }
+  #resultExtra { grid-column: auto; }
+  .mission-card { grid-template-columns: 1fr; }
+}
+
+.logic-board {
+  display: grid;
+  grid-template-rows: 318px auto;
+  gap: 12px;
+  min-height: 0;
+}
+.graph-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border-radius: 8px;
+  display: block;
+  background:
+    linear-gradient(90deg, rgba(116,55,31,0.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(116,55,31,0.05) 1px, transparent 1px),
+    rgba(255,255,255,0.58);
+  background-size: 28px 28px;
+}
+#vizText {
+  display: grid;
+  gap: 8px;
+}
+.graph-summary {
+  border-radius: 8px;
+  border: 1px solid rgba(116,55,31,0.16);
+  background: rgba(255,255,255,0.78);
+  padding: 12px;
+  color: #5e4338;
+  line-height: 1.65;
+}
+.matrix-grid {
+  display: inline-grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.82);
+  border: 1px solid rgba(116,55,31,0.18);
+}
+.matrix-cell {
+  min-width: 28px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  background: rgba(47,95,159,0.08);
+  color: #253447;
+  font-weight: 800;
+}
+.matrix-cell.hot {
+  background: rgba(214, 59, 29,0.14);
+  color: var(--red);
+}
+@media (max-width: 920px) {
+  .logic-board { grid-template-rows: 300px auto; }
+  .graph-canvas { min-height: 280px; }
+}
+
+  .math-table { width: 100%; border-collapse: collapse; margin-top: 10px; overflow: hidden; border-radius: 8px; }
+  .math-table th, .math-table td { border: 1px solid rgba(151, 64, 45, .16); padding: 6px 8px; text-align: center; }
+  .math-table th { background: rgba(213, 73, 43, .08); color: #b8321a; }
+  .math-table td.hot { background: rgba(213, 73, 43, .13); color: #971f15; font-weight: 800; }
+  .truth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin-top: 10px; }
+  .truth-grid span { border: 1px solid rgba(151, 64, 45, .16); border-radius: 8px; padding: 8px; background: rgba(255,255,255,.72); }
+  .truth-grid b { color: #d63b1d; }
+  .meter { height: 9px; border-radius: 999px; background: rgba(42,82,152,.12); overflow: hidden; margin-top: 6px; }
+  .meter i { display: block; height: 100%; background: linear-gradient(90deg,#2f7d57,#d33a24); border-radius: inherit; }
+
+  /* Coset crypto unified interactive view */
+  .coset-crypto-board { display: grid; gap: 14px; }
+  .vis-section { border: 1px solid rgba(148, 70, 42, .18); background: rgba(255,255,255,.72); border-radius: 8px; padding: 14px; }
+  .vis-section h3 { margin: 0 0 10px; color: #7b241c; font-size: 1rem; }
+  .group-elements, .cosets-display, .coset-members, .formula-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cosets-display { margin-top: 10px; }
+  .element-badge, .coset-member, .char-badge, .number-badge, .coset-badge, .cipher-badge, .formula-token { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(123,36,28,.18); background: #fffaf2; color: #4b2b22; font-weight: 800; }
+  .element-badge.hot, .formula-token.active, .flow-stage.active, .coset-group.hot, .cayley-table td.hot { border-color: #d63b1d; background: rgba(214, 59, 29,.12); box-shadow: 0 8px 18px rgba(214, 59, 29,.14); }
+  .formula-token.active { background: #d63b1d; color: #fff; }
+  .coset-group { flex: 1 1 150px; border: 1px solid rgba(197,138,31,.22); border-radius: 8px; padding: 10px; background: rgba(255,255,255,.72); }
+  .coset-group h4 { margin: 0 0 8px; color: #7b241c; }
+  .cayley-table-container { overflow-x: auto; }
+  .cayley-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .cayley-table th, .cayley-table td { border: 1px solid rgba(123,36,28,.16); padding: 7px 8px; text-align: center; }
+  .cayley-table th { background: rgba(197,138,31,.14); color: #53271f; }
+  .crypto-flow { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 8px; align-items: stretch; }
+  .flow-stage { border: 1px solid rgba(123,36,28,.16); background: rgba(255,255,255,.74); border-radius: 8px; padding: 10px; min-height: 92px; }
+  .flow-stage h4 { margin: 0 0 8px; color: #7b241c; font-size: .95rem; }
+  .flow-content { min-height: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .flow-arrow { align-self: center; justify-self: center; color: #d63b1d; font-weight: 900; }
+  .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
+  .metric-card { border: 1px solid rgba(123,36,28,.16); border-radius: 8px; background: rgba(255,255,255,.76); padding: 10px; }
+  .metric-card span { display: block; color: #6d5b53; font-size: .82rem; }
+  .metric-card strong { display: block; margin-top: 4px; color: #d63b1d; font-size: 1.2rem; }
+  @media (max-width: 900px) { .crypto-flow, .metric-grid { grid-template-columns: 1fr; } .flow-arrow { display: none; } }
+
+  /* Coset crypto layout polish */
+  .logic-board {
+    display: block;
+    grid-template-rows: none;
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+    padding: 14px;
+  }
+  .logic-board .graph-canvas,
+  .logic-board #vizText {
+    display: none;
+  }
+  .coset-crypto-board {
+    display: grid;
+    gap: 14px;
+  }
+  .coset-crypto-board .vis-section {
+    min-width: 0;
+  }
+  .coset-crypto-board .vis-section:first-child {
+    padding-bottom: 12px;
+  }
+  .cayley-table-container {
+    max-height: 238px;
+    overflow: auto;
+    border: 1px solid rgba(123,36,28,.12);
+    border-radius: 8px;
+    background: rgba(255,255,255,.78);
+  }
+  .cayley-table {
+    min-width: 760px;
+    table-layout: fixed;
+  }
+  .cayley-table th,
+  .cayley-table td {
+    height: 34px;
+    padding: 5px 8px;
+    white-space: nowrap;
+  }
+  .cayley-table th:first-child,
+  .cayley-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #f6ecdc;
+  }
+  .crypto-flow {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .crypto-flow .flow-stage {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .crypto-flow .flow-arrow {
+    flex: 0 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .metrics-section .metric-grid {
+    margin-top: 0;
+  }
+  .result-card {
+    margin-top: 14px;
+  }
+  #formulaText .formula-strip {
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (max-width: 900px) {
+    .crypto-flow { display: grid; grid-template-columns: 1fr; }
+    .crypto-flow .flow-arrow { display: none; }
+    .cayley-table { min-width: 620px; }
+  }
+  </style>
+    <link rel="stylesheet" href="../../9代数系统/lib/lab_kit.css">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body>
+  <a class="home-link" href="../../index.html">← 返回课程主页</a>
+  <div class="app-container">
+    <aside class="side-panel">
+      <div class="sidebar-header no-controls" style="--sidebar-title-size: 1.8rem;">
+        <div class="window-controls">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <h1>红色数理 <span class="highlight">基础层</span></h1>
+        <p class="subtitle">S3 陪集密码演示器</p>
+      </div>
+      <p class="intro">用 S₃ 的三个左陪集代表三个字母：发信时在陪集里任取一个置换，收信时看它落在哪个陪集。</p>
+
+      <div id="controls"></div>
+    </aside>
+
+    <main class="glass-pane">
+      <section class="mission-card">
+        <span><b>互动任务：</b>先发信，再收信，说出陪集为什么不会读错。</span>
+        <div class="visual-badge">左陪集 gH + 运算表</div>
+      </section>
+
+      <section class="logic-board" id="vizArea"></section>
+
+      <section class="result-card">
+        <div id="formulaText">等待交互</div>
+        <div id="resultValue">等待判定</div>
+        <div id="resultExtra"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>© 2025-2026 湖南信息学院 · 计算机科学与工程课程资源库建设团队</div>
+    <div>版权所有 · 项目总负责人：谢鑫</div>
+  </footer>
+
+  <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "陪集编码",
+                  "concepts": "左陪集 gH / 运算表",
+                  "task": "把字母写成陪集里的置换，再读回来。",
+                  "page": "coset-crypto-index-basic.html"
+            },
+            {
+                  "name": "陪集加密与还原",
+                  "concepts": "陪集划分 / 随机代表",
+                  "task": "在陪集里随意选元素发送，再按陪集还原。",
+                  "page": "coset-crypto-index.html"
+            },
+            {
+                  "name": "现代分组密码",
+                  "concepts": "置换 / 代换 / 扩散",
+                  "task": "比较只换位置与代换加换位置的扩散。",
+                  "page": "coset-crypto-index-extend.html"
+            }
+      ],
+      "chapter": "第10章 群论基础",
+      "section": "10.8 密码学中对称群应用案例",
+      "title": "群论应用 · S₃ 陪集密码系统",
+      "grounding": "本节主题：S₃ 的子群 H={e,(12)} 有三个左陪集 H、(13)H={(13),(123)}、(23)H={(23),(132)}（置换从右到左复合）。一个字母对应一个陪集，发信时在陪集里任取一个置换，收信时看它在哪个陪集。这只说明陪集怎样把群分成大小相同、互不相交的块；分块方式公开，不能用来保密。现代分组密码靠代换和换位置多轮交替来扩散。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "如何用置换群 S₃ 的运算来加密和解密信息？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把字母对应到陪集，把读出原文对应到判断一个置换在哪个陪集。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用 S₃ 的左陪集代表字母，用运算表编码和还原。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "把字母写成陪集里的置换，再读回来。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "换一个代表，看收信的人是否仍读对。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到分组密码、群密码、置换-代换网络。"
+            }
+      ],
+      "ideology": {
+            "title": "信息安全 · 攻防辩证",
+            "text": "通过点击步骤观察陪集划分、密钥作用、密文生成与可逆还原之间的结构关系。",
+            "dims": [
+                  "安全结构观察",
+                  "结构分析",
+                  "参数意识"
+            ],
+            "quote": "魔高一尺，道高一丈——密码的攻防辩证，唯有以更深的数学根基方能立于不败。"
+      },
+      "reflect": [
+            "为什么同一个字母的两个密文，收信的人都能读对？",
+            "陪集怎样分块是公开的，谁都能读出字母。要真正保密，还缺少什么？",
+            "纯置换/纯代换都易破，现代分组密码为何要『置换-代换』反复迭代？"
+      ],
+      "transfer": [
+            "AES 等现代分组密码用置换-代换网络（SPN），其设计思想源于群运算。",
+            {
+                  "t": "密钥空间",
+                  "d": "本页没有密钥。真正的密码要有密钥，密钥越多，逐个试就越慢；怎样用群的阶来计数？"
+            }
+      ],
+      "uid": "10.8",
+      "radar": true,
+      "case": true
+};
+  </script>
+  <script>window.ALGEBRA_LAB = "coset-code";</script>
+  <script src="../../9代数系统/lib/algebra_math.js"></script>
+  <script src="../../9代数系统/lib/lab_kit.js"></script>
+  <script src="../lib/group_labs.js"></script>
+  <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+  <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

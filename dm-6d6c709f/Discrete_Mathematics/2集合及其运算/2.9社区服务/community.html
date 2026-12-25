@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.9 社区服务案例 · 进阶层：覆盖·共享·缺口 | 离散数学课程资源库</title>
+    <meta name="description" content="第2章 集合及其运算 · 2.9 社区服务案例 · 进阶层：覆盖·共享·缺口（并=覆盖 / 交=共享 / 差=缺口 / 容斥去重）。用容斥准确核算受益人数与缺口。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/2%E9%9B%86%E5%90%88%E5%8F%8A%E5%85%B6%E8%BF%90%E7%AE%97/2.9%E7%A4%BE%E5%8C%BA%E6%9C%8D%E5%8A%A1/community.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="2.9 社区服务案例 · 进阶层：覆盖·共享·缺口 | 离散数学课程资源库">
+    <meta property="og:description" content="第2章 集合及其运算 · 2.9 社区服务案例 · 进阶层：覆盖·共享·缺口（并=覆盖 / 交=共享 / 差=缺口 / 容斥去重）。用容斥准确核算受益人数与缺口。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/2%E9%9B%86%E5%90%88%E5%8F%8A%E5%85%B6%E8%BF%90%E7%AE%97/2.9%E7%A4%BE%E5%8C%BA%E6%9C%8D%E5%8A%A1/community.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2.9 社区服务案例 · 进阶层：覆盖·共享·缺口 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第2章 集合及其运算 · 2.9 社区服务案例 · 进阶层：覆盖·共享·缺口（并=覆盖 / 交=共享 / 差=缺口 / 容斥去重）。用容斥准确核算受益人数与缺口。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="community.css">
+        <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>红色数理 <span class="highlight">社区凝聚力</span></h1>
+                <p class="subtitle">Data Analysis & Dedication Spirit</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>动员策略 (Mobilization)</label>
+                    <div class="slider-control">
+                        <div class="slider-label">
+                            <span>宣传力度</span>
+                            <span id="propagandaVal">50%</span>
+                        </div>
+                        <input type="range" id="propagandaSlider" min="0" max="100" value="50" class="apple-slider">
+                    </div>
+                    <div class="slider-control">
+                        <div class="slider-label">
+                            <span>活动难度</span>
+                            <span id="difficultyVal">中等</span>
+                        </div>
+                        <input type="range" id="difficultySlider" min="0" max="100" value="50" class="apple-slider">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>数据看板 (Dashboard)</label>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-title">总参与人数</span>
+                            <span class="stat-value" id="totalParticipants">0</span>
+                            <span class="stat-sub">集合 A</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-title">积极分子</span>
+                            <span class="stat-value highlight" id="activistParticipants">0</span>
+                            <span class="stat-sub">P ∩ A</span>
+                        </div>
+                    </div>
+                    <div class="gauge-card">
+                        <span class="stat-title">先锋贡献率 (Vanguard Index)</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="vanguardBar" style="width: 0%"></div>
+                        </div>
+                        <span class="stat-value-sm" id="vanguardRate">0%</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>决策建议 (Insight)</label>
+                    <div class="insight-card" id="insightCard">
+                        <div class="insight-icon">💡</div>
+                        <p id="insightText">正在分析社区数据...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button id="simulateBtn" class="apple-btn action-btn" aria-label="执行新活动">
+                    <span class="btn-icon">🚀</span> 执行新活动
+                </button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="stage-header">
+                    <h2 id="stageTitle">社区居民分布图</h2>
+                    <div class="view-toggles">
+                        <button class="view-btn active" data-view="map" aria-label="地图视图">地图视图</button>
+                        <button class="view-btn" data-view="venn" aria-label="集合视图">集合视图</button>
+                    </div>
+                </div>
+
+                <div class="visualization-container">
+                    <!-- Map View -->
+                    <div id="mapView" class="view-layer active">
+                        <div class="resident-grid" id="residentGrid">
+                            <!-- Residents generated here -->
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item"><span class="dot-legend gray"></span> 居民</div>
+                            <div class="legend-item"><span class="dot-legend red"></span> 积极分子 (P)</div>
+                            <div class="legend-item"><span class="dot-legend green-halo"></span> 参与者 (A)</div>
+                        </div>
+                    </div>
+
+                    <!-- Venn View -->
+                    <div id="vennView" class="view-layer">
+                        <div class="venn-diagram">
+                            <div class="venn-circle circle-p">
+                                <span class="venn-label">P 积极分子</span>
+                            </div>
+                            <div class="venn-circle circle-a">
+                                <span class="venn-label">A 参与者</span>
+                            </div>
+                            <div class="venn-intersection">
+                                <span class="venn-label-sm">P∩A</span>
+                                <span class="venn-label-sm">先锋力量</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="community.js"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "chapter": "第2章 集合及其运算",
+      "section": "2.9 社区服务案例",
+      "title": "集合论应用 · 社区服务",
+      "grounding": "本节主题：用集合与容斥分析社区服务——把享受不同服务的居民抽象为集合，用并交差统计覆盖人群、共享人群与服务缺口，用容斥原理精确核算『至少享受一项服务』的人数，支撑精准服务决策。 本页定位为进阶层：在原有页面基础上继续承担本节核心推理与综合运用。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "社区有养老、托幼、助残等服务，如何精准统计覆盖与缺口？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把各服务受益居民抽象为集合，把重叠人群抽象为交集。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用并集求总覆盖、交集求共享、差集求缺口、容斥去重。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "用容斥原理算准受益总人数，识别未覆盖人群。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "用本页交互调整数据，验证统计结论。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到民生普查、精准帮扶、资源配置。"
+            }
+      ],
+      "ideology": {
+            "title": "以人民为中心 · 精准服务",
+            "text": "社区服务的集合分析，落脚于『不漏一户、不落一人』——用容斥把交叉重叠的受益数据算准，把服务缺口找全，正是以人民为中心、精准施策的治理要求。数学在此服务于民生温度，体现技术为民的价值取向。",
+            "dims": [
+                  "人民立场",
+                  "精准治理",
+                  "责任担当"
+            ],
+            "quote": "民之所忧，我必念之——把每一项服务的覆盖『集合』算清，才能把温暖送到最需要的人。"
+      },
+      "reflect": [
+            "为什么统计『至少享受一项服务』的人数必须用容斥，而不能简单相加？",
+            "服务的『差集』（未覆盖人群）为什么是治理改进的关键？",
+            "数据交叉重叠时，如何避免重复统计造成的资源错配？"
+      ],
+      "transfer": [
+            "把分析迁移到全市民生普查，集合运算如何支撑『一人一档』的精准画像？",
+            {
+                  "t": "资源最优配置",
+                  "d": "在预算约束下覆盖最多缺口人群，这与后续的优化问题如何衔接？"
+            }
+      ],
+      "layers": [
+            {
+                  "name": "服务覆盖集合",
+                  "concepts": "各项服务受益居民集",
+                  "task": "把社区服务对象抽象为集合。",
+                  "page": "community-basic.html"
+            },
+            {
+                  "name": "覆盖·共享·缺口",
+                  "concepts": "并=覆盖 / 交=共享 / 差=缺口 / 容斥去重",
+                  "task": "用容斥准确核算受益人数与缺口。",
+                  "page": "community.html"
+            },
+            {
+                  "name": "精准服务决策",
+                  "concepts": "民生普查 / 一人一档 / 资源配置",
+                  "task": "迁移到精准治理与资源最优配置。",
+                  "page": "community-extend.html"
+            }
+      ],
+      "uid": "2.9",
+      "radar": true,
+      "case": true,
+      "legacySection": "2.9 社区服务"
+};
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

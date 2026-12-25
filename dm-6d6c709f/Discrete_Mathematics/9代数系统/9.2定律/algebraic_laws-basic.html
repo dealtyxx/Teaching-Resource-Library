@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9.2 运算定律 · 基础层：结合·交换律 | 离散数学课程资源库</title>
+    <meta name="description" content="第9章 代数系统 · 9.2 运算定律 · 基础层：结合·交换律（可调序 / 可分组）。认识运算的基本良好性质。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/9%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F/9.2%E5%AE%9A%E5%BE%8B/algebraic_laws-basic.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="9.2 运算定律 · 基础层：结合·交换律 | 离散数学课程资源库">
+    <meta property="og:description" content="第9章 代数系统 · 9.2 运算定律 · 基础层：结合·交换律（可调序 / 可分组）。认识运算的基本良好性质。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/9%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F/9.2%E5%AE%9A%E5%BE%8B/algebraic_laws-basic.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="9.2 运算定律 · 基础层：结合·交换律 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第9章 代数系统 · 9.2 运算定律 · 基础层：结合·交换律（可调序 / 可分组）。认识运算的基本良好性质。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="stylesheet" href="algebraic_laws-tier.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+  <link rel="stylesheet" href="../lib/readable.css">
+</head>
+
+<body class="law-tier-body" data-tier="basic">
+    <a class="home-link" href="../../index.html">⌂ 课程主页</a>
+
+    <div class="law-tier-shell">
+        <aside class="law-tier-sidebar">
+            <header class="law-tier-header">
+                <span class="law-tier-kicker" id="tierLabel">基础层</span>
+                <h1 id="pageTitle">结合与交换定律</h1>
+                <p class="law-tier-subtitle" id="pageSubtitle">小集合上逐步验算：换括号、换顺序，结果是否保持一致。</p>
+                <p class="law-tier-intro" id="lawIntro"></p>
+            </header>
+
+            <section class="law-control-grid">
+                <div class="law-control">
+                    <label for="caseSelect">互动案例</label>
+                    <select id="caseSelect" class="law-select"></select>
+                </div>
+
+                <div class="law-control">
+                    <label>单步控制</label>
+                    <div class="law-step-tools">
+                        <button id="prevStep" class="law-btn ghost" type="button">上步</button>
+                        <button id="nextStep" class="law-btn primary" type="button">下步</button>
+                        <button id="autoStep" class="law-btn" type="button">自动</button>
+                        <button id="resetStep" class="law-btn ghost" type="button">重置</button>
+                    </div>
+                </div>
+
+                <div class="law-meter">
+                    <div class="law-meter-card"><span>定律</span><strong id="lawName">-</strong></div>
+                    <div class="law-meter-card"><span>步骤</span><strong id="stepCount">-</strong></div>
+                    <div class="law-meter-card"><span>当前</span><strong id="activeValue">-</strong></div>
+                </div>
+
+                <div class="law-control">
+                    <label>步骤回看</label>
+                    <div id="stepList" class="law-step-list"></div>
+                </div>
+            </section>
+        </aside>
+
+        <main class="law-tier-stage">
+            <section class="law-status-row">
+                <div class="law-title-card">
+                    <h2 id="lawTitle">互动案例</h2>
+                    <p id="lawSubtitle">等待加载</p>
+                </div>
+                <span id="verdictBadge" class="law-badge">准备</span>
+            </section>
+
+            <section class="law-visual-grid">
+                <div class="law-visual-card">
+                    <svg id="lawSvg" class="law-visual-svg" role="img" aria-label="运算定律交互图"></svg>
+                </div>
+                <div class="law-side-stack">
+                    <div class="law-result-card">
+                        <h3>两侧结果</h3>
+                        <div class="law-result-value">
+                            <div class="law-result-line"><span>左侧</span><strong id="leftResult">-</strong></div>
+                            <div class="law-result-line"><span>右侧</span><strong id="rightResult">-</strong></div>
+                            <div class="law-result-line is-hot"><span>比较</span><strong id="compareResult">-</strong></div>
+                        </div>
+                    </div>
+                    <div id="tableBox" class="law-table-card"></div>
+                </div>
+            </section>
+
+            <section class="law-bottom-grid">
+                <div id="formulaBox" class="law-formula-card"></div>
+                <div id="feedbackBox" class="law-feedback-card"></div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="law-footer">
+        <div>© 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队</div>
+        <div>版权所有 ｜ 项目总负责人：谢鑫</div>
+    </footer>
+
+    <script>
+        window.SECTION_META = {
+            chapter: "第9章 代数系统",
+            section: "9.2 运算定律",
+            title: "运算定律基础层",
+            grounding: "本页从小集合和具体数值入手，逐步观察结合律、交换律是否让运算结果保持不变。",
+            layers: [
+                { name: "结合·交换律", concepts: "可调序 / 可分组", task: "认识运算的基本良好性质。", page: "algebraic_laws-basic.html" },
+                { name: "分配·吸收·消去律", concepts: "分配 / 吸收 / 消去 / 幂等", task: "判定各定律并据此化简。", page: "algebraic_laws.html" },
+                { name: "并行与化简", concepts: "MapReduce / 表达式优化", task: "迁移到并行计算与编译优化。", page: "algebraic_laws-extend.html" }
+            ],
+            steps: [
+                { name: "对象抽取", desc: "把样本元素和二元运算写清楚。" },
+                { name: "结构建模", desc: "把换括号、换顺序转化为左右两个表达式。" },
+                { name: "推理求解", desc: "逐步计算两侧表达式。" },
+                { name: "程序验证", desc: "同步观察图、公式项和运算表高亮。" },
+                { name: "反例意识", desc: "用一个反例判断某条定律不成立。" }
+            ],
+            reflect: [
+                "为什么结合律要比较三元表达式，而交换律只需比较二元表达式？",
+                "一个反例为什么足以说明某条运算定律不成立？"
+            ],
+            uid: "9.2"
+        };
+    </script>
+    <script src="algebraic_laws-tier.js"></script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+
+</html>

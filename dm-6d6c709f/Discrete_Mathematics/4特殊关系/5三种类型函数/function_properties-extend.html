@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.5 三种类型函数 · 拓展层：资源匹配与覆盖 | 离散数学课程资源库</title>
+    <meta name="description" content="第4章 特殊关系与函数 · 4.5 三种类型函数 · 拓展层：资源匹配与覆盖（不重复 / 不遗漏 / 一一对应）。判断一种配置方案是单射、满射还是双射。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/5%E4%B8%89%E7%A7%8D%E7%B1%BB%E5%9E%8B%E5%87%BD%E6%95%B0/function_properties-extend.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="4.5 三种类型函数 · 拓展层：资源匹配与覆盖 | 离散数学课程资源库">
+    <meta property="og:description" content="第4章 特殊关系与函数 · 4.5 三种类型函数 · 拓展层：资源匹配与覆盖（不重复 / 不遗漏 / 一一对应）。判断一种配置方案是单射、满射还是双射。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/5%E4%B8%89%E7%A7%8D%E7%B1%BB%E5%9E%8B%E5%87%BD%E6%95%B0/function_properties-extend.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.5 三种类型函数 · 拓展层：资源匹配与覆盖 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第4章 特殊关系与函数 · 4.5 三种类型函数 · 拓展层：资源匹配与覆盖（不重复 / 不遗漏 / 一一对应）。判断一种配置方案是单射、满射还是双射。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent-red:#B8321A; --accent-gold:#FFB400; --text-primary:#2C1810; --text-secondary:#6B4A38; --paper:#FFF8F1; --line:rgba(214,59,29,.18); --shadow-sm:0 2px 10px rgba(214,59,29,.12); --shadow-md:0 10px 28px rgba(214,59,29,.18); --font-title:'Ma Shan Zheng', 'Noto Serif SC', cursive; --font-family:'Noto Serif SC','Microsoft YaHei',serif; }
+        * { box-sizing: border-box; }
+        body.interactive-layer-page { margin:0; min-height:100vh; padding-bottom:72px; font-family:var(--font-family); color:var(--text-primary); background: radial-gradient(circle at top left, #fff8ea 0, #fff 44%, #f1f6ff 100%); overflow:hidden; }
+        .home-link { position:fixed; top:14px; left:14px; z-index:9999; display:flex; align-items:center; gap:6px; background:rgba(30,30,40,.82); color:#fff; padding:7px 14px 7px 10px; border-radius:20px; font-size:13px; text-decoration:none; backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.15); box-shadow:0 2px 12px rgba(0,0,0,.35); }
+        .app-container { width:min(94vw,1420px); height:calc(100vh - 166px); min-height:640px; margin:74px auto 0; display:flex; border:1px solid rgba(214,59,29,.18); border-radius:22px; overflow:hidden; background:rgba(255,255,255,.68); box-shadow:0 18px 54px rgba(214,59,29,.14); }
+        .sidebar { width:352px; flex:0 0 352px; padding:24px; overflow:auto; background:linear-gradient(180deg, rgba(255,248,241,.92), rgba(255,238,230,.72)); border-right:1px solid rgba(214,59,29,.16); }
+        .window-controls { display:flex; gap:8px; margin-bottom:18px; }
+        .dot { width:12px; height:12px; border-radius:50%; display:block; }
+        .red { background:#ff5f57; } .yellow { background:#ffbd2e; } .green { background:#28c840; }
+        .sidebar h1 { font-family:var(--font-title); color:var(--accent-red); font-size:2.05rem; line-height:1.12; font-weight:400; margin:0 0 8px; }
+        .subtitle { margin:0 0 12px; color:var(--text-secondary); font-size:.9rem; line-height:1.5; }
+        .layer-badge { display:inline-flex; width:fit-content; padding:5px 12px; border-radius:999px; background:rgba(255,180,0,.18); border:1px solid rgba(214,59,29,.2); color:var(--accent-red); font-weight:800; font-size:.78rem; }
+        .controls-wrapper { margin-top:18px; display:grid; gap:14px; }
+        .control-group label { display:block; color:var(--text-secondary); font-size:.84rem; font-weight:800; margin-bottom:8px; }
+        .apple-select, .apple-input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(214,59,29,.22); background:rgba(255,255,255,.88); color:var(--text-primary); font-family:var(--font-family); font-size:.9rem; box-shadow:var(--shadow-sm); margin-bottom:8px; }
+        input[type=range] { width:100%; accent-color:var(--accent-red); }
+        .slider-container { display:grid; gap:4px; margin:8px 0; }
+        .slider-label { color:var(--text-secondary); font-size:.82rem; }
+        .info-panel, .result-panel, .value-panel { background:rgba(255,255,255,.76); border:1px solid rgba(214,59,29,.16); border-radius:14px; padding:13px 15px; box-shadow:var(--shadow-sm); }
+        .info-panel h3, .value-panel h3 { margin:0 0 7px; color:var(--accent-red); font-size:1rem; }
+        .info-panel p, .value-panel p { margin:0; color:var(--text-primary); font-size:.84rem; line-height:1.6; }
+        .value-panel { background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.13)); }
+        .value-dims { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+        .value-dims span { padding:3px 8px; border-radius:999px; color:#b8321a; background:rgba(255,255,255,.72); border:1px solid rgba(214,59,29,.16); font-size:.74rem; font-weight:800; }
+        .value-quote { margin-top:9px; padding-left:10px; border-left:3px solid var(--accent-red); color:var(--text-secondary); font-size:.78rem; line-height:1.5; }
+        .result-panel { min-height:124px; }
+        .formula-display { color:var(--accent-red); font-weight:800; line-height:1.45; word-break:break-word; }
+        .result-display { margin-top:8px; display:grid; gap:4px; }
+        .result-label { font-size:.78rem; color:var(--text-secondary); }
+        .result-value { color:var(--accent-red); font-size:1.14rem; font-weight:900; }
+        .political-text, .value-inline { display:block; margin-top:8px; color:var(--text-secondary); font-size:.81rem; line-height:1.55; }
+        .value-inline { padding:7px 9px; border-radius:10px; background:rgba(255,180,0,.13); border:1px solid rgba(214,59,29,.14); color:var(--text-primary); }
+        .visualizer-stage { flex:1; min-width:0; padding:32px; overflow:hidden; }
+        .glass-pane { height:100%; background:rgba(255,255,255,.72); border-radius:18px; padding:32px; overflow:auto; box-shadow:inset 0 0 40px rgba(255,255,255,.8); }
+        .stage-header { text-align:center; margin-bottom:14px; }
+        .stage-header h2 { margin:0 0 7px; font-family:var(--font-title); color:var(--accent-red); font-size:2rem; font-weight:400; }
+        .stage-header p { margin:0 auto; max-width:780px; color:var(--text-secondary); font-size:.95rem; line-height:1.6; }
+        .mission-card { position:relative; overflow:hidden; display:grid; grid-template-columns:1fr minmax(128px, 190px); gap:14px; align-items:center; padding:13px 15px; border-radius:16px; background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.16), rgba(39,201,63,.08)); border:1px solid rgba(214,59,29,.18); box-shadow:var(--shadow-sm); margin-bottom:12px; }
+        .mission-card::before { content:""; position:absolute; inset:-60% auto auto -20%; width:46%; height:220%; background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform:rotate(18deg); animation:sweepLight 4.8s ease-in-out infinite; }
+        .mission-title, .mission-text, .mission-value, .energy-meter { position:relative; }
+        .mission-title { color:var(--accent-red); font-weight:900; margin-bottom:4px; }
+        .mission-text { color:var(--text-primary); font-size:.9rem; line-height:1.5; }
+        .mission-value { margin-top:5px; color:#b8321a; font-size:.82rem; line-height:1.45; }
+        .energy-meter { display:grid; gap:6px; }
+        .energy-label { display:flex; justify-content:space-between; color:var(--text-secondary); font-size:.78rem; }
+        .energy-track { height:10px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .energy-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold), #27c93f); animation:breatheWidth 2.4s ease-in-out infinite; }
+        .visualization-area { display:flex; flex-direction:column; gap:12px; min-height:420px; }
+        .viz-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(84px,1fr)); gap:8px; width:100%; }
+        .card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px; width:100%; }
+        .viz-card, .viz-panel, .metric-card, .node-card { background:rgba(255,255,255,.8); border:1px solid rgba(214,59,29,.16); border-radius:14px; box-shadow:var(--shadow-sm); padding:13px 15px; transition:transform .18s, box-shadow .18s, border-color .18s; }
+        .viz-card:hover, .metric-card:hover, .node-card:hover, .matrix-cell:hover, .flow-node:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:rgba(214,59,29,.32); }
+        .viz-card strong, .metric-card strong, .node-card strong { color:var(--accent-red); }
+        .matrix { display:grid; gap:4px; align-self:center; width:min(100%, 560px); margin:auto; }
+        .matrix-cell { min-height:38px; display:grid; place-items:center; border-radius:8px; border:1px solid rgba(214,59,29,.14); background:rgba(255,255,255,.82); font-family:'JetBrains Mono', Consolas, monospace; font-weight:800; transition:.18s; }
+        .matrix-cell.head { background:var(--accent-red); color:#fff; }
+        .matrix-cell.hit { background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; }
+        .matrix-cell.soft { background:rgba(255,180,0,.18); color:#7a3d12; }
+        .network-svg { width:100%; min-height:280px; border-radius:18px; background:linear-gradient(135deg, rgba(255,255,255,.84), rgba(255,244,229,.72)); border:1px solid rgba(214,59,29,.16); box-shadow:var(--shadow-sm); }
+        .flow-row { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:10px; width:100%; }
+        .flow-node { min-width:132px; flex:1 1 132px; max-width:230px; padding:13px; border-radius:14px; text-align:center; background:linear-gradient(135deg, rgba(214,59,29,.08), rgba(255,180,0,.12)); border:1px solid rgba(214,59,29,.16); }
+        .flow-node b { display:block; color:var(--accent-red); margin-bottom:6px; }
+        .flow-node span { color:var(--text-secondary); font-size:.82rem; line-height:1.45; }
+        .pill { display:inline-flex; align-items:center; justify-content:center; margin:3px; padding:5px 10px; border-radius:999px; background:rgba(255,180,0,.18); color:#7a3d12; font-size:.78rem; font-weight:800; border:1px solid rgba(255,180,0,.22); }
+        .pill.hot { background:var(--accent-red); color:#fff; border-color:var(--accent-red); }
+        .pill.good { background:#27c93f; color:#fff; border-color:#1f9d55; }
+        .bar-wrap { display:grid; gap:8px; }
+        .bar-row { display:grid; grid-template-columns:104px 1fr 54px; gap:8px; align-items:center; color:var(--text-secondary); font-size:.86rem; }
+        .bar { height:26px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .bar span { display:block; height:100%; min-width:8px; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold)); }
+        .layer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:4px; }
+        .layer-link { display:inline-flex; align-items:center; justify-content:center; padding:8px 14px; border-radius:11px; text-decoration:none; background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; font-size:.85rem; font-weight:800; box-shadow:var(--shadow-sm); }
+        .layer-link.secondary { background:#fff; color:var(--accent-red); border:1px solid rgba(214,59,29,.3); }
+        .legend { margin-top:10px; color:var(--text-secondary); font-size:.84rem; line-height:1.6; }
+        .legend-title { color:var(--accent-red); font-weight:900; margin-bottom:6px; }
+        .sparkle { position:fixed; z-index:10000; pointer-events:none; width:9px; height:9px; border-radius:50%; background:var(--accent-gold); box-shadow:0 0 0 6px rgba(255,180,0,.18); animation:sparkFly .62s ease-out forwards; }
+        @keyframes sweepLight { 0%,46% { left:-40%; opacity:0; } 58% { opacity:1; } 100% { left:130%; opacity:0; } }
+        @keyframes breatheWidth { 0%,100% { filter:saturate(1); } 50% { filter:saturate(1.35) brightness(1.05); } }
+        @keyframes sparkFly { from { transform:translate(-50%,-50%) scale(1); opacity:1; } to { transform:translate(-50%,-88px) scale(.2); opacity:0; } }
+        @media (max-width:900px) { body.interactive-layer-page { overflow:auto; } .app-container { height:auto; flex-direction:column; margin:66px auto 96px; } .sidebar { width:100%; flex:auto; } .visualizer-stage { min-height:620px; padding:16px; } .mission-card { grid-template-columns:1fr; } }
+    </style>
+    <link rel="stylesheet" href="../case_ui.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body class="interactive-layer-page">
+    <a class="home-link" href="../../index.html">首页</a>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                <h1>红色数理 <span class="highlight">拓展层</span></h1>
+                <p class="subtitle">单射、满射、双射雷达 · 把资源派给需求：有没有重复，有没有遗漏。</p>
+                <span class="layer-badge">高天花板 · 强迁移</span>
+            </div>
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>价值映射（与进阶层一致）</label>
+                    <div class="value-panel">
+                        <h3>服务的逻辑 · 不重不漏</h3>
+                        <p>满射意味着『服务全覆盖、不漏一人』，单射意味着『资源不重复、不浪费』，双射则是『精准对接、人岗相宜』。三类函数为公共服务的『全覆盖、零冗余、精准化』提供了精确的数学标尺。</p>
+                        <div class="value-dims"><span>公平正义</span><span>精准治理</span><span>辩证思维</span></div>
+                        <div class="value-quote">一个都不能少——满射保证全覆盖，单射保证不重复，双射成就精准对接。</div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>分配办法</label>
+                    <select id="typeMode" class="apple-select" aria-label="分配办法">
+                        <option value="spread" selected>依次分给各项需求，分完再从头分</option>
+                        <option value="urgent">全部派给最急的前两项</option>
+                        <option value="last">依次分配，多出来的都留在最后一项</option>
+                    </select>
+                    <div class="slider-container"><label class="slider-label" for="typeARange">资源份数：<span id="typeAVal">5</span></label><input type="range" id="typeARange" min="3" max="7" value="5"></div>
+                    <div class="slider-container"><label class="slider-label" for="typeBRange">需求项数：<span id="typeBVal">5</span></label><input type="range" id="typeBRange" min="3" max="7" value="5"></div>
+                </div>
+                <div class="control-group">
+                    <label>本层原理</label>
+                    <div class="info-panel">
+                        <h3>资源匹配网络</h3>
+                        <p>每份资源只派给一项需求，分配就是函数。不重复是单射，不遗漏是满射，两条都满足是双射。</p>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>即时结果</label>
+                    <div class="result-panel">
+                        <div class="formula-display"><span id="formulaText">等待互动</span></div>
+                        <div class="result-display"><span class="result-label">判定 / 结论</span><span class="result-value" id="resultValue">--</span></div>
+                        <p id="resultExtra" class="political-text"></p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="stage-header">
+                    <h2>资源匹配公平实验</h2>
+                    <p>把资源派给需求：有没有重复，有没有遗漏。</p>
+                </div>
+                <div class="visualization-area" id="vizArea"></div>
+                <div class="legend" id="legendPanel"></div>
+            </div>
+        </main>
+    </div>
+    <footer class="site-footer" style="
+        position: fixed; bottom: 0; left: 0; width: 100%;
+        background: transparent;
+        color: inherit; opacity: 0.72; padding: 15px 10px; text-align: center;
+        box-shadow: none; z-index: 9999;">
+        <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+            © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+            版权所有 ｜ 项目总负责人：谢鑫
+        </p>
+    </footer>
+    <script src="../relation_math.js"></script>
+    <script src="../case_ui.js"></script>
+    <script>
+    const PROFILE = { title: "资源匹配公平实验", mission: "选一种分配办法，判断它是哪一类函数，再判断换个分法能不能做到不重不漏。" };
+    const MID_PAGE = "function_properties.html";
+    const OTHER_PAGE = "function_properties-basic.html";
+    const OTHER_TEXT = "回基础层";
+    window.SECTION_META = {"layers": [{"name": "单射·满射", "concepts": "一对一 / 映上 / 不重·不漏", "task": "判断两个集合之间造不造得出单射、满射、双射。", "page": "function_properties-basic.html"}, {"name": "双射与可逆", "concepts": "既单又满 / 把箭头反过来 / 可逆", "task": "理解只有双射才可逆。", "page": "function_properties.html"}, {"name": "资源匹配与覆盖", "concepts": "不重复 / 不遗漏 / 一一对应", "task": "判断一种配置方案是单射、满射还是双射。", "page": "function_properties-extend.html"}], "chapter": "第4章 特殊关系与函数", "section": "4.5 三种类型函数", "title": "资源匹配与覆盖", "grounding": "本页主题：把单射、满射用到资源分配。f 把每份资源对应到一项需求。两份资源派给同一项就不是单射，有需求得不到资源就不是满射。资源与需求一样多时才可能做到不重不漏；要不遗漏，资源份数至少等于需求项数。", "steps": [{"name": "情境引入", "desc": "资源有限，怎样分才不重复、不遗漏？"}, {"name": "对象抽取", "desc": "把资源抽象为定义域，把需求抽象为陪域，分配办法就是函数。"}, {"name": "结构建模", "desc": "不重复是单射，不遗漏是满射，两条都满足是双射。"}, {"name": "推理求解", "desc": "选一种分配办法，先判断它是哪一类函数。"}, {"name": "程序验证", "desc": "看页面指出的重复和遗漏，再判断换个分法能不能做到不重不漏。"}, {"name": "迁移反思", "desc": "迁移到任务分派、二部图匹配和编码。"}], "ideology": {
+        "title": "服务的逻辑 · 不重不漏",
+        "text": "满射意味着『服务全覆盖、不漏一人』，单射意味着『资源不重复、不浪费』，双射则是『精准对接、人岗相宜』。三类函数为公共服务的『全覆盖、零冗余、精准化』提供了精确的数学标尺。",
+        "dims": [
+                "公平正义",
+                "精准治理",
+                "辩证思维"
+        ],
+        "quote": "一个都不能少——满射保证全覆盖，单射保证不重复，双射成就精准对接。"
+}, "reflect": ["为什么只有双射才有逆函数？单射或满射单独够吗？", "有限集 A、B 间存在双射的充要条件是什么（与基数的关系）？", "用鸽巢原理说明：|A|>|B| 时为何不可能有单射？"], "transfer": ["可逆加密本质是明文到密文的双射，保证解密唯一；哈希则是有意的非单射。", {"t": "基数比较", "d": "两集合等势当且仅当存在双射——本节如何通向『无限集合』的基数？"}],
+"uid": "4.5"};
+    const { $, ask, arrows, table, page } = CaseUI, M = RelationMath;
+    const ui = page(PROFILE, { mid: MID_PAGE, other: OTHER_PAGE, otherText: OTHER_TEXT });
+    const SUPPLY = ['医疗车', '流动书屋', '农技员', '助餐点', '抢险队', '志愿者', '健身点'], NEED = ['看病', '读书', '种植指导', '吃饭', '防汛', '陪伴', '健身'];
+    const PLANS = {
+      spread: { text: '依次分给各项需求，分完再从头分', to: (i, b) => i % b },
+      urgent: { text: '全部派给最急的前两项', to: i => i % 2 },
+      last: { text: '依次分配，多出来的都留在最后一项', to: (i, b) => Math.min(i, b - 1) }
+    };
+    const LABEL = { both: '双射', injective: '单射，不是满射', surjective: '满射，不是单射', none: '既不是单射，也不是满射' };
+    function render() {
+      const X = SUPPLY.slice(0, Number($('typeARange').value)), Y = NEED.slice(0, Number($('typeBRange').value)), a = X.length, b = Y.length;
+      $('typeAVal').textContent = a; $('typeBVal').textContent = b;
+      const f = Object.fromEntries(X.map((x, i) => [x, Y[PLANS[$('typeMode').value].to(i, b)]])), k = M.kind(f, X, Y);
+      const kind = k.bijective ? 'both' : k.injective ? 'injective' : k.surjective ? 'surjective' : 'none';
+      const why = (k.collision ? `${k.collision.a}和${k.collision.b}都派给“${k.collision.y}”，有重复，不是单射。` : '没有两份资源派给同一项需求，是单射。') +
+        (k.missed.length ? `${k.missed.join('、')}没有资源，有遗漏，不是满射。` : '每项需求都有资源，是满射。');
+      $('vizArea').innerHTML = ui.mission() + arrows([{ title: '资源', items: X }, { title: '需求', items: Y }], [f], ['分配 f']) +
+        '<div id="questions" class="visualization-area"></div>' + ui.links();
+      ui.result('分配 f：资源 → 需求', '先判断这种分法', `${a} 份资源，${b} 项需求。`);
+      ui.legend('读图', ['每支箭头表示一份资源派给一项需求', '收到两支箭头的需求有重复', '没有箭头的需求被遗漏']);
+      ask($('questions'), {
+        prompt: '1. 这种分法是哪一类函数？',
+        options: Object.entries(LABEL),
+        judge: id => ({ ok: id === kind, text: why }),
+        answered: () => ui.result('分配 f：资源 → 需求', LABEL[kind], why)
+      });
+      ask($('questions'), {
+        prompt: '2. 资源和需求的数量都不变，只换分法，能不能做到不重复也不遗漏？',
+        options: [['yes', '能'], ['no', '不能']],
+        judge: id => ({ ok: (id === 'yes') === (a === b), text: a === b ? `两边都是 ${a}，一份资源对一项需求就是双射。`
+          : a > b ? `资源比需求多 ${a - b} 份，总有两份派给同一项，不可能是单射。` : `需求比资源多 ${b - a} 项，总有需求得不到资源，不可能是满射。` })
+      });
+      ask($('questions'), {
+        prompt: `3. 要让 ${b} 项需求都不遗漏，至少要几份资源？`,
+        options: [b - 1, b, b + 1].map(n => [String(n), `${n} 份`]),
+        judge: id => ({ ok: id === String(b), text: `每份资源只派给一项需求，${b} 项需求至少要 ${b} 份。满射要求 |X| ≥ |Y|。` })
+      });
+    }
+    ui.onChange(render);
+    render();
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

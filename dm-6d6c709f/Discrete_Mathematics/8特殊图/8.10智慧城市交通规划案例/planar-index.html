@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8.10 智慧城市交通规划案例 · 进阶层：平面性检测 | 离散数学课程资源库</title>
+    <meta name="description" content="第8章 特殊图 · 8.10 智慧城市交通规划案例 · 进阶层：平面性检测（K₄ / K₃,₃ / K₅ / 欧拉公式）。拖动路口，判断路网能不能画成没有交叉。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/8%E7%89%B9%E6%AE%8A%E5%9B%BE/8.10%E6%99%BA%E6%85%A7%E5%9F%8E%E5%B8%82%E4%BA%A4%E9%80%9A%E8%A7%84%E5%88%92%E6%A1%88%E4%BE%8B/planar-index.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="8.10 智慧城市交通规划案例 · 进阶层：平面性检测 | 离散数学课程资源库">
+    <meta property="og:description" content="第8章 特殊图 · 8.10 智慧城市交通规划案例 · 进阶层：平面性检测（K₄ / K₃,₃ / K₅ / 欧拉公式）。拖动路口，判断路网能不能画成没有交叉。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/8%E7%89%B9%E6%AE%8A%E5%9B%BE/8.10%E6%99%BA%E6%85%A7%E5%9F%8E%E5%B8%82%E4%BA%A4%E9%80%9A%E8%A7%84%E5%88%92%E6%A1%88%E4%BE%8B/planar-index.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="8.10 智慧城市交通规划案例 · 进阶层：平面性检测 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第8章 特殊图 · 8.10 智慧城市交通规划案例 · 进阶层：平面性检测（K₄ / K₃,₃ / K₅ / 欧拉公式）。拖动路口，判断路网能不能画成没有交叉。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="planar-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">平面性检测 · 交通规划</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>规划场景</label>
+                    <select id="levelSelect" class="apple-select">
+                        <option value="level1">基础路网 (K4)</option>
+                        <option value="level2">复杂枢纽 (随机平面图)</option>
+                        <option value="level3">高密度区 (随机平面图，路更多)</option>
+                        <option value="k33">供水供电问题 (K3,3)</option>
+                        <option value="k5">五城互通问题 (K5)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <button id="resetBtn" class="apple-btn primary-btn" aria-label="重置布局">
+                        <span class="icon">🔄</span> 重置布局
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <label>规划指标</label>
+                    <div class="info-panel">
+                        <div class="status-indicator" id="statusIndicator">
+                            <span class="status-dot"></span>
+                            <span id="statusText">检测中...</span>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">交叉点:</span>
+                                <strong id="intersectionCount" class="stat-value danger">0</strong>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">完成度:</span>
+                                <strong id="progressValue" class="stat-value">0%</strong>
+                            </div>
+                        </div>
+
+                        <div class="euler-formula">
+                            <div class="formula-title">欧拉公式验证 (V-E+F=2)</div>
+                            <div class="formula-grid">
+                                <div class="f-item">
+                                    <span class="f-val" id="vCount">0</span>
+                                    <span class="f-label">顶点(V)</span>
+                                </div>
+                                <div class="f-op">-</div>
+                                <div class="f-item">
+                                    <span class="f-val" id="eCount">0</span>
+                                    <span class="f-label">边(E)</span>
+                                </div>
+                                <div class="f-op">+</div>
+                                <div class="f-item">
+                                    <span class="f-val" id="fCount">?</span>
+                                    <span class="f-label">面(F)</span>
+                                </div>
+                                <div class="f-op">=</div>
+                                <div class="f-item">
+                                    <span class="f-val result" id="eulerResult">?</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>💡 规划理念</h3>
+                    <div id="conceptInfo">
+                        <p><strong>平面图:</strong> 道路互不交叉的理想网络。</p>
+                        <p><strong>效率:</strong> 消除交叉点，减少拥堵和事故。</p>
+                        <p><strong>环保:</strong> 畅通交通减少碳排放。</p>
+                        <p><strong>画不平的路网:</strong> K5 和 K3,3 怎样移动都有交叉，要修立交。</p>
+                        <p><strong>操作:</strong> 拖动路口，或选中路口后按方向键移动。</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="game-overlay" id="gameOverlay">
+                    <div class="success-message">
+                        <h2>🎉 规划完成!</h2>
+                        <p>交通网络畅通无阻</p>
+                        <button id="nextLevelBtn" class="apple-btn action-btn" aria-label="下一关">下一关</button>
+                    </div>
+                </div>
+
+                <div class="graph-title">
+                    <h2>平面性检测</h2>
+                    <p>Planarity Testing</p>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="legend-line safe"></span>
+                        <span>畅通道路</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-line danger"></span>
+                        <span>拥堵路段(交叉)</span>
+                    </div>
+                </div>
+
+                <svg id="graphSvg" width="100%" height="100%" role="group" aria-label="路网图：路口可以拖动，也可以用方向键移动">
+                    <defs>
+                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="2" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                    <g id="edgesGroup"></g>
+                    <g id="nodesGroup"></g>
+                </svg>
+            </div>
+        </main>
+    </div>
+
+    <script src="planar-geometry.js"></script>
+    <script src="planar-script.js"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "画平路网",
+                  "concepts": "交叉 / 面 / V−E+F=2",
+                  "task": "移动路口消去交叉，数出每个面，验证欧拉公式。",
+                  "page": "planar-index-basic.html"
+            },
+            {
+                  "name": "平面性检测",
+                  "concepts": "K₄ / K₃,₃ / K₅ / 欧拉公式",
+                  "task": "拖动路口，判断路网能不能画成没有交叉。",
+                  "page": "planar-index.html"
+            },
+            {
+                  "name": "立交选址",
+                  "concepts": "E≤3V−6 / K₅ 与 K₃,₃ / 同胚子图",
+                  "task": "判断路网能不能画平，找出必须修立交的路段。",
+                  "page": "planar-index-extend.html"
+            }
+      ],
+      "chapter": "第8章 特殊图",
+      "section": "8.10 智慧城市交通规划案例",
+      "title": "特殊图应用 · 智慧城市交通规划",
+      "grounding": "本节主题：用平面图规划城市道路。路口是顶点，路是边，路和路不交叉就是平面图的无交叉画法。用面数和欧拉公式 V−E+F=2 核对画法，用边数上界 E≤3V−6、E≤2V−4 和库拉托夫斯基定理判断路网能不能画平，画不平的地方要修立交。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "几个片区之间修路，能不能互不交叉？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把路口抽象为顶点，把路抽象为边。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "移动路口，找一种没有交叉的画法。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "用面数核对 V−E+F=2；K₅ 和 K₃,₃ 画不平。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "在五种路网上试一试，看哪些能消去全部交叉。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到电路板布线和地图着色。"
+            }
+      ],
+      "ideology": {
+            "title": "科学规划 · 畅通为民",
+            "text": "用平面图规划道路，少一处平面交叉，就少一处拥堵和事故，是智慧治理、便民利民的体现。先算清哪里能画平、哪里必须修立交，再把钱花在刀刃上，彰显以系统观念优化城市运行、把好事办到群众心坎上的治理追求。",
+            "dims": [
+                  "智慧治理",
+                  "人民城市",
+                  "系统观念"
+            ],
+            "quote": "道路通，百业兴——先算清哪里必须修立交，再动工，让城市的脉络畅通无阻。"
+      },
+      "reflect": [
+            "一种画法有交叉，能说明路网画不平吗？",
+            "K₃,₃ 有 6 个顶点、9 条边，没有超过 3V−6 = 12，为什么仍然画不平？",
+            "选哪条路修立交？除了能不能画平，还要兼顾哪些现实约束（流量、造价）？"
+      ],
+      "transfer": [
+            "单层电路板上的走线不能相交，画不平的部分要打过孔换层，和修立交是同一个问题。",
+            {
+                  "t": "地图着色",
+                  "d": "把每个区域看作顶点、相邻区域连边，得到平面图。为什么四种颜色就够用（四色定理）？"
+            }
+      ],
+      "uid": "8.10",
+      "radar": true,
+      "case": true
+};
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

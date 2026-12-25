@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.12 地理信息处理系统案例 · 拓展层：影像配准与还原 | 离散数学课程资源库</title>
+    <meta name="description" content="第4章 特殊关系与函数 · 4.12 地理信息处理系统案例 · 拓展层：影像配准与还原（两步变换复合 / 单射才能还原 / 后做的先撤销）。判断配准能不能撤销，说出撤销的次序。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/12%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E5%A4%84%E7%90%86%E7%B3%BB%E7%BB%9F%E6%A1%88%E4%BE%8B/heritage_gis-extend.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="4.12 地理信息处理系统案例 · 拓展层：影像配准与还原 | 离散数学课程资源库">
+    <meta property="og:description" content="第4章 特殊关系与函数 · 4.12 地理信息处理系统案例 · 拓展层：影像配准与还原（两步变换复合 / 单射才能还原 / 后做的先撤销）。判断配准能不能撤销，说出撤销的次序。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/12%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E5%A4%84%E7%90%86%E7%B3%BB%E7%BB%9F%E6%A1%88%E4%BE%8B/heritage_gis-extend.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.12 地理信息处理系统案例 · 拓展层：影像配准与还原 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第4章 特殊关系与函数 · 4.12 地理信息处理系统案例 · 拓展层：影像配准与还原（两步变换复合 / 单射才能还原 / 后做的先撤销）。判断配准能不能撤销，说出撤销的次序。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent-red:#D63B1D; --accent-gold:#FFB400; --text-primary:#2C1810; --text-secondary:#6B4A38; --paper:#FFF8F1; --line:rgba(214,59,29,.18); --shadow-sm:0 2px 10px rgba(214,59,29,.12); --shadow-md:0 10px 28px rgba(214,59,29,.18); --font-title:'Ma Shan Zheng', 'Noto Serif SC', cursive; --font-family:'Noto Serif SC','Microsoft YaHei',serif; }
+        * { box-sizing: border-box; }
+        body.interactive-layer-page { margin:0; min-height:100vh; padding-bottom:72px; font-family:var(--font-family); color:var(--text-primary); background: radial-gradient(circle at top left, #fff8ea 0, #fff 44%, #f1f6ff 100%); overflow:hidden; }
+        .home-link { position:fixed; top:14px; left:14px; z-index:9999; display:flex; align-items:center; gap:6px; background:rgba(30,30,40,.82); color:#fff; padding:7px 14px 7px 10px; border-radius:20px; font-size:13px; text-decoration:none; backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.15); box-shadow:0 2px 12px rgba(0,0,0,.35); }
+        .app-container { width:min(94vw,1420px); height:calc(100vh - 166px); min-height:640px; margin:74px auto 0; display:flex; border:1px solid rgba(214,59,29,.18); border-radius:22px; overflow:hidden; background:rgba(255,255,255,.68); box-shadow:0 18px 54px rgba(214,59,29,.14); }
+        .sidebar { width:352px; flex:0 0 352px; padding:24px; overflow:auto; background:linear-gradient(180deg, rgba(255,248,241,.92), rgba(255,238,230,.72)); border-right:1px solid rgba(214,59,29,.16); }
+        .window-controls { display:flex; gap:8px; margin-bottom:18px; }
+        .dot { width:12px; height:12px; border-radius:50%; display:block; }
+        .red { background:#ff5f57; } .yellow { background:#ffbd2e; } .green { background:#28c840; }
+        .sidebar h1 { font-family:var(--font-title); color:var(--accent-red); font-size:2.05rem; line-height:1.12; font-weight:400; margin:0 0 8px; }
+        .subtitle { margin:0 0 12px; color:var(--text-secondary); font-size:.9rem; line-height:1.5; }
+        .layer-badge { display:inline-flex; width:fit-content; padding:5px 12px; border-radius:999px; background:rgba(255,180,0,.18); border:1px solid rgba(214,59,29,.2); color:var(--accent-red); font-weight:800; font-size:.78rem; }
+        .controls-wrapper { margin-top:18px; display:grid; gap:14px; }
+        .control-group label { display:block; color:var(--text-secondary); font-size:.84rem; font-weight:800; margin-bottom:8px; }
+        .apple-select, .apple-input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(214,59,29,.22); background:rgba(255,255,255,.88); color:var(--text-primary); font-family:var(--font-family); font-size:.9rem; box-shadow:var(--shadow-sm); margin-bottom:8px; }
+        input[type=range] { width:100%; accent-color:var(--accent-red); }
+        .slider-container { display:grid; gap:4px; margin:8px 0; }
+        .slider-label { color:var(--text-secondary); font-size:.82rem; }
+        .info-panel, .result-panel, .value-panel { background:rgba(255,255,255,.76); border:1px solid rgba(214,59,29,.16); border-radius:14px; padding:13px 15px; box-shadow:var(--shadow-sm); }
+        .info-panel h3, .value-panel h3 { margin:0 0 7px; color:var(--accent-red); font-size:1rem; }
+        .info-panel p, .value-panel p { margin:0; color:var(--text-primary); font-size:.84rem; line-height:1.6; }
+        .value-panel { background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.13)); }
+        .value-dims { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+        .value-dims span { padding:3px 8px; border-radius:999px; color:#b8321a; background:rgba(255,255,255,.72); border:1px solid rgba(214,59,29,.16); font-size:.74rem; font-weight:800; }
+        .value-quote { margin-top:9px; padding-left:10px; border-left:3px solid var(--accent-red); color:var(--text-secondary); font-size:.78rem; line-height:1.5; }
+        .result-panel { min-height:124px; }
+        .formula-display { color:var(--accent-red); font-weight:800; line-height:1.45; word-break:break-word; }
+        .result-display { margin-top:8px; display:grid; gap:4px; }
+        .result-label { font-size:.78rem; color:var(--text-secondary); }
+        .result-value { color:var(--accent-red); font-size:1.14rem; font-weight:900; }
+        .political-text, .value-inline { display:block; margin-top:8px; color:var(--text-secondary); font-size:.81rem; line-height:1.55; }
+        .value-inline { padding:7px 9px; border-radius:10px; background:rgba(255,180,0,.13); border:1px solid rgba(214,59,29,.14); color:var(--text-primary); }
+        .visualizer-stage { flex:1; min-width:0; padding:32px; overflow:hidden; }
+        .glass-pane { height:100%; background:rgba(255,255,255,.72); border-radius:18px; padding:32px; overflow:auto; box-shadow:inset 0 0 40px rgba(255,255,255,.8); }
+        .stage-header { text-align:center; margin-bottom:14px; }
+        .stage-header h2 { margin:0 0 7px; font-family:var(--font-title); color:var(--accent-red); font-size:2rem; font-weight:400; }
+        .stage-header p { margin:0 auto; max-width:780px; color:var(--text-secondary); font-size:.95rem; line-height:1.6; }
+        .mission-card { position:relative; overflow:hidden; display:grid; grid-template-columns:1fr minmax(128px, 190px); gap:14px; align-items:center; padding:13px 15px; border-radius:16px; background:linear-gradient(135deg, rgba(214,59,29,.1), rgba(255,180,0,.16), rgba(39,201,63,.08)); border:1px solid rgba(214,59,29,.18); box-shadow:var(--shadow-sm); margin-bottom:12px; }
+        .mission-card::before { content:""; position:absolute; inset:-60% auto auto -20%; width:46%; height:220%; background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform:rotate(18deg); animation:sweepLight 4.8s ease-in-out infinite; }
+        .mission-title, .mission-text, .mission-value, .energy-meter { position:relative; }
+        .mission-title { color:var(--accent-red); font-weight:900; margin-bottom:4px; }
+        .mission-text { color:var(--text-primary); font-size:.9rem; line-height:1.5; }
+        .mission-value { margin-top:5px; color:#b8321a; font-size:.82rem; line-height:1.45; }
+        .energy-meter { display:grid; gap:6px; }
+        .energy-label { display:flex; justify-content:space-between; color:var(--text-secondary); font-size:.78rem; }
+        .energy-track { height:10px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .energy-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold), #27c93f); animation:breatheWidth 2.4s ease-in-out infinite; }
+        .visualization-area { display:flex; flex-direction:column; gap:12px; min-height:420px; }
+        .viz-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(84px,1fr)); gap:8px; width:100%; }
+        .card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px; width:100%; }
+        .viz-card, .viz-panel, .metric-card, .node-card { background:rgba(255,255,255,.8); border:1px solid rgba(214,59,29,.16); border-radius:14px; box-shadow:var(--shadow-sm); padding:13px 15px; transition:transform .18s, box-shadow .18s, border-color .18s; }
+        .viz-card:hover, .metric-card:hover, .node-card:hover, .matrix-cell:hover, .flow-node:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:rgba(214,59,29,.32); }
+        .viz-card strong, .metric-card strong, .node-card strong { color:var(--accent-red); }
+        .matrix { display:grid; gap:4px; align-self:center; width:min(100%, 560px); margin:auto; }
+        .matrix-cell { min-height:38px; display:grid; place-items:center; border-radius:8px; border:1px solid rgba(214,59,29,.14); background:rgba(255,255,255,.82); font-family:'JetBrains Mono', Consolas, monospace; font-weight:800; transition:.18s; }
+        .matrix-cell.head { background:var(--accent-red); color:#fff; }
+        .matrix-cell.hit { background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; }
+        .matrix-cell.soft { background:rgba(255,180,0,.18); color:#7a3d12; }
+        .network-svg { width:100%; min-height:280px; border-radius:18px; background:linear-gradient(135deg, rgba(255,255,255,.84), rgba(255,244,229,.72)); border:1px solid rgba(214,59,29,.16); box-shadow:var(--shadow-sm); }
+        .flow-row { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:10px; width:100%; }
+        .flow-node { min-width:132px; flex:1 1 132px; max-width:230px; padding:13px; border-radius:14px; text-align:center; background:linear-gradient(135deg, rgba(214,59,29,.08), rgba(255,180,0,.12)); border:1px solid rgba(214,59,29,.16); }
+        .flow-node b { display:block; color:var(--accent-red); margin-bottom:6px; }
+        .flow-node span { color:var(--text-secondary); font-size:.82rem; line-height:1.45; }
+        .pill { display:inline-flex; align-items:center; justify-content:center; margin:3px; padding:5px 10px; border-radius:999px; background:rgba(255,180,0,.18); color:#7a3d12; font-size:.78rem; font-weight:800; border:1px solid rgba(255,180,0,.22); }
+        .pill.hot { background:var(--accent-red); color:#fff; border-color:var(--accent-red); }
+        .pill.good { background:#27c93f; color:#fff; border-color:#1f9d55; }
+        .bar-wrap { display:grid; gap:8px; }
+        .bar-row { display:grid; grid-template-columns:104px 1fr 54px; gap:8px; align-items:center; color:var(--text-secondary); font-size:.86rem; }
+        .bar { height:26px; border-radius:999px; background:rgba(139,0,0,.08); overflow:hidden; border:1px solid rgba(214,59,29,.14); }
+        .bar span { display:block; height:100%; min-width:8px; border-radius:inherit; background:linear-gradient(90deg, var(--accent-red), var(--accent-gold)); }
+        .layer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:4px; }
+        .layer-link { display:inline-flex; align-items:center; justify-content:center; padding:8px 14px; border-radius:11px; text-decoration:none; background:linear-gradient(135deg, var(--accent-red), #b8321a); color:#fff; font-size:.85rem; font-weight:800; box-shadow:var(--shadow-sm); }
+        .layer-link.secondary { background:#fff; color:var(--accent-red); border:1px solid rgba(214,59,29,.3); }
+        .legend { margin-top:10px; color:var(--text-secondary); font-size:.84rem; line-height:1.6; }
+        .legend-title { color:var(--accent-red); font-weight:900; margin-bottom:6px; }
+        .sparkle { position:fixed; z-index:10000; pointer-events:none; width:9px; height:9px; border-radius:50%; background:var(--accent-gold); box-shadow:0 0 0 6px rgba(255,180,0,.18); animation:sparkFly .62s ease-out forwards; }
+        @keyframes sweepLight { 0%,46% { left:-40%; opacity:0; } 58% { opacity:1; } 100% { left:130%; opacity:0; } }
+        @keyframes breatheWidth { 0%,100% { filter:saturate(1); } 50% { filter:saturate(1.35) brightness(1.05); } }
+        @keyframes sparkFly { from { transform:translate(-50%,-50%) scale(1); opacity:1; } to { transform:translate(-50%,-88px) scale(.2); opacity:0; } }
+        @media (max-width:900px) { body.interactive-layer-page { overflow:auto; } .app-container { height:auto; flex-direction:column; margin:66px auto 96px; } .sidebar { width:100%; flex:auto; } .visualizer-stage { min-height:620px; padding:16px; } .mission-card { grid-template-columns:1fr; } }
+    </style>
+    <link rel="stylesheet" href="../case_ui.css">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body class="interactive-layer-page">
+    <a class="home-link" href="../../index.html">首页</a>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                <h1>红色数理 <span class="highlight">拓展层</span></h1>
+                <p class="subtitle">地理信息关系图谱 · 把旧测绘图配准到现代地图：两步变换的复合，能不能撤销。</p>
+                <span class="layer-badge">高天花板 · 强迁移</span>
+            </div>
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>价值映射（与进阶层一致）</label>
+                    <div class="value-panel">
+                        <h3>守护根脉 · 数字赋能</h3>
+                        <p>用 GIS 为文化遗产精准定位、建档管理，是以数字技术守护中华文明根脉的实践。函数的『精确映射』确保每处遗产都被准确标定、可追溯、可保护，体现科技赋能文化传承、坚定文化自信的时代担当。</p>
+                        <div class="value-dims"><span>文化自信</span><span>科技赋能</span><span>责任担当</span></div>
+                        <div class="value-quote">保护文物功在当代、利在千秋——精确的坐标映射，让每一处文化根脉都被妥善标定与守护。</div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>第一步 f</label>
+                    <select id="first" class="apple-select" aria-label="第一步 f">
+                        <option value="shift">向右移一格（循环）</option>
+                        <option value="flip">左右翻转</option>
+                        <option value="turn" selected>逆时针旋转 90°</option>
+                        <option value="line">只保留东西位置</option>
+                        <option value="merge">每 2×2 格合并成一格</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="second">第二步 g</label>
+                    <select id="second" class="apple-select">
+                        <option value="shift">向右移一格（循环）</option>
+                        <option value="flip" selected>左右翻转</option>
+                        <option value="turn">逆时针旋转 90°</option>
+                        <option value="line">只保留东西位置</option>
+                        <option value="merge">每 2×2 格合并成一格</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>本层原理</label>
+                    <div class="info-panel">
+                        <h3>配准能否撤销</h3>
+                        <p>每一步都是双射，整个配准就能一步一步撤销，后做的先撤销。只要有一步把两个格子合到一起，就再也分不开。</p>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>即时结果</label>
+                    <div class="result-panel">
+                        <div class="formula-display"><span id="formulaText">等待互动</span></div>
+                        <div class="result-display"><span class="result-label">判定 / 结论</span><span class="result-value" id="resultValue">--</span></div>
+                        <p id="resultExtra" class="political-text"></p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="stage-header">
+                    <h2>文化遗产服务网格</h2>
+                    <p>把旧测绘图配准到现代地图：两步变换的复合，能不能撤销。</p>
+                </div>
+                <div class="visualization-area" id="vizArea"></div>
+                <div class="legend" id="legendPanel"></div>
+            </div>
+        </main>
+    </div>
+    <footer class="site-footer" style="
+        position: fixed; bottom: 0; left: 0; width: 100%;
+        background: transparent;
+        color: inherit; opacity: 0.72; padding: 15px 10px; text-align: center;
+        box-shadow: none; z-index: 9999;">
+        <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+            © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+            版权所有 ｜ 项目总负责人：谢鑫
+        </p>
+    </footer>
+    <script src="../relation_math.js"></script>
+    <script src="../case_ui.js"></script>
+    <script>
+    const PROFILE = { title: "文化遗产服务网格", mission: "选两步变换，判断能不能还原旧图，再说出撤销的次序。" };
+    const MID_PAGE = "heritage_gis.html";
+    const OTHER_PAGE = "heritage_gis-basic.html";
+    const OTHER_TEXT = "回基础层";
+    window.SECTION_META = {"layers": [{"name": "坐标映射=函数", "concepts": "遗产地→格子 / 单射·满射 / 陪域", "task": "判断定位函数是单射、满射还是双射。", "page": "heritage_gis-basic.html"}, {"name": "复合与可逆变换", "concepts": "多重坐标变换复合 / 双射可逆", "task": "用复合表达多重变换、用双射保证可逆。", "page": "heritage_gis.html"}, {"name": "影像配准与还原", "concepts": "两步变换复合 / 单射才能还原 / 后做的先撤销", "task": "判断配准能不能撤销，说出撤销的次序。", "page": "heritage_gis-extend.html"}], "chapter": "第4章 特殊关系与函数", "section": "4.12 地理信息处理系统案例", "title": "关系与函数应用 · 地理信息处理系统", "grounding": "本页主题：复合与逆。配准是 4×4 格点上两步变换的复合 g∘f。平移、翻转、旋转是双射；只保留东西位置、每 2×2 格合并成一格不是单射。g∘f 可逆当且仅当两步都可逆（三个集合一样大时），(g∘f)⁻¹=f⁻¹∘g⁻¹。有的两步恰好可以交换，这时先撤销哪一步都行。一般情形下 g∘f 是单射只能推出 f 是单射。", "steps": [{"name": "情境引入", "desc": "把旧测绘图对到现代地图上，要经过两步变换，还能不能还原旧图？"}, {"name": "对象抽取", "desc": "把每一步抽象为 4×4 格点上的函数 f 和 g。"}, {"name": "结构建模", "desc": "整个配准是复合 g∘f。"}, {"name": "推理求解", "desc": "选两步变换，先判断能不能撤销。"}, {"name": "程序验证", "desc": "说出撤销的次序，核对后做的要先撤销。"}, {"name": "迁移反思", "desc": "迁移到图像配准、数字孪生、加解密。"}], "ideology": {
+        "title": "守护根脉 · 数字赋能",
+        "text": "用 GIS 为文化遗产精准定位、建档管理，是以数字技术守护中华文明根脉的实践。函数的『精确映射』确保每处遗产都被准确标定、可追溯、可保护，体现科技赋能文化传承、坚定文化自信的时代担当。",
+        "dims": [
+                "文化自信",
+                "科技赋能",
+                "责任担当"
+        ],
+        "quote": "保护文物功在当代、利在千秋——精确的坐标映射，让每一处文化根脉都被妥善标定与守护。"
+}, "reflect": ["坐标投影变换要求双射（可逆），否则会发生什么？", "多重坐标变换是函数复合，为什么变换顺序不能随意交换？", "地名到坐标的映射若非单值（同名多地），会带来什么定位歧义？"], "transfer": ["图像配准把不同来源影像对齐，本质是寻找坐标间的双射变换。", {"t": "数字孪生", "d": "把现实空间映射为数字模型，函数的精确映射如何保证孪生的可信？"}],
+"uid": "4.12",
+"radar": true,
+"case": true};
+    const { $, ask, page } = CaseUI, M = RelationMath;
+    const ui = page(PROFILE, { mid: MID_PAGE, other: OTHER_PAGE, otherText: OTHER_TEXT });
+    const N = 4, GRID = Array.from({ length: N * N }, (_, i) => `(${i % N},${Math.floor(i / N)})`), CONTROL = { A: '(0,0)', B: '(1,3)', C: '(3,2)', D: '(2,0)' };
+    const point = p => p.slice(1, -1).split(',').map(Number);
+    const RULES = {
+      shift: ['向右移一格，最右一列绕回最左', (x, y) => [(x + 1) % N, y]],
+      flip: ['左右翻转', (x, y) => [N - 1 - x, y]],
+      turn: ['逆时针旋转 90°', (x, y) => [N - 1 - y, x]],
+      line: ['只保留东西位置', x => [x, 0]],
+      merge: ['每 2×2 格合并成一格', (x, y) => [Math.floor(x / 2), Math.floor(y / 2)]]
+    };
+    const mapOf = id => Object.fromEntries(GRID.map(p => [p, `(${RULES[id][1](...point(p)).join(',')})`]));
+    function sheet(title, left, place) {
+      const size = 40;
+      return `<text class="head" x="${left + 80}" y="20">${title}</text>` + GRID.map(p => {
+        const [x, y] = point(p), here = Object.keys(CONTROL).filter(c => place[c] === p), cx = left + x * size, cy = 32 + (N - 1 - y) * size;
+        return `<rect class="cell${here.length > 1 ? ' clash' : here.length ? ' hit' : ''}" x="${cx}" y="${cy}" width="${size}" height="${size}"/><text x="${cx + size / 2}" y="${cy + 25}">${here.join('')}</text>`;
+      }).join('') + `<text class="small" x="${left + 80}" y="${32 + N * size + 17}">x 向右，y 向上，都从 0 起</text>`;
+    }
+    function render() {
+      const f = mapOf($('first').value), g = mapOf($('second').value), whole = M.compose(f, g, GRID);
+      const kf = M.kind(f, GRID, GRID), kg = M.kind(g, GRID, GRID), k = M.kind(whole, GRID, GRID);
+      const landed = Object.fromEntries(Object.entries(CONTROL).map(([c, p]) => [c, whole[p]]));
+      $('vizArea').innerHTML = ui.mission() + `<svg class="case-figure" viewBox="0 0 420 216" role="img" aria-label="${Object.entries(CONTROL).map(([c, p]) => `控制点 ${c} 由 ${p} 到 ${landed[c]}`).join('，')}">` +
+        sheet('旧测绘图', 24, CONTROL) + '<text class="name" x="210" y="112">g∘f</text><text x="210" y="132">→</text>' + sheet('现代地图', 236, landed) + '</svg>' +
+        `<p class="case-note">四个控制点：${Object.entries(CONTROL).map(([c, p]) => `${c} 由 ${p} 到 ${landed[c]}`).join('，')}。</p><div id="questions" class="visualization-area"></div>` + ui.links();
+      ui.result('(g∘f)(p) = g(f(p))', '先判断能不能还原', `f：${RULES[$('first').value][0]}。g：${RULES[$('second').value][0]}。`);
+      ui.legend('读图', ['字母是同一批控制点在两张图上的位置', '红边的格子里有两个或更多控制点', '判断能否还原要看全部 16 格，不只看控制点']);
+      const injective = k.injective ? '16 个格子变换后仍是 16 个不同的格子，g∘f 是单射。两张图的格子一样多，所以也是满射，是双射，可以还原。'
+        : `${k.collision.a} 和 ${k.collision.b} 都变成了 ${k.collision.y}，变换后分不出原来是哪一格，不能还原。` + (!kf.injective ? '第一步 f 就把不同的格子合到了一起，后面再做什么都分不开。' : '合并发生在第二步 g。');
+      ask($('questions'), {
+        prompt: '1. 做完这两步，还能由现代地图上的位置，还原旧图上的每一格吗？',
+        options: [['yes', '能还原'], ['no', '不能还原']],
+        judge: id => ({ ok: (id === 'yes') === k.injective, text: injective }),
+        answered: () => ui.result('(g∘f)(p) = g(f(p))', k.injective ? '双射，可以还原' : '不是单射，不能还原', injective)
+      });
+      ask($('questions'), {
+        prompt: '2. 要把配准撤销，应当先撤销哪一步？',
+        options: [['second', '先撤销第二步 g'], ['first', '先撤销第一步 f'], ['none', '撤销不了']],
+        judge: id => {
+          if (!k.bijective) return { ok: id === 'none', text: `${kf.bijective ? 'g' : kg.bijective ? 'f' : 'f 和 g'} 不是双射，没有逆函数，所以撤销不了。` };
+          if (id === 'none') return { ok: false, text: '两步都是双射，各有逆函数，可以一步一步撤销。' };
+          const back = M.compose(M.inverse(g), M.inverse(f), GRID), wrong = M.compose(M.inverse(f), M.inverse(g), GRID);
+          const bad = GRID.find(p => wrong[whole[p]] !== p);
+          if (!bad) return { ok: true, text: '这两步恰好可以交换，先撤销哪一步都能还原。一般的规则仍是后做的先撤销：(g∘f)⁻¹ = f⁻¹∘g⁻¹。' };
+          return { ok: id === 'second', text: `后做的先撤销：(g∘f)⁻¹ = f⁻¹∘g⁻¹。以 ${bad} 为例，它变换后在 ${whole[bad]}。先撤销 g 再撤销 f，回到 ${back[whole[bad]]}。次序反过来，得到的却是 ${wrong[whole[bad]]}。` };
+        }
+      });
+      ask($('questions'), {
+        prompt: '3. 一般地，f 把旧图对应到中间图，g 把中间图对应到现代地图，三张图的格子数可以不同。已知 g∘f 是单射，能推出什么？',
+        options: [['f', 'f 一定是单射'], ['g', 'g 一定是单射'], ['both', 'f 和 g 都一定是单射']],
+        judge: id => ({ ok: id === 'f', text: '如果 f 把两格合到一起，后面的 g 再也分不开它们，所以 f 一定是单射。g 只要分得开 f 用到的格子就行：中间图比旧图大时，g 可以合并 f 没有用到的格子。' })
+      });
+    }
+    ui.onChange(render);
+    render();
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

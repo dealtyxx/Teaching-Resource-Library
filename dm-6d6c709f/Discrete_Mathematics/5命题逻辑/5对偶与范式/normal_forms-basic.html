@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5.5 对偶与范式 · 基础层：对偶原理 | 离散数学课程资源库</title>
+  <meta name="description" content="第5章 命题逻辑 · 5.5 对偶与范式 · 基础层：对偶原理（∧↔∨ / T↔F / 对称之美）。用对偶原理简化推导。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="theme-color" content="#D63B1D">
+  <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/5%E5%91%BD%E9%A2%98%E9%80%BB%E8%BE%91/5%E5%AF%B9%E5%81%B6%E4%B8%8E%E8%8C%83%E5%BC%8F/normal_forms-basic.html">
+  <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+  <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="5.5 对偶与范式 · 基础层：对偶原理 | 离散数学课程资源库">
+  <meta property="og:description" content="第5章 命题逻辑 · 5.5 对偶与范式 · 基础层：对偶原理（∧↔∨ / T↔F / 对称之美）。用对偶原理简化推导。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/5%E5%91%BD%E9%A2%98%E9%80%BB%E8%BE%91/5%E5%AF%B9%E5%81%B6%E4%B8%8E%E8%8C%83%E5%BC%8F/normal_forms-basic.html">
+  <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="5.5 对偶与范式 · 基础层：对偶原理 | 离散数学课程资源库">
+  <meta name="twitter:description" content="第5章 命题逻辑 · 5.5 对偶与范式 · 基础层：对偶原理（∧↔∨ / T↔F / 对称之美）。用对偶原理简化推导。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="normal_forms.css">
+  <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+  <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body>
+  <a class="home-link" href="../../index.html">← 返回课程主页</a>
+
+  <div class="app-container">
+    <aside class="side-panel">
+      <div class="eyebrow">基础层 · 第5章 命题逻辑</div>
+      <h1>对偶原理</h1>
+      <p class="subtitle">∧↔∨ / T↔F / 对称之美</p>
+      <p class="tier-line">低门槛 · 建立直觉</p>
+      <p class="intro">🎯 用对偶原理简化推导。</p>
+
+      <div class="value-panel">
+        <h3>思想的标准化 · 守正统一</h3>
+        <p>把 ∧ 与 ∨ 互换、真与假互换，变元不动，就得到对偶式；等值式取对偶仍然等值。对偶原理揭示 ∧ 与 ∨、真与假对称共生的辩证之美，启示我们在统一中尊重对立两面。</p>
+        <div class="dim-list"><span>标准意识</span><span>辩证思维</span><span>系统观念</span></div>
+      </div>
+
+      <div id="controls"></div>
+      <div class="legend-panel" id="legendPanel"></div>
+    </aside>
+
+    <main class="glass-pane">
+      <section class="mission-card">
+        <span><b>互动任务：</b>逐行扫描真值表，真行提取极小项 m，假行提取极大项 M；再对照公式和它的对偶式，分清“对偶”和“取否定”。</span>
+        <div class="visual-badge">主范式 + 对偶式</div>
+      </section>
+
+      <div class="sym-pipeline">
+        <section class="sym-stage-card">
+          <div class="sym-stage-head"><span class="sym-stage-num">1</span><span class="sym-stage-title">真值表 · 目标函数</span><span class="sym-stage-hint">点行可定位</span></div>
+          <div id="nfTable" class="nf-table-wrap"></div>
+        </section>
+        <section class="sym-stage-card">
+          <div class="sym-stage-head"><span class="sym-stage-num">2</span><span class="sym-stage-title">逐行提取 · 小项 / 大项</span><span class="sym-stage-hint">真行→m，假行→M</span></div>
+          <div id="nfTerms" class="nf-terms"></div>
+          <div id="nfEval" class="nf-eval" style="margin-top:12px"></div>
+        </section>
+        <section class="sym-stage-card">
+          <div class="sym-stage-head"><span class="sym-stage-num">3</span><span class="sym-stage-title">主范式与对偶式</span><span class="sym-stage-hint">PDNF / PCNF / f*</span></div>
+          <div id="nfForms" class="nf-forms"></div>
+        </section>
+        <section class="sym-stage-card">
+          <div class="sym-stage-head"><span class="sym-stage-num">4</span><span class="sym-stage-title">真值星图</span><span class="sym-stage-hint">每格一行 · 真/假</span></div>
+          <div id="nfStar" class="nf-star-wrap"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>© 2025-2026 湖南信息学院 · 计算机科学与工程课程资源库建设团队</div>
+    <div>版权所有 · 项目总负责人：谢鑫</div>
+  </footer>
+
+  <script>
+    window.SECTION_META = {
+      "layers": [
+        { "name": "对偶原理", "concepts": "∧↔∨ / T↔F / 对称之美", "task": "用对偶原理简化推导。", "page": "normal_forms-basic.html" },
+        { "name": "主范式", "concepts": "DNF/CNF / 极小项·极大项 / 唯一", "task": "把公式化为唯一的主范式。", "page": "normal_forms.html" },
+        { "name": "电路综合与 SAT", "concepts": "逻辑综合 / CNF 预处理", "task": "迁移到电路综合与 SAT 求解。", "page": "normal_forms-extend.html" }
+      ],
+      "chapter": "第5章 命题逻辑",
+      "section": "5.5 对偶与范式",
+      "title": "对偶原理",
+      "grounding": "本节主题：对偶原理（∧↔∨、T↔F 互换）。基础层用 2 变元真值表建立直觉：真行提取极小项（合取 ∧），假行提取极大项（析取 ∨），再由公式求对偶式（先消去 →、↔，再把 ∧ 与 ∨ 互换，变元和 ¬ 不变），并用真值表核对 f*(p,q) ⇔ ¬f(¬p,¬q)。注意 M_i=¬m_i 是取否定（德摩根律），不是对偶：两变元时 m_i 的对偶式是 M_(3−i)。",
+      "steps": [
+        {"name":"情境引入","desc":"∧ 与 ∨、真与假之间，藏着怎样的对称？"},
+        {"name":"对象抽取","desc":"把真行/假行对应极小项/极大项。"},
+        {"name":"结构建模","desc":"求对偶式：∧ 与 ∨ 互换，变元和 ¬ 不变。"},
+        {"name":"推理求解","desc":"等值式取对偶仍等值，记住一半就能写出另一半。"},
+        {"name":"程序验证","desc":"用本页真值表核对 f*(p,q) ⇔ ¬f(¬p,¬q)。"},
+        {"name":"迁移反思","desc":"为进阶层的主范式唯一性打基础。"}
+      ],
+      "ideology": {
+        "title": "思想的标准化 · 守正统一",
+        "text": "范式把千姿百态的表达统一为唯一标准形，体现『立标准、求统一』的规范化思维——标准统一才能高效协作、互认互通。对偶原理则揭示∧与∨、真与假对称共生的辩证之美，启示我们在统一中尊重对立两面。",
+        "dims": ["标准意识", "辩证思维", "系统观念"],
+        "quote": "车同轨，书同文——主范式的唯一标准形，正是逻辑世界的『统一度量衡』。"
+      },
+      "reflect": [
+        "为什么极小项用 ∧、极大项用 ∨？同编号的两项变元为什么一个取原形、一个取否定？",
+        "M_i 是 m_i 的否定。m_i 的对偶式又是哪一个极大项？两者差在哪里？",
+        "p∧q 与 p∨q 互为对偶，它们的真值表有什么对称关系？"
+      ],
+      "transfer": [
+        "理解对偶与极小/极大项，是后续主范式与化简的基础。",
+        {"t":"进阶预告","d":"进阶层将用 3 变元真值表构造唯一的主析取/主合取范式。"}
+      ],
+      "uid": "5.5"
+    };
+  </script>
+  <script>window.SYMBOLIZE_LEVEL = "basic";</script>
+  <script src="normal_forms.js"></script>
+  <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+  <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

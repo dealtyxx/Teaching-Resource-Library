@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.3 二元关系的表示 · 进阶层：三种表示同步与对称化 | 离散数学课程资源库</title>
+    <meta name="description" content="第3章 二元关系 · 3.3 二元关系的表示 · 进阶层：三种表示同步与对称化（集合·矩阵·图同步 / 主对角线与自环 / 加入逆对）。改动一种表示，看另外两种怎样跟着变，再把关系对称化。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/3%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB/3.3%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB%E7%9A%84%E8%A1%A8%E7%A4%BA/representation.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="3.3 二元关系的表示 · 进阶层：三种表示同步与对称化 | 离散数学课程资源库">
+    <meta property="og:description" content="第3章 二元关系 · 3.3 二元关系的表示 · 进阶层：三种表示同步与对称化（集合·矩阵·图同步 / 主对角线与自环 / 加入逆对）。改动一种表示，看另外两种怎样跟着变，再把关系对称化。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/3%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB/3.3%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB%E7%9A%84%E8%A1%A8%E7%A4%BA/representation.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3.3 二元关系的表示 · 进阶层：三种表示同步与对称化 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第3章 二元关系 · 3.3 二元关系的表示 · 进阶层：三种表示同步与对称化（集合·矩阵·图同步 / 主对角线与自环 / 加入逆对）。改动一种表示，看另外两种怎样跟着变，再把关系对称化。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="representation.css">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">关系表示 · 三重视角</p>
+            </div>
+            <div class="header-controls">
+                <button id="clearBtn" class="apple-btn sm-btn" aria-label="清空 (Clear)">清空 (Clear)</button>
+                <button id="randomBtn" class="apple-btn sm-btn" aria-label="随机 (Random)">随机 (Random)</button>
+                <button id="closureBtn" class="apple-btn sm-btn" aria-label="对称化 (Symmetrize)">对称化 (Symmetrize)</button>
+            </div>
+        </header>
+
+        <main class="triad-stage">
+            <!-- View 1: Set Representation -->
+            <section class="perspective-panel set-panel">
+                <div class="panel-header">
+                    <div class="panel-icon">📂</div>
+                    <h3>集合表示 (Set)</h3>
+                    <p class="panel-sub">档案记录 The Archives</p>
+                </div>
+                <div class="panel-content">
+                    <div class="set-container">
+                        <div class="set-bracket">{</div>
+                        <div class="set-list" id="setList">
+                            <!-- Pairs injected here -->
+                            <div class="empty-state">R = ∅</div>
+                        </div>
+                        <div class="set-bracket">}</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 2: Matrix Representation -->
+            <section class="perspective-panel matrix-panel">
+                <div class="panel-header">
+                    <div class="panel-icon">🔢</div>
+                    <h3>矩阵表示 (Matrix Representation)</h3>
+                    <p class="panel-sub">数字网格 The Digital Grid</p>
+                </div>
+                <div class="panel-content">
+                    <div class="matrix-wrapper" id="matrixWrapper">
+                        <!-- Matrix injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 3: Graph Representation -->
+            <section class="perspective-panel graph-panel">
+                <div class="panel-header">
+                    <div class="panel-icon">🕸️</div>
+                    <h3>图表示 (Graph)</h3>
+                    <p class="panel-sub">联通图谱 The Connectivity Map</p>
+                </div>
+                <div class="panel-content graph-content">
+                    <svg class="graph-svg" id="graphSvg">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="18" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#d63b1d" />
+                            </marker>
+                            <marker id="arrowhead-loop" markerWidth="8" markerHeight="6" refX="16" refY="3"
+                                orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="#c58a1f" />
+                            </marker>
+                        </defs>
+                        <!-- Edges injected here -->
+                    </svg>
+                    <div class="nodes-layer" id="nodesLayer">
+                        <!-- Nodes injected here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="insight-footer">
+            <div class="insight-icon">💡</div>
+            <p id="insightText">辩证统一：三种表示法虽然形式不同，但描述的是同一个客观实体。修改任一视图，其他视图将同步更新。</p>
+        </footer>
+    </div>
+
+    <script src="representation.js"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+        {"name": "三种表示", "concepts": "集合 / 关系矩阵 / 关系图", "task": "在三种等价表示间互相转换。", "page": "representation-basic.html"},
+        {"name": "三种表示同步与对称化", "concepts": "集合·矩阵·图同步 / 主对角线与自环 / 加入逆对", "task": "改动一种表示，看另外两种怎样跟着变，再把关系对称化。", "page": "representation.html"},
+        {"name": "稀疏存储与加速", "concepts": "邻接矩阵·邻接表 / CSR / 存储权衡", "task": "迁移到稀疏存储与高性能计算。", "page": "representation-extend.html"}
+      ],
+      "chapter": "第3章 二元关系",
+      "section": "3.3 二元关系的表示",
+      "title": "二元关系的表示",
+      "grounding": "本节主题：关系的三种表示——集合（有序对列举）、关系矩阵（M_R 的 (i,j) 元为1当且仅当 aᵢRaⱼ）、关系图（有向图，aᵢ→aⱼ 表示相关）。三者等价：改动任一表示，另外两种同步变化。“对称化”为每个有序对补上逆对，得到包含 R 的最小对称关系 R∪R⁻¹（对称闭包）；这时矩阵关于主对角线对称，图中每条边都是双向的。本页不演示关系的合成。",
+      "steps": [
+        {
+          "name": "情境引入",
+          "desc": "同一份『联系数据』，怎样的表示既好算又好看？"
+        },
+        {
+          "name": "对象抽取",
+          "desc": "把关系分别抽象为集合、0-1 矩阵、有向图。"
+        },
+        {
+          "name": "结构建模",
+          "desc": "建立三种表示的相互转换规则。"
+        },
+        {
+          "name": "推理求解",
+          "desc": "点矩阵的一格或图上的一条边，看有序对怎样增减；再点“对称化”，看补了哪些逆对。"
+        },
+        {
+          "name": "程序验证",
+          "desc": "用本页交互在三种表示间切换，验证一致性。"
+        },
+        {
+          "name": "迁移反思",
+          "desc": "迁移到邻接矩阵/邻接表、稀疏存储。"
+        }
+      ],
+      "ideology": {
+        "title": "一体多面 · 各取所长",
+        "text": "同一个关系可用集合、矩阵、图三种形式表达，恰如同一事物可从不同角度认识——『横看成岭侧成峰』。善于在表示之间切换、各取所长，正是具体问题具体分析、灵活务实的方法论体现。",
+        "dims": [
+          "辩证思维",
+          "灵活务实",
+          "系统观念"
+        ],
+        "quote": "横看成岭侧成峰——三种表示是同一关系的不同侧面，切换视角方能事半功倍。"
+      },
+      "reflect": [
+        "关系矩阵与关系图各自的优势是什么？什么场景该用哪种？",
+        "点“对称化”之后，矩阵和图各有什么变化？补上的有序对是哪些？",
+        "稀疏关系用矩阵存储会浪费空间，邻接表为何更优？"
+      ],
+      "transfer": [
+        "图的邻接矩阵与邻接表正是关系矩阵与关系图在第7章的延续。",
+        {
+          "t": "稀疏存储",
+          "d": "社交网络的关系极稀疏，用压缩稀疏行（CSR）如何节省空间？"
+        },
+        {
+          "t": "矩阵即计算",
+          "d": "把关系运算化为矩阵运算，能否借助高性能线性代数库加速？"
+        }
+      ],
+      "uid": "3.3"
+    };
+    </script>
+    <script src="../key_nodes.js" data-nodes=".matrix-cell"></script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

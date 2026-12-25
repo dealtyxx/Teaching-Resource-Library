@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4.2 偏序关系 · 进阶层：特殊元 | 离散数学课程资源库</title>
+    <meta name="description" content="第4章 特殊关系与函数 · 4.2 偏序关系 · 进阶层：特殊元（极大/极小 / 最大/最小 / 上下确界）。在偏序中找各类特殊元。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/2.%E5%81%8F%E5%BA%8F%E5%85%B3%E7%B3%BB/hasse_diagram.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="4.2 偏序关系 · 进阶层：特殊元 | 离散数学课程资源库">
+    <meta property="og:description" content="第4章 特殊关系与函数 · 4.2 偏序关系 · 进阶层：特殊元（极大/极小 / 最大/最小 / 上下确界）。在偏序中找各类特殊元。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/4%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB/2.%E5%81%8F%E5%BA%8F%E5%85%B3%E7%B3%BB/hasse_diagram.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="4.2 偏序关系 · 进阶层：特殊元 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第4章 特殊关系与函数 · 4.2 偏序关系 · 进阶层：特殊元（极大/极小 / 最大/最小 / 上下确界）。在偏序中找各类特殊元。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="hasse_diagram.css?v=graph-fix-20260617">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">偏序与 Hasse 图实验 · 复兴战略架构</p>
+            </div>
+            <div class="header-controls">
+                <button id="resetBtn" class="apple-btn secondary-btn" aria-label="重置 (Reset)">
+                    <span class="btn-icon">🔄</span>
+                    <span>重置 (Reset)</span>
+                </button>
+            </div>
+
+            <!-- 性质分析面板（移入左侧栏显示） -->
+            <section class="analysis-panel">
+                <!-- Concept Card -->
+                <div class="concept-card" id="conceptCard">
+                    <div class="card-header">
+                        <span class="card-icon" id="conceptIcon">🏛️</span>
+                        <h4 id="conceptTitle">偏序集 (Poset)</h4>
+                    </div>
+                    <p class="card-desc" id="conceptDesc">
+                        偏序集是一个集合，其中定义了元素之间的"前驱"或"支撑"关系。在国家战略中，这表现为基础与目标、局部与整体的逻辑架构。
+                    </p>
+                    <div class="math-box" id="conceptMath">
+                        (S, ≼)
+                    </div>
+                </div>
+
+                <!-- Selection Info -->
+                <div class="selection-info" id="selectionInfo">
+                    <h4>当前选择 (Selection)</h4>
+                    <div id="selectedList" class="empty-selection">请点击节点选择子集...</div>
+                    <div class="action-hint" id="actionHint"></div>
+                </div>
+
+                <!-- Insight Card -->
+                <div class="insight-card">
+                    <h4>💡 价值启示</h4>
+                    <p id="insightText">
+                        国家战略是一个严密的逻辑体系。党的领导是根本保证（最小元），伟大复兴是最终目标（最大元）。"五位一体"总体布局（反链）体现了全面发展的系统观念。
+                    </p>
+                </div>
+            </section>
+        </header>
+
+        <main class="main-stage">
+            <!-- Left: Hasse Diagram Canvas -->
+            <section class="diagram-panel">
+                <div class="panel-header">
+                    <h3>战略部署图 (Strategic Deployment Map)</h3>
+                    <p class="panel-sub">哈斯图结构 (Hasse Diagram Structure)</p>
+                </div>
+                <div class="diagram-container" id="diagramContainer">
+                    <svg class="diagram-svg" id="diagramSvg">
+                        <!-- Content injected by JS -->
+                    </svg>
+                    <div class="tooltip" id="tooltip"></div>
+                </div>
+                <div class="toolbar">
+                    <div class="tool-group">
+                        <span class="tool-label">整体性质 (Global)</span>
+                        <button class="tool-btn" data-action="extremes" aria-label="极值元 (Extremes)">
+                            <span class="icon">🏔️</span>
+                            <span>极值元 (Extremes)</span>
+                        </button>
+                        <button class="tool-btn" data-action="antichain" aria-label="五位一体 (Antichain)">
+                            <span class="icon">⚡</span>
+                            <span>五位一体 (Antichain)</span>
+                        </button>
+                    </div>
+                    <div class="tool-divider"></div>
+                    <div class="tool-group">
+                        <span class="tool-label">局部关系 (Subset)</span>
+                        <button class="tool-btn" data-action="upper-bound" aria-label="⬆ 上界 (Upper Bound)">
+                            <span class="icon">⬆️</span>
+                            <span>上界 (Upper Bound)</span>
+                        </button>
+                        <button class="tool-btn" data-action="lower-bound" aria-label="⬇ 下界 (Lower Bound)">
+                            <span class="icon">⬇️</span>
+                            <span>下界 (Lower Bound)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="hasse_diagram.js?v=graph-fix-20260617"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "偏序与哈斯图",
+                  "concepts": "自反+反对称+传递 / 可比·不可比",
+                  "task": "理解『部分可比』并画哈斯图。",
+                  "page": "hasse_diagram-basic.html"
+            },
+            {
+                  "name": "特殊元",
+                  "concepts": "极大/极小 / 最大/最小 / 上下确界",
+                  "task": "在偏序中找各类特殊元。",
+                  "page": "hasse_diagram.html"
+            },
+            {
+                  "name": "调度·依赖·格",
+                  "concepts": "拓扑排序 / 可并行的任务 / 是不是格",
+                  "task": "排出可行的任务顺序，判断偏序集是不是格。",
+                  "page": "hasse_diagram-extend.html"
+            }
+      ],
+      "chapter": "第4章 特殊关系与函数",
+      "section": "4.2 偏序关系",
+      "title": "特殊元",
+      "grounding": "本节主题：偏序集的特殊元。图中九项战略按『支撑』排成偏序，党的领导是最小元，伟大复兴是最大元，五位一体的五项互不可比，构成反链。选几个元素，可以求它们的上界、最小上界、下界、最大下界。极大元可以有几个，最大元至多一个。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "一张战略图里，哪一项支撑全部，哪一项由全部支撑？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把各项战略抽象为元素，把『支撑』抽象为偏序 ≼。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用哈斯图画出盖住关系，支撑别人的在下。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "点两个或几个节点，先说出它们的上界和下界。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "点“上界”“下界”核对，其中最小的上界就是最小上界（上确界）。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到任务调度、版本依赖、格论。"
+            }
+      ],
+      "ideology": {
+            "title": "统筹有序 · 把握重点",
+            "text": "偏序承认『有的可比、有的不可比』，正如复兴战略既有先后次第，又有并行推进——统筹兼顾、分清主次而不强行排成一条直线。极大元、上确界的寻找，启示我们抓住关键节点与全局目标，体现系统思维与重点论。",
+            "dims": [
+                  "系统观念",
+                  "重点论",
+                  "统筹智慧"
+            ],
+            "quote": "不谋万世者，不足谋一时——偏序的层级与确界，帮助我们在纷繁任务中把握轻重缓急。"
+      },
+      "reflect": [
+            "极大元与最大元有何区别？为什么可能有多个极大元却至多一个最大元？",
+            "哈斯图为何可以省略自反环和传递边？这样画的依据是什么？",
+            "两个元素的上确界（最小上界）若不存在，意味着什么？"
+      ],
+      "transfer": [
+            "任务依赖构成偏序，拓扑排序把它线性化为可执行序列——本节通向第8.7根树/DAG。",
+            {
+                  "t": "格的前奏",
+                  "d": "若任意两元都有上下确界，偏序就成了『格』——本节如何为第11章格论铺路？"
+            }
+      ],
+      "uid": "4.2"
+};
+    </script>
+    <script src="../../3二元关系/key_nodes.js" data-nodes=".node-group"></script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

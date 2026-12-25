@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11.7 布尔代数 · 进阶层：集合-逻辑-电路统一 | 离散数学课程资源库</title>
+    <meta name="description" content="第11章 环、域、格和布尔代数 · 11.7 布尔代数 · 进阶层：集合-逻辑-电路统一（2ⁿ 元 / 三大模型同构）。理解三大模型的统一并化简。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/11%E7%8E%AF%E3%80%81%E5%9F%9F%E3%80%81%E6%A0%BC%E5%92%8C%E5%B8%83%E5%B0%94%E4%BB%A3%E6%95%B0/11.7%E5%B8%83%E5%B0%94%E4%BB%A3%E6%95%B0/boolean_algebra.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="11.7 布尔代数 · 进阶层：集合-逻辑-电路统一 | 离散数学课程资源库">
+    <meta property="og:description" content="第11章 环、域、格和布尔代数 · 11.7 布尔代数 · 进阶层：集合-逻辑-电路统一（2ⁿ 元 / 三大模型同构）。理解三大模型的统一并化简。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/11%E7%8E%AF%E3%80%81%E5%9F%9F%E3%80%81%E6%A0%BC%E5%92%8C%E5%B8%83%E5%B0%94%E4%BB%A3%E6%95%B0/11.7%E5%B8%83%E5%B0%94%E4%BB%A3%E6%95%B0/boolean_algebra.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="11.7 布尔代数 · 进阶层：集合-逻辑-电路统一 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第11章 环、域、格和布尔代数 · 11.7 布尔代数 · 进阶层：集合-逻辑-电路统一（2ⁿ 元 / 三大模型同构）。理解三大模型的统一并化简。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="boolean_algebra_extra.css">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">布尔代数真值工作台 · 数字基石</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>📊 核心概念</label>
+                    <div class="info-panel">
+                        <p><strong style="color: var(--accent-red);">布尔代数</strong></p>
+                        <p style="font-size: 0.9em; margin-top: 5px;">数字电路的理论基础</p>
+                        <p style="font-size: 0.85em; margin-top: 8px; color: rgba(255,255,255,0.7);">
+                            由英国数学家乔治·布尔于1854年创立
+                        </p>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>🎯 价值引领融合点</label>
+                    <div class="info-panel">
+                        <div class="ideology-tag">科技自强</div>
+                        <div class="ideology-tag">数字中国</div>
+                        <div class="ideology-tag">芯片自主</div>
+                        <div class="ideology-tag">创新驱动</div>
+                        <div class="ideology-tag">工匠精神</div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>💡 应用领域</label>
+                    <div class="info-panel">
+                        <p>✓ 集成电路设计</p>
+                        <p>✓ 计算机硬件</p>
+                        <p>✓ 通信系统</p>
+                        <p>✓ 人工智能芯片</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button onclick="alert('布尔代数可视化系统')" class="apple-btn action-btn" aria-label="开始探索">
+                    开始探索
+                </button>
+                <button onclick="switchTab(0)" class="apple-btn danger-btn" aria-label="重置视图">
+                    重置视图
+                </button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane"
+                style="padding: 0; overflow: hidden; display: flex; flex-direction: column; height: 100%;">
+
+                <div class="tabs-container"
+                    style="padding: 20px 30px 15px 30px; border-bottom: 1px solid rgba(139, 0, 0, 0.1); background: rgba(255, 255, 255, 0.3); flex-shrink: 0;">
+                    <button class="tab-btn active" onclick="switchTab(0)" aria-label="定义与性质">📐 定义与性质</button>
+                    <button class="tab-btn" onclick="switchTab(1)" aria-label="逻辑门运算">🔧 逻辑门运算</button>
+                    <button class="tab-btn" onclick="switchTab(2)" aria-label="运算定律">📋 运算定律</button>
+                    <button class="tab-btn" onclick="switchTab(3)" aria-label="数字电路应用">💻 数字电路应用</button>
+                </div>
+
+                <div style="flex: 1; overflow-y: auto; padding: 30px;">
+                    <!-- Tab 1: 定义与性质 -->
+                    <div class="tab-content active" id="tab0">
+                        <div class="content-section">
+                            <h3>🎯 布尔代数的定义</h3>
+                            <p style="line-height: 1.8; margin-bottom: 15px;">
+                                布尔代数是一个代数系统 <strong style="color: var(--accent-red);">B = (B, +, ·, ¬, 0,
+                                    1)</strong>，其中：
+                            </p>
+                            <div style="margin-left: 20px; line-height: 2;">
+                                <p>• <strong>B</strong>：布尔集合，通常为 {0, 1}</p>
+                                <p>• <strong>+</strong>：逻辑或运算（并）</p>
+                                <p>• <strong>·</strong>：逻辑与运算（交）</p>
+                                <p>• <strong>¬</strong>：逻辑非运算（补）</p>
+                                <p>• <strong>0</strong>：零元（假）</p>
+                                <p>• <strong>1</strong>：幺元（真）</p>
+                            </div>
+                        </div>
+
+                        <div class="content-section">
+                            <h3>⚡ 基本运算真值表</h3>
+                            <div
+                                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                                <div>
+                                    <h4 style="color: var(--accent-red); text-align: center; margin-bottom: 10px;">与运算
+                                        (AND)</h4>
+                                    <table class="truth-table">
+                                        <tr>
+                                            <th>A</th>
+                                            <th>B</th>
+                                            <th>A · B</th>
+                                        </tr>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>1</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td style="background: rgba(220, 20, 60, 0.2); font-weight: bold;">1</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--accent-red); text-align: center; margin-bottom: 10px;">或运算
+                                        (OR)</h4>
+                                    <table class="truth-table">
+                                        <tr>
+                                            <th>A</th>
+                                            <th>B</th>
+                                            <th>A + B</th>
+                                        </tr>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>1</td>
+                                            <td style="background: rgba(220, 20, 60, 0.2); font-weight: bold;">1</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>0</td>
+                                            <td style="background: rgba(220, 20, 60, 0.2); font-weight: bold;">1</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td style="background: rgba(220, 20, 60, 0.2); font-weight: bold;">1</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--accent-red); text-align: center; margin-bottom: 10px;">非运算
+                                        (NOT)</h4>
+                                    <table class="truth-table">
+                                        <tr>
+                                            <th>A</th>
+                                            <th>¬A</th>
+                                        </tr>
+                                        <tr>
+                                            <td>0</td>
+                                            <td style="background: rgba(220, 20, 60, 0.2); font-weight: bold;">1</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>0</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4 style="color: #FF8C00; margin-bottom: 10px;">💡 价值启示：科技自强的基石</h4>
+                            <p style="line-height: 1.8;">
+                                布尔代数虽然只有简单的 0 和 1，却构成了现代数字电路和计算机的理论基础。这启示我们：
+                                <strong style="color: var(--accent-red);">再复杂的科技创新，都源于对基础理论的深刻理解和扎实掌握</strong>。
+                                在芯片自主研发的道路上，我们必须重视基础科学研究，以工匠精神打磨每一个技术细节，
+                                才能实现真正的科技自强，为数字中国建设贡献力量。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: 逻辑门运算 -->
+                    <div class="tab-content" id="tab1">
+                        <div class="content-section">
+                            <h3>🔌 基本逻辑门</h3>
+                            <p style="margin-bottom: 25px; font-size: 1.05em; color: var(--text-secondary);">
+                                六种基本逻辑门，构成数字电路的基础</p>
+                            <div class="gates-grid">
+                                <div class="logic-gate" title="与门：所有输入为1时输出才为1，用于条件判断">
+                                    <div class="gate-label">AND</div>
+                                    <div class="gate-symbol">∧</div>
+                                    <div style="font-size: 0.8em; margin-top: 5px;">与门</div>
+                                    <div class="gate-formula">A · B</div>
+                                </div>
+                                <div class="logic-gate" title="或门：任一输入为1时输出为1，用于事件触发">
+                                    <div class="gate-label">OR</div>
+                                    <div class="gate-symbol">∨</div>
+                                    <div style="font-size: 0.8em; margin-top: 5px;">或门</div>
+                                    <div class="gate-formula">A + B</div>
+                                </div>
+                                <div class="logic-gate" title="非门：输出是输入的反相，用于信号反向">
+                                    <div class="gate-label">NOT</div>
+                                    <div class="gate-symbol">¬</div>
+                                    <div style="font-size: 0.8em; margin-top: 5px;">非门</div>
+                                    <div class="gate-formula">¬A</div>
+                                </div>
+                                <div class="logic-gate" title="与非门：AND后取反，具有通用性，可实现所有逻辑">
+                                    <div class="gate-label">NAND</div>
+                                    <div class="gate-symbol">⊼</div>
+                                    <div style="font-size: 0.8em; margin-top: 5px;">与非门</div>
+                                    <div class="gate-formula">¬(A · B)</div>
+                                </div>
+                                <div class="logic-gate" title="或非门：OR后取反，也具有通用性，用于锁存器">
+                                    <div class="gate-label">NOR</div>
+                                    <div class="gate-symbol">⊽</div>
+                                    <div style="font-size: 0.8em; margin-top: 5px;">或非门</div>
+                                    <div class="gate-formula">¬(A + B)</div>
+                                </div>
+                                <div class="logic-gate" title="异或门：输入不同时输出1，用于加法和校验">
+                                    <div class="gate-label">XOR</div>
+                                    <div class="gate-symbol">⊕</div>
+                                    <div style="font-size: 0.8em; margin-top: 5px;">异或门</div>
+                                    <div class="gate-formula">A ⊕ B</div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="interactive-demo">
+                            <h3 style="color: var(--accent-red); margin-bottom: 20px;">🎮 交互式逻辑门模拟器</h3>
+                            <p style="margin-bottom: 15px;">选择逻辑门类型，调整输入值，观察输出结果：</p>
+
+                            <div style="margin: 20px 0;">
+                                <label style="font-weight: bold; margin-right: 15px;">选择逻辑门：</label>
+                                <select id="gateSelector" onchange="updateSimulation()"
+                                    style="padding: 8px 15px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 2px solid var(--accent-red); color: white; font-size: 1em;">
+                                    <option value="AND">AND (与门)</option>
+                                    <option value="OR">OR (或门)</option>
+                                    <option value="NOT">NOT (非门)</option>
+                                    <option value="NAND">NAND (与非门)</option>
+                                    <option value="NOR">NOR (或非门)</option>
+                                    <option value="XOR">XOR (异或门)</option>
+                                </select>
+                            </div>
+
+                            <div style="margin: 25px 0;">
+                                <div class="input-switch">
+                                    <span style="font-weight: bold; width: 80px;">输入 A:</span>
+                                    <div class="switch" id="switchA" onclick="toggleSwitch('A')">
+                                        <div class="switch-handle"></div>
+                                    </div>
+                                    <span id="valueA" style="font-weight: bold; color: var(--accent-red);">0</span>
+                                </div>
+                                <div class="input-switch" id="inputBContainer">
+                                    <span style="font-weight: bold; width: 80px;">输入 B:</span>
+                                    <div class="switch" id="switchB" onclick="toggleSwitch('B')">
+                                        <div class="switch-handle"></div>
+                                    </div>
+                                    <span id="valueB" style="font-weight: bold; color: var(--accent-red);">0</span>
+                                </div>
+                            </div>
+
+                            <div class="output-display">
+                                <span style="font-weight: bold;">输出结果:</span>
+                                <div class="output-led" id="outputLED"></div>
+                                <span id="outputValue" style="color: var(--accent-red); font-size: 1.3em;">0</span>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4 style="color: #FF8C00; margin-bottom: 10px;">💡 价值启示：创新驱动发展</h4>
+                            <p style="line-height: 1.8;">
+                                从基本逻辑门到复杂的集成电路，体现了<strong style="color: var(--accent-red);">从简单到复杂、从理论到应用</strong>的创新过程。
+                                我国在芯片设计领域的突破，正是建立在对这些基础逻辑门的深刻理解之上。创新驱动发展战略要求我们
+                                既要掌握核心技术，又要培养创新思维，以自主创新实现科技自立自强。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: 运算定律 -->
+                    <div class="tab-content" id="tab2">
+                        <div class="content-section">
+                            <h3>📚 布尔代数基本定律</h3>
+
+                            <div class="law-card">
+                                <div class="law-name">🔹 交换律 (Commutative Law)</div>
+                                <div class="law-formula">A + B = B + A</div>
+                                <div class="law-formula">A · B = B · A</div>
+                            </div>
+
+                            <div class="law-card">
+                                <div class="law-name">🔹 结合律 (Associative Law)</div>
+                                <div class="law-formula">(A + B) + C = A + (B + C)</div>
+                                <div class="law-formula">(A · B) · C = A · (B · C)</div>
+                            </div>
+
+                            <div class="law-card">
+                                <div class="law-name">🔹 分配律 (Distributive Law)</div>
+                                <div class="law-formula">A · (B + C) = (A · B) + (A · C)</div>
+                                <div class="law-formula">A + (B · C) = (A + B) · (A + C)</div>
+                            </div>
+
+                            <div class="law-card">
+                                <div class="law-name">🔹 同一律 (Identity Law)</div>
+                                <div class="law-formula">A + 0 = A</div>
+                                <div class="law-formula">A · 1 = A</div>
+                            </div>
+
+                            <div class="law-card">
+                                <div class="law-name">🔹 零一律 (Null and Identity Law)</div>
+                                <div class="law-formula">A + 1 = 1</div>
+                                <div class="law-formula">A · 0 = 0</div>
+                            </div>
+
+                            <div class="law-card">
+                                <div class="law-name">🔹 互补律 (Complement Law)</div>
+                                <div class="law-formula">A + ¬A = 1</div>
+                                <div class="law-formula">A · ¬A = 0</div>
+                            </div>
+
+                            <div class="law-card">
+                                <div class="law-name">🔹 幂等律 (Idempotent Law)</div>
+                                <div class="law-formula">A + A = A</div>
+                                <div class="law-formula">A · A = A</div>
+                            </div>
+
+                            <div class="law-card">
+                                <div class="law-name">🔹 吸收律 (Absorption Law)</div>
+                                <div class="law-formula">A + (A · B) = A</div>
+                                <div class="law-formula">A · (A + B) = A</div>
+                            </div>
+
+                            <div class="law-card">
+                                <div class="law-name">🔹 德摩根定律 (De Morgan's Law)</div>
+                                <div class="law-formula">¬(A + B) = ¬A · ¬B</div>
+                                <div class="law-formula">¬(A · B) = ¬A + ¬B</div>
+                            </div>
+
+                            <div class="law-card">
+                                <div class="law-name">🔹 双重否定律 (Double Negation Law)</div>
+                                <div class="law-formula">¬(¬A) = A</div>
+                            </div>
+                        </div>
+
+                        <div class="interactive-demo">
+                            <h3 style="color: var(--accent-red); margin-bottom: 20px;">🧪 定律验证器</h3>
+                            <p style="margin-bottom: 15px;">选择一个定律，通过真值表验证其正确性：</p>
+
+                            <div style="margin: 20px 0;">
+                                <label style="font-weight: bold; margin-right: 15px;">选择定律：</label>
+                                <select id="lawSelector" onchange="verifyLaw()"
+                                    style="padding: 8px 15px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 2px solid var(--accent-red); color: white; font-size: 1em;">
+                                    <option value="demorgan1">德摩根定律: ¬(A + B) = ¬A · ¬B</option>
+                                    <option value="demorgan2">德摩根定律: ¬(A · B) = ¬A + ¬B</option>
+                                    <option value="absorption1">吸收律: A + (A · B) = A</option>
+                                    <option value="distributive">分配律: A · (B + C) = (A · B) + (A · C)</option>
+                                </select>
+                            </div>
+
+                            <div id="lawVerification" style="margin-top: 20px;">
+                                <!-- 验证表格将在这里动态生成 -->
+                            </div>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4 style="color: #FF8C00; margin-bottom: 10px;">💡 价值启示：工匠精神与严谨治学</h4>
+                            <p style="line-height: 1.8;">
+                                布尔代数的每一条定律都经过严格的数学证明，体现了<strong
+                                    style="color: var(--accent-red);">严谨、精确、追求完美</strong>的工匠精神。
+                                在集成电路设计中，哪怕一个逻辑门的错误都可能导致整个芯片失效。这要求我们在科研和工程实践中
+                                必须秉持严谨的态度，容不得半点马虎。只有将工匠精神融入每一个技术细节，
+                                才能设计出高性能、高可靠的国产芯片，助力数字中国建设。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: 数字电路应用 -->
+                    <div class="tab-content" id="tab3">
+                        <div class="content-section"
+                            style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 248, 240, 0.6) 100%);">
+                            <h3>💻 布尔代数在数字电路中的应用</h3>
+                            <p
+                                style="font-size: 1.05em; color: var(--text-secondary); line-height: 1.8; margin-bottom: 25px;">
+                                从基础逻辑门到复杂集成电路，布尔代数是现代数字技术的理论基石，推动着中国芯片产业的自主创新之路。
+                            </p>
+                        </div>
+
+                        <div class="content-section">
+                            <div class="application-card" style="border-left: 5px solid #d63b1d;">
+                                <h4>🔧 组合逻辑电路设计</h4>
+                                <p style="line-height: 1.8; margin-bottom: 18px; color: var(--text-secondary);">
+                                    组合逻辑电路的输出仅取决于当前输入，是数字电路的基础。典型应用包括：
+                                </p>
+                                <div
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                                    <div
+                                        style="background: rgba(214, 59, 29, 0.05); padding: 15px; border-radius: 10px; border-left: 3px solid var(--accent-red);">
+                                        <strong style="color: var(--accent-red); font-size: 1.1em;">⚙️ 加法器</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">实现二进制数的加法运算，是CPU算术逻辑单元(ALU)的核心组件
+                                        </p>
+                                    </div>
+                                    <div
+                                        style="background: rgba(214, 59, 29, 0.05); padding: 15px; border-radius: 10px; border-left: 3px solid var(--accent-red);">
+                                        <strong style="color: var(--accent-red); font-size: 1.1em;">🔢 编码器/译码器</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">用于数据转换和地址译码，广泛应用于存储器接口</p>
+                                    </div>
+                                    <div
+                                        style="background: rgba(214, 59, 29, 0.05); padding: 15px; border-radius: 10px; border-left: 3px solid var(--accent-red);">
+                                        <strong style="color: var(--accent-red); font-size: 1.1em;">🔀 多路选择器</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">实现数据选择和路由功能，是数据通路的关键元件</p>
+                                    </div>
+                                    <div
+                                        style="background: rgba(214, 59, 29, 0.05); padding: 15px; border-radius: 10px; border-left: 3px solid var(--accent-red);">
+                                        <strong style="color: var(--accent-red); font-size: 1.1em;">⚖️ 比较器</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">判断两个数的大小关系，用于条件分支和排序操作</p>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 15px;">
+                                    <div class="ideology-tag">国产CPU</div>
+                                    <div class="ideology-tag">芯片设计</div>
+                                    <div class="ideology-tag">自主可控</div>
+                                </div>
+                            </div>
+
+                            <div class="application-card" style="border-left: 5px solid #ffb400;">
+                                <h4>⏱️ 时序逻辑电路</h4>
+                                <p style="line-height: 1.8; margin-bottom: 18px; color: var(--text-secondary);">
+                                    时序逻辑电路具有记忆功能，输出不仅取决于当前输入，还取决于电路的历史状态：
+                                </p>
+                                <div
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                                    <div
+                                        style="background: rgba(255, 180, 0, 0.08); padding: 15px; border-radius: 10px; border-left: 3px solid var(--accent-gold);">
+                                        <strong style="color: #d68910; font-size: 1.1em;">🔲 触发器</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">构成存储单元的基本模块，是存储器的最小单位</p>
+                                    </div>
+                                    <div
+                                        style="background: rgba(255, 180, 0, 0.08); padding: 15px; border-radius: 10px; border-left: 3px solid var(--accent-gold);">
+                                        <strong style="color: #d68910; font-size: 1.1em;">💾 寄存器</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">CPU中用于临时存储数据，提升处理器性能的关键</p>
+                                    </div>
+                                    <div
+                                        style="background: rgba(255, 180, 0, 0.08); padding: 15px; border-radius: 10px; border-left: 3px solid var(--accent-gold);">
+                                        <strong style="color: #d68910; font-size: 1.1em;">🔢 计数器</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">实现计数和分频功能，广泛用于定时和序列控制</p>
+                                    </div>
+                                    <div
+                                        style="background: rgba(255, 180, 0, 0.08); padding: 15px; border-radius: 10px; border-left: 3px solid var(--accent-gold);">
+                                        <strong style="color: #d68910; font-size: 1.1em;">🎛️ 状态机</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">控制电路的核心，实现复杂的控制逻辑和协议</p>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 15px;">
+                                    <div class="ideology-tag">存储技术</div>
+                                    <div class="ideology-tag">控制系统</div>
+                                    <div class="ideology-tag">高性能计算</div>
+                                </div>
+                            </div>
+
+                            <div class="application-card" style="border-left: 5px solid #27c93f;">
+                                <h4>🎯 集成电路优化</h4>
+                                <p style="line-height: 1.8; margin-bottom: 18px; color: var(--text-secondary);">
+                                    利用布尔代数定律可以简化逻辑表达式，优化电路设计，实现绿色计算：
+                                </p>
+                                <div
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                                    <div
+                                        style="background: rgba(39, 201, 63, 0.08); padding: 15px; border-radius: 10px; border-left: 3px solid #27c93f;">
+                                        <strong style="color: #1a9b2e; font-size: 1.1em;">📉 逻辑最小化</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">减少门电路数量，降低芯片面积和功耗</p>
+                                    </div>
+                                    <div
+                                        style="background: rgba(39, 201, 63, 0.08); padding: 15px; border-radius: 10px; border-left: 3px solid #27c93f;">
+                                        <strong style="color: #1a9b2e; font-size: 1.1em;">🗺️ 卡诺图化简</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">图形化方法简化布尔函数，直观高效</p>
+                                    </div>
+                                    <div
+                                        style="background: rgba(39, 201, 63, 0.08); padding: 15px; border-radius: 10px; border-left: 3px solid #27c93f;">
+                                        <strong style="color: #1a9b2e; font-size: 1.1em;">🧮 Q-M算法</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">系统化的逻辑简化方法，适合自动化工具</p>
+                                    </div>
+                                    <div
+                                        style="background: rgba(39, 201, 63, 0.08); padding: 15px; border-radius: 10px; border-left: 3px solid #27c93f;">
+                                        <strong style="color: #1a9b2e; font-size: 1.1em;">⚡ 多层优化</strong>
+                                        <p style="margin-top: 8px; line-height: 1.6;">在速度和面积之间取得最优平衡</p>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 15px;">
+                                    <div class="ideology-tag">节能减排</div>
+                                    <div class="ideology-tag">绿色计算</div>
+                                    <div class="ideology-tag">可持续发展</div>
+                                </div>
+                            </div>
+
+                            <div class="application-card"
+                                style="background: linear-gradient(135deg, rgba(138, 43, 226, 0.08) 0%, rgba(75, 0, 130, 0.05) 100%); border-left: 5px solid #8a2be2;">
+                                <h4
+                                    style="background: linear-gradient(90deg, #8a2be2, #4b0082); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                                    🚀 前沿应用：AI芯片与量子计算</h4>
+                                <p style="line-height: 1.8; margin-bottom: 18px; color: var(--text-secondary);">
+                                    布尔代数在人工智能与量子科技领域的创新应用：
+                                </p>
+                                <div
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                                    <div
+                                        style="background: rgba(138, 43, 226, 0.1); padding: 18px; border-radius: 10px; border-left: 3px solid #8a2be2; box-shadow: 0 4px 12px rgba(138, 43, 226, 0.1);">
+                                        <strong style="color: #8a2be2; font-size: 1.15em;">🧠 神经网络加速器</strong>
+                                        <p style="margin-top: 10px; line-height: 1.6;">优化深度学习推理的逻辑电路，支撑国产AI芯片发展</p>
+                                        <div
+                                            style="margin-top: 10px; padding: 8px; background: rgba(255,255,255,0.5); border-radius: 6px; font-size: 0.9em;">
+                                            应用案例：华为昇腾、寒武纪
+                                        </div>
+                                    </div>
+                                    <div
+                                        style="background: rgba(138, 43, 226, 0.1); padding: 18px; border-radius: 10px; border-left: 3px solid #8a2be2; box-shadow: 0 4px 12px rgba(138, 43, 226, 0.1);">
+                                        <strong style="color: #8a2be2; font-size: 1.15em;">🔧 FPGA可编程逻辑</strong>
+                                        <p style="margin-top: 10px; line-height: 1.6;">灵活的硬件加速方案，快速原型验证和部署</p>
+                                        <div
+                                            style="margin-top: 10px; padding: 8px; background: rgba(255,255,255,0.5); border-radius: 6px; font-size: 0.9em;">
+                                            应用案例：紫光同创、复旦微电子
+                                        </div>
+                                    </div>
+                                    <div
+                                        style="background: rgba(138, 43, 226, 0.1); padding: 18px; border-radius: 10px; border-left: 3px solid #8a2be2; box-shadow: 0 4px 12px rgba(138, 43, 226, 0.1);">
+                                        <strong style="color: #8a2be2; font-size: 1.15em;">⚛️ 量子逻辑门</strong>
+                                        <p style="margin-top: 10px; line-height: 1.6;">量子计算的基础单元，代表未来计算范式</p>
+                                        <div
+                                            style="margin-top: 10px; padding: 8px; background: rgba(255,255,255,0.5); border-radius: 6px; font-size: 0.9em;">
+                                            前沿探索：超导量子、离子阱
+                                        </div>
+                                    </div>
+                                    <div
+                                        style="background: rgba(138, 43, 226, 0.1); padding: 18px; border-radius: 10px; border-left: 3px solid #8a2be2; box-shadow: 0 4px 12px rgba(138, 43, 226, 0.1);">
+                                        <strong style="color: #8a2be2; font-size: 1.15em;">📱 边缘计算芯片</strong>
+                                        <p style="margin-top: 10px; line-height: 1.6;">低功耗智能终端的核心，赋能物联网生态</p>
+                                        <div
+                                            style="margin-top: 10px; padding: 8px; background: rgba(255,255,255,0.5); border-radius: 6px; font-size: 0.9em;">
+                                            应用场景：智能家居、工业互联
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 15px;">
+                                    <div class="ideology-tag">人工智能</div>
+                                    <div class="ideology-tag">量子科技</div>
+                                    <div class="ideology-tag">前沿创新</div>
+                                    <div class="ideology-tag">新质生产力</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4 style="color: #FF8C00; margin-bottom: 10px;">💡 价值启示：自主创新与数字中国</h4>
+                            <p style="line-height: 1.8;">
+                                从简单的逻辑门到复杂的CPU、GPU、AI芯片，布尔代数贯穿始终。我国在<strong style="color: var(--accent-red);">
+                                    "龙芯"、"申威"、"飞腾"</strong>等国产处理器的研发中，正是基于对布尔代数和数字电路的深刻理解，
+                                实现了从"跟跑"到"并跑"的跨越。面对"卡脖子"技术难题，我们必须坚持自主创新，
+                                在集成电路设计、EDA工具、先进制程等领域持续攻关。<strong style="color: var(--accent-red);">
+                                    数字中国的未来，建立在每一个逻辑门、每一行代码的自主可控之上。</strong>
+                                让我们以布尔代数为基石，构建中国芯片的强国梦想！
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="boolean_algebra.js"></script>
+
+    <!-- 固定底部版权信息 -->
+    <footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+        <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+            © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+            版权所有 ｜ 项目总负责人：谢鑫
+        </p>
+    </footer>
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "布尔代数公理",
+                  "concepts": "∨ ∧ ¬ 0 1 / 德摩根",
+                  "task": "认识布尔代数的公理。",
+                  "page": "boolean_algebra-basic.html"
+            },
+            {
+                  "name": "集合-逻辑-电路统一",
+                  "concepts": "2ⁿ 元 / 三大模型同构",
+                  "task": "理解三大模型的统一并化简。",
+                  "page": "boolean_algebra.html"
+            },
+            {
+                  "name": "逻辑综合",
+                  "concepts": "卡诺图 / QM 法 / 数字电路",
+                  "task": "迁移到布尔函数最小化与电路。",
+                  "page": "boolean_algebra-extend.html"
+            }
+      ],
+      "chapter": "第11章 环、域、格和布尔代数",
+      "section": "11.7 布尔代数",
+      "title": "布尔代数",
+      "grounding": "本节主题：布尔代数=有补分配格 ⟨B,∨,∧,¬,0,1⟩，满足交换/结合/分配/同一/补/德摩根等。有限布尔代数同构于某幂集布尔代数（元素个数必为 2^n）。布尔代数统一了集合(∪∩∁)、逻辑(∨∧¬)、电路(或与非)，是数字技术的基石。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "集合运算、逻辑联结、数字电路为何遵循完全相同的代数定律？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把『交并补/与或非/∪∩∁』统一抽象为布尔代数。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用布尔代数公理统一集合、逻辑、电路三大模型。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "用布尔定律化简表达式，导出最简电路。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "用本页交互化简布尔表达式，对照电路。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到逻辑电路、数据库、搜索、数字中国。"
+            }
+      ],
+      "ideology": {
+            "title": "数字中国 · 基石之力",
+            "text": "布尔代数是数字逻辑与计算机的理论基石，支撑着芯片、软件与整个数字世界。它把集合、逻辑、电路统一于一套定律，彰显抽象统一之美。夯实这一基石，是建设数字中国、突破核心技术、把握信息时代主动权的根本所在。",
+            "dims": [
+                  "数字中国",
+                  "科学精神",
+                  "自立自强"
+            ],
+            "quote": "基础研究是科技创新的源头——布尔代数这块基石，托举起整个数字世界的大厦。"
+      },
+      "reflect": [
+            "为什么有限布尔代数的元素个数必为 2^n？这与幂集有何关系？",
+            "集合(∪∩∁)、逻辑(∨∧¬)、电路(或与非)为何是同一个布尔代数的不同模型？",
+            "德摩根律在化简电路、优化逻辑表达式中如何发挥作用？"
+      ],
+      "transfer": [
+            "CPU 由海量逻辑门构成，逻辑综合就是布尔表达式的化简与映射。",
+            {
+                  "t": "卡诺图/QM法",
+                  "d": "布尔函数最小化（卡诺图、Quine-McCluskey）如何得到最简电路？"
+            }
+      ],
+      "uid": "11.7"
+};
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

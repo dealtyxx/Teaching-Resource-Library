@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.4 谓词公式之间的关系 · 拓展层：查询优化与前束 | 离散数学课程资源库</title>
+  <meta name="description" content="第6章 谓词逻辑 · 6.4 谓词公式之间的关系 · 拓展层：查询优化与前束（嵌套子查询改写 / 通向前束范式）。迁移到查询优化与范式转换。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="theme-color" content="#D63B1D">
+  <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/6%E8%B0%93%E8%AF%8D%E9%80%BB%E8%BE%91/6.4%E8%B0%93%E8%AF%8D%E5%85%AC%E5%BC%8F%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/formula_relations-extend.html">
+  <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+  <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="6.4 谓词公式之间的关系 · 拓展层：查询优化与前束 | 离散数学课程资源库">
+  <meta property="og:description" content="第6章 谓词逻辑 · 6.4 谓词公式之间的关系 · 拓展层：查询优化与前束（嵌套子查询改写 / 通向前束范式）。迁移到查询优化与范式转换。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/6%E8%B0%93%E8%AF%8D%E9%80%BB%E8%BE%91/6.4%E8%B0%93%E8%AF%8D%E5%85%AC%E5%BC%8F%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/formula_relations-extend.html">
+  <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="6.4 谓词公式之间的关系 · 拓展层：查询优化与前束 | 离散数学课程资源库">
+  <meta name="twitter:description" content="第6章 谓词逻辑 · 6.4 谓词公式之间的关系 · 拓展层：查询优化与前束（嵌套子查询改写 / 通向前束范式）。迁移到查询优化与范式转换。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+  <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="formula_relations.css">
+  <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+  <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+</head>
+<body>
+  <a class="home-link" href="../../index.html">← 返回课程主页</a>
+
+  <div class="app-container">
+    <aside class="side-panel">
+      <div class="eyebrow">拓展层 · 第6章 谓词逻辑</div>
+      <h1>查询优化与前束</h1>
+      <p class="subtitle">嵌套子查询改写 / 通向前束范式</p>
+      <p class="tier-line">高天花板 · 迁移工程</p>
+      <p class="intro">🎯 迁移到查询优化与范式转换。</p>
+
+      <div class="value-panel">
+        <h3>真理的联系 · 等值改写</h3>
+        <p>把量词逐步提到最前得到前束范式，正是反复运用量词等值式的过程；数据库查询优化也用同样的等值改写，把嵌套子查询变成更高效的形式。</p>
+        <div class="dim-list"><span>逻辑严谨</span><span>系统观念</span><span>工程思维</span></div>
+      </div>
+
+      <div id="controls"></div>
+      <div class="legend-panel" id="legendPanel"></div>
+    </aside>
+
+    <main class="glass-pane">
+      <section class="mission-card">
+        <span><b>互动任务：</b>先用解释模型找反例，再对任意论域说理，确认辖域移动 / 前束化改写等价——这是查询优化与范式转换的安全前提，看真值指纹联动。</span>
+        <div class="visual-badge">前束化 · 等值改写</div>
+      </section>
+
+      <div class="sym-pipeline">
+        <section class="sym-stage-card">
+          <div class="sym-stage-head"><span class="sym-stage-num">1</span><span class="sym-stage-title">改写前 / 改写后</span><span class="sym-stage-hint">A ≡? B</span></div>
+          <div id="frPair" class="fr-pair"></div>
+        </section>
+        <section class="sym-stage-card">
+          <div class="sym-stage-head"><span class="sym-stage-num">2</span><span class="sym-stage-title">解释模型 · 逐一比对</span><span class="sym-stage-hint">点模型可定位</span></div>
+          <div id="frInterps" class="fr-interps"></div>
+          <div id="frEval" class="fr-eval" style="margin-top:12px"></div>
+        </section>
+        <section class="sym-stage-card">
+          <div class="sym-stage-head"><span class="sym-stage-num">3</span><span class="sym-stage-title">真值指纹图</span><span class="sym-stage-hint">改写前 / 后 真值列</span></div>
+          <div id="frChart" class="fr-chart-wrap"></div>
+        </section>
+        <section class="sym-stage-card">
+          <div class="sym-stage-head"><span class="sym-stage-num">4</span><span class="sym-stage-title">改写是否等价</span><span class="sym-stage-hint">可安全改写 / 否</span></div>
+          <div id="frVerdict" class="fr-verdict sym-pending"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>© 2025-2026 湖南信息学院 · 计算机科学与工程课程资源库建设团队</div>
+    <div>版权所有 · 项目总负责人：谢鑫</div>
+  </footer>
+
+  <script>
+    window.SECTION_META = {
+      "layers": [
+            { "name": "量词否定律", "concepts": "¬∀=∃¬ / ¬∃=∀¬", "task": "理解普遍与存在在否定下的转化。", "page": "formula_relations-basic.html" },
+            { "name": "量词等值与次序", "concepts": "辖域 / 量词分配 / ∀∃≠∃∀", "task": "用量词等值式化简、辨析次序。", "page": "formula_relations.html" },
+            { "name": "查询优化与前束", "concepts": "嵌套子查询改写 / 通向前束范式", "task": "迁移到查询优化与范式转换。", "page": "formula_relations-extend.html" }
+      ],
+      "chapter": "第6章 谓词逻辑",
+      "section": "6.4 谓词公式之间的关系",
+      "title": "查询优化与前束",
+      "grounding": "本节主题：把量词等值式迁移到前束范式与查询优化。辖域移动（子式 Q 中没有 x 的自由出现时，才可把它移进/移出 ∀x、∃x 的辖域；Q 不必是闭式）、量词外提（前件的 ∀ 外提翻成 ∃）等等值改写，反复应用即可把公式化为前束范式；数据库查询优化用同样的等值改写把嵌套子查询变成更高效的等价形式。改写必须保持语义等价。",
+      "steps": [
+            { "name": "情境引入", "desc": "嵌套子查询能否安全地改写成更高效的等价形式？" },
+            { "name": "对象抽取", "desc": "识别可移动的辖域与可外提的量词。" },
+            { "name": "结构建模", "desc": "用辖域/前束等值式写出改写前后两式。" },
+            { "name": "推理求解", "desc": "逐一核验模型，确认改写等价。" },
+            { "name": "程序验证", "desc": "用本页逐一核验，确认可安全改写。" },
+            { "name": "迁移反思", "desc": "迁移到前束范式、SQL 查询优化、形式规约。" }
+      ],
+      "ideology": {
+            "title": "真理的联系 · 等值改写",
+            "text": "量词等值改写让公式可化为统一的前束范式，也让数据库把嵌套子查询优化为高效等价形式。改写必须保持语义等价——这是严谨求实、表里如一在工程中的体现。",
+            "dims": [ "逻辑严谨", "系统观念", "工程思维" ],
+            "quote": "形不同而神同——等值改写追求形式高效，更坚守语义不变。"
+      },
+      "reflect": [
+            "为什么 Q 中没有 x 的自由出现时，才可以把 Q 移进或移出 ∀x 的辖域？",
+            "为什么前件里的 ∀ 外提到最前会翻成 ∃？",
+            "查询优化器改写子查询时，凭什么保证结果不变？"
+      ],
+      "transfer": [
+            "数据库查询优化用量词等值式把嵌套子查询改写为更高效的形式。",
+            { "t": "前束范式", "d": "把所有量词提到最前得到前束范式，是第6.5节的核心，也是自动推理的预处理。" }
+      ],
+      "uid": "6.4"
+};
+  </script>
+  <script>window.SYMBOLIZE_LEVEL = "extend";</script>
+  <script src="formula_relations.js"></script>
+  <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+  <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+</body>
+</html>

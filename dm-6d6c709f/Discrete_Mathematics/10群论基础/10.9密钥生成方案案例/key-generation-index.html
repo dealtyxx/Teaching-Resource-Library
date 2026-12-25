@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10.9 密钥生成方案案例 · 进阶层：离散对数与 DH | 离散数学课程资源库</title>
+    <meta name="description" content="第10章 群论基础 · 10.9 密钥生成方案案例 · 进阶层：离散对数与 DH（单向难度 / g^{xy} 协商）。走通 Diffie-Hellman 密钥协商。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/10%E7%BE%A4%E8%AE%BA%E5%9F%BA%E7%A1%80/10.9%E5%AF%86%E9%92%A5%E7%94%9F%E6%88%90%E6%96%B9%E6%A1%88%E6%A1%88%E4%BE%8B/key-generation-index.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="10.9 密钥生成方案案例 · 进阶层：离散对数与 DH | 离散数学课程资源库">
+    <meta property="og:description" content="第10章 群论基础 · 10.9 密钥生成方案案例 · 进阶层：离散对数与 DH（单向难度 / g^{xy} 协商）。走通 Diffie-Hellman 密钥协商。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/10%E7%BE%A4%E8%AE%BA%E5%9F%BA%E7%A1%80/10.9%E5%AF%86%E9%92%A5%E7%94%9F%E6%88%90%E6%96%B9%E6%A1%88%E6%A1%88%E4%BE%8B/key-generation-index.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="10.9 密钥生成方案案例 · 进阶层：离散对数与 DH | 离散数学课程资源库">
+    <meta name="twitter:description" content="第10章 群论基础 · 10.9 密钥生成方案案例 · 进阶层：离散对数与 DH（单向难度 / g^{xy} 协商）。走通 Diffie-Hellman 密钥协商。案例互动页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="key-generation-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../9代数系统/lib/lab_kit.css">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+  <link rel="stylesheet" href="../../9代数系统/lib/readable.css">
+  <style>#cycleNote { margin: 6px 0 0; text-align: center; font-size: 0.85rem; color: #5e4030; }</style>
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">循环群密钥生成器 · 系统</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>🔐 素数选择（基石选择）</label>
+                    <div class="prime-panel">
+                        <select id="primeSelect" class="apple-select">
+                            <option value="23">p = 23 (基础)</option>
+                            <option value="47">p = 47 (进阶)</option>
+                            <option value="97" selected>p = 97 (再大一些)</option>
+                            <option value="199">p = 199 (最大)</option>
+                        </select>
+                        <div class="prime-info" id="primeInfo">
+                            <p><strong>群的阶:</strong> <span id="groupOrderDisplay">96</span></p>
+                            <p><strong>密钥空间:</strong> <span id="keySpaceDisplay">96</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>⚙️ 生成元（源头活水）</label>
+                    <div class="generator-panel">
+                        <div class="generator-display" id="generatorDisplay">
+                            <span class="gen-symbol">g =</span>
+                            <span class="gen-value" id="generatorValue">计算中...</span>
+                        </div>
+                        <button id="findGeneratorBtn" class="apple-btn secondary-btn" aria-label="查找生成元">查找生成元</button>
+                        <p class="gen-hint">生成元可以通过其不同幂次生成群中所有元素</p>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>🔑 密钥生成控制</label>
+                    <div class="key-control-panel">
+                        <button id="generateKeyBtn" class="apple-btn action-btn" aria-label="▶ 生成密钥">▶ 生成密钥</button>
+                        <button id="batchGenerateBtn" class="apple-btn construct-btn" aria-label="批量生成 (10个)">📦 批量生成 (10个)</button>
+                        <div class="manual-input">
+                            <input type="number" id="manualExponent" class="manual-input-field" placeholder="手动输入指数k"
+                                min="1" max="96">
+                            <button id="manualGenerateBtn" class="apple-btn secondary-btn" aria-label="计算">计算</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>📊 密钥统计</label>
+                    <div class="stats-panel" id="statsPanel">
+                        <div class="stat-item">
+                            <span class="stat-label">已生成:</span>
+                            <span class="stat-value" id="totalKeys">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">覆盖率:</span>
+                            <span class="stat-value" id="coverageRate">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">不同的密钥:</span>
+                            <span class="stat-value success" id="uniqueStatus">0 / 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>💡 <span id="conceptTitle">信息安全</span></h3>
+                    <div id="conceptContent">
+                        <p><strong>核心理念:</strong> 由指数求幂容易，由幂反求指数难。</p>
+                        <p><strong>社会意义:</strong> 信息安全关乎国家安全。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button id="resetBtn" class="apple-btn danger-btn" aria-label="重置系统">🔄 重置系统</button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="graph-title">
+                    <h2 id="mainTitle">循环群密钥生成 - 信息安全基石</h2>
+                    <p id="mainSubtitle">Secure Key Generation Based on Cyclic Group Theory</p>
+                </div>
+
+                <!-- Ideology Quote -->
+                <div class="quote-banner">
+                    <div class="quote-icon">💬</div>
+                    <p class="quote-text" id="quoteText">"千里之行，始于足下。"</p>
+                    <p class="quote-author" id="quoteAuthor">— 《道德经》第六十四章</p>
+                </div>
+
+                <!-- Main Visualization Area -->
+                <div class="visualization-container">
+                    <!-- Cyclic Group Visualization -->
+                    <div class="cycle-visualization">
+                        <svg id="cycleSvg" width="100%" height="100%">
+                            <defs>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                                <marker id="arrowMarker" markerWidth="8" markerHeight="8" refX="6" refY="3"
+                                    orient="auto">
+                                    <polygon points="0 0, 8 3, 0 6" fill="#ffb400" />
+                                </marker>
+                            </defs>
+                            <g id="cycleGroup"></g>
+                            <g id="arrowsGroup"></g>
+                        </svg>
+                        <p id="cycleNote"></p>
+                        <div class="cycle-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #1f6342;"></span>
+                                <span>已生成密钥</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #0f5f66;"></span>
+                                <span>当前生成</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #6f6259;"></span>
+                                <span>未使用</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key List Panel -->
+                    <div class="key-list-panel">
+                        <h4>🔑 已生成密钥列表</h4>
+                        <div class="key-list-container" id="keyListContainer">
+                            <p class="empty-hint">点击"生成密钥"开始生成...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Computation Process Display -->
+                <div class="computation-box" id="computationBox" style="display: none;">
+                    <div class="computation-header">
+                        <span class="comp-icon">⚡</span>
+                        <h3>密钥生成过程</h3>
+                    </div>
+                    <div class="computation-content" id="computationContent">
+                        <div class="formula-display">
+                            <span class="formula-text" id="formulaText">key = g^k mod p</span>
+                        </div>
+                        <p id="computationSteps"></p>
+                    </div>
+                </div>
+
+                <section data-algebra-lab="dh"><h3>两个人怎样商定同一个密钥（Diffie–Hellman）</h3></section>
+
+                <!-- Security Analysis -->
+                <div class="security-box">
+                    <div class="security-header">
+                        <span class="red-star">★</span>
+                        <h3>🛡️ 安全性分析</h3>
+                    </div>
+                    <div class="security-metrics">
+                        <div class="metric-item">
+                            <label>密钥空间大小:</label>
+                            <span id="keySpaceMetric" class="metric-value">96 个</span>
+                        </div>
+                        <div class="metric-item">
+                            <label>两次随机取到同一个密钥的机会:</label>
+                            <span id="collisionProb" class="metric-value">1.04%</span>
+                        </div>
+                        <div class="metric-item">
+                            <label>安全等级:</label>
+                            <span id="securityLevel" class="metric-value security-low">⚡ 只供教学</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ideology Content Box -->
+                <div class="ideology-content-box">
+                    <div class="ideology-header">
+                        <span class="red-star">★</span>
+                        <h3 id="ideologyTitle">信息安全 · 国家安全</h3>
+                    </div>
+                    <div class="ideology-text" id="ideologyText">
+                        <p>循环群的数学性质为密钥生成提供了坚实的理论基础。每个密钥都如同一颗守护信息安全的明珠，独一无二且难以被预测。信息安全关乎国家安全和人民利益，是数字时代的重要基石。</p>
+                    </div>
+                    <div class="social-analogy">
+                        <label>社会类比</label>
+                        <p id="analogyText">
+                            如同国家的密码系统守护着机密信息，每一个密钥都承载着重要使命。从选择基石（素数）到找到源泉（生成元），再到生成守护者（密钥），这个过程体现了"安而不忘危，存而不忘亡"的安全意识。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="key-generation-script.js"></script>
+    <script src="../../9代数系统/lib/algebra_math.js"></script>
+    <script src="../../9代数系统/lib/lab_kit.js"></script>
+    <script src="../lib/group_labs.js"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "循环群密钥",
+                  "concepts": "⟨g⟩ / 公钥 g^x",
+                  "task": "用循环群生成密钥。",
+                  "page": "key-generation-index-basic.html"
+            },
+            {
+                  "name": "离散对数与 DH",
+                  "concepts": "单向难度 / g^{xy} 协商",
+                  "task": "走通 Diffie-Hellman 密钥协商。",
+                  "page": "key-generation-index.html"
+            },
+            {
+                  "name": "参数与反推代价",
+                  "concepts": "群的阶 / 覆盖 / 试探次数",
+                  "task": "比较参数大小与逐个试探的代价。",
+                  "page": "key-generation-index-extend.html"
+            }
+      ],
+      "chapter": "第10章 群论基础",
+      "section": "10.9 密钥生成方案案例",
+      "title": "群论应用 · 循环群密钥生成",
+      "grounding": "本节主题：用循环群与离散对数难题生成密钥——在循环群 ⟨g⟩ 中，由私钥 x 算公钥 g^x 容易，反推 x（离散对数）在群足够大时很难；本页的群很小，逐个试就能找到。Diffie-Hellman 据此让双方在公开信道协商出共享密钥，体现循环群在现代密码学中的核心地位。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "素不相识的双方，如何在公开信道上安全地『约定』一把共享密钥？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把密钥抽象为循环群元素，把『单向难度』抽象为离散对数。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用循环群幂运算与离散对数难题建模密钥协商。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "走一遍 Diffie–Hellman：两人各算 gˣ、gʸ，再算出共同的 gˣʸ。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "生成几个密钥，核对两人算出的共享密钥相同。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到 ElGamal、椭圆曲线密码、数字签名。"
+            }
+      ],
+      "ideology": {
+            "title": "信息安全基石 · 自主创新",
+            "text": "循环群与离散对数是现代密码学的基石，支撑着网络通信的安全。密钥安全事关国家网络安全与数据主权，必须自主创新、掌握核心算法。理解其数学原理，是青年投身网络强国建设、筑牢信息安全长城的根基。",
+            "dims": [
+                  "总体国家安全观",
+                  "自立自强",
+                  "科学精神"
+            ],
+            "quote": "没有网络安全就没有国家安全——循环群上的密钥生成，是守护数字疆域的数学基石。"
+      },
+      "reflect": [
+            "为什么『由 x 算 g^x 容易、由 g^x 反推 x 难』能成为安全基础？",
+            "Diffie-Hellman 中双方从未传过共享密钥，却得到相同的 g^{xy}——原理是什么？",
+            "椭圆曲线密码用更小密钥达到同等安全，它换了什么群？"
+      ],
+      "transfer": [
+            "HTTPS、VPN 的密钥协商广泛使用 Diffie-Hellman 及其椭圆曲线版。",
+            {
+                  "t": "后量子挑战",
+                  "d": "量子计算机能快速解离散对数，密码学如何向后量子方案演进？"
+            }
+      ],
+      "uid": "10.9",
+      "radar": true,
+      "case": true
+};
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>

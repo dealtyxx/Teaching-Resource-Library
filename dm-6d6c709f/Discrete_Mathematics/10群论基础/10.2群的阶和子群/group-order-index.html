@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10.2 群的阶和子群 · 进阶层：子群与循环群 | 离散数学课程资源库</title>
+    <meta name="description" content="第10章 群论基础 · 10.2 群的阶和子群 · 进阶层：子群与循环群（子群判定定理 / ⟨a⟩ 生成）。判定子群、找生成元。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="theme-color" content="#D63B1D">
+    <link rel="canonical" href="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/10%E7%BE%A4%E8%AE%BA%E5%9F%BA%E7%A1%80/10.2%E7%BE%A4%E7%9A%84%E9%98%B6%E5%92%8C%E5%AD%90%E7%BE%A4/group-order-index.html">
+    <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+    <!-- Open Graph / 社交分享（微信、钉钉、Telegram 等）。部署域名变更时改 tools/dm/catalog.py 的 BASE_URL 后重新运行 apply_catalog.py -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="离散数学课程资源库 · 湖南信息学院">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="10.2 群的阶和子群 · 进阶层：子群与循环群 | 离散数学课程资源库">
+    <meta property="og:description" content="第10章 群论基础 · 10.2 群的阶和子群 · 进阶层：子群与循环群（子群判定定理 / ⟨a⟩ 生成）。判定子群、找生成元。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta property="og:url" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/10%E7%BE%A4%E8%AE%BA%E5%9F%BA%E7%A1%80/10.2%E7%BE%A4%E7%9A%84%E9%98%B6%E5%92%8C%E5%AD%90%E7%BE%A4/group-order-index.html">
+    <meta property="og:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="离散数学课程资源库 · 湖南信息学院">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="10.2 群的阶和子群 · 进阶层：子群与循环群 | 离散数学课程资源库">
+    <meta name="twitter:description" content="第10章 群论基础 · 10.2 群的阶和子群 · 进阶层：子群与循环群（子群判定定理 / ⟨a⟩ 生成）。判定子群、找生成元。互动可视化页面，湖南信息学院离散数学课程思政资源。">
+    <meta name="twitter:image" content="https://dealtyxx.github.io/Teaching-Resource-Library/Discrete_Mathematics/shared/og-cover.png">
+
+    <link rel="stylesheet" href="group-order-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../../9代数系统/lib/lab_kit.css">
+    <link rel="stylesheet" href="../../shared/discrete-ui.css?v=2026.09" data-dm-ui="1">
+    <script src="../../shared/mathjax-auto.js?v=2026.09" data-dm-mathjax="1"></script>
+  <link rel="stylesheet" href="../../9代数系统/lib/readable.css">
+</head>
+
+<body>
+    <!-- 返回主页浮动按钮 (auto-injected) -->
+    <a href="../../index.html" title="返回课程主页" style="
+        position:fixed;top:14px;left:14px;z-index:9999;
+        display:flex;align-items:center;gap:6px;
+        background:rgba(30,30,40,0.82);color:#fff;
+        padding:7px 14px 7px 10px;border-radius:20px;
+        font-size:13px;font-family:'Noto Serif SC', 'Microsoft YaHei', serif;
+        text-decoration:none;backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,0.15);
+        box-shadow:0 2px 12px rgba(0,0,0,0.35);
+        transition:background .2s;
+    " onmouseover="this.style.background='rgba(214,59,29,0.88)'"
+       onmouseout="this.style.background='rgba(30,30,40,0.82)'">
+        🏠 <span>课程主页</span>
+    </a>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <h1>红色数理 <span class="highlight">进阶层</span></h1>
+                <p class="subtitle">子群生成器 · 演化体系</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label>概念导航</label>
+                    <div class="concept-nav">
+                        <button class="concept-btn" data-concept="order" aria-label="群的阶">
+                            <span class="icon">📏</span>
+                            <span>群的阶</span>
+                        </button>
+                        <button class="concept-btn" data-concept="element-order" aria-label="元素的阶">
+                            <span class="icon">🔢</span>
+                            <span>元素的阶</span>
+                        </button>
+                        <button class="concept-btn" data-concept="finite" aria-label="有限群">
+                            <span class="icon">🎯</span>
+                            <span>有限群</span>
+                        </button>
+                        <button class="concept-btn" data-concept="infinite" aria-label="无限群">
+                            <span class="icon">♾️</span>
+                            <span>无限群</span>
+                        </button>
+                        <button class="concept-btn" data-concept="trivial" aria-label="⭐ 平凡子群">
+                            <span class="icon">⭐</span>
+                            <span>平凡子群</span>
+                        </button>
+                        <button class="concept-btn" data-concept="proper" aria-label="真子群">
+                            <span class="icon">🔧</span>
+                            <span>真子群</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>交互演示</label>
+                    <div class="demo-panel">
+                        <div class="demo-selector">
+                            <select id="groupSelect" class="apple-select">
+                                <option value="z5">整数模5加法群 (ℤ₅, +)</option>
+                                <option value="z6">整数模6加法群 (ℤ₆, +)</option>
+                                <option value="s3">对称群 S₃</option>
+                                <option value="z">无限整数群 (ℤ, +)</option>
+                            </select>
+                        </div>
+                        <div class="demo-info" id="demoInfo">
+                            <p><strong>群的阶:</strong> <span id="groupOrderValue">5</span></p>
+                            <p><strong>类型:</strong> <span id="groupType">有限交换群</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>元素阶计算器</label>
+                    <div class="calculator-panel">
+                        <p class="calc-hint">在 ℤ₅ 中计算元素的阶</p>
+                        <div class="element-buttons" id="elementButtons">
+                            <button class="element-btn" data-element="0" aria-label="0">0</button>
+                            <button class="element-btn" data-element="1" aria-label="1">1</button>
+                            <button class="element-btn" data-element="2" aria-label="2">2</button>
+                            <button class="element-btn" data-element="3" aria-label="3">3</button>
+                            <button class="element-btn" data-element="4" aria-label="4">4</button>
+                        </div>
+                        <div class="calc-result" id="calcResult">
+                            <p>选择一个元素查看其阶</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>💡 <span id="conceptTitle">群论基础</span></h3>
+                    <div id="conceptContent">
+                        <p><strong>群的阶:</strong> 群中元素的个数。</p>
+                        <p><strong>核心思想:</strong> 规模决定实力。</p>
+                        <p><strong>社会意义:</strong> 众人拾柴火焰高。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-footer">
+                <button id="resetBtn" class="apple-btn action-btn" aria-label="重置演示">重置演示</button>
+            </div>
+        </aside>
+
+        <main class="visualizer-stage">
+            <div class="glass-pane">
+                <div class="graph-title">
+                    <h2 id="mainTitle">群的阶和子群 - 组织层级体系</h2>
+                    <p id="mainSubtitle">Group Order and Subgroups - Organizational Hierarchy</p>
+                </div>
+
+                <!-- Ideology Quote -->
+                <div class="quote-banner">
+                    <div class="quote-icon">💬</div>
+                    <p class="quote-text" id="quoteText">"天下之事，不难于立法，而难于法之必行。"</p>
+                    <p class="quote-author" id="quoteAuthor">— 张居正</p>
+                </div>
+
+                <section data-algebra-lab="subgroup-test"><h3>这个子集是子群吗？</h3></section>
+
+                <!-- Tree Diagram SVG -->
+                <div class="diagram-scroll"><svg id="treeSvg" width="100%" height="100%">
+                    <defs>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                            <feMerge>
+                                <feMergeNode in="coloredBlur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <g id="linesGroup"></g>
+                    <g id="nodesGroup"></g>
+                </svg></div>
+
+                <!-- Ideology Content Box -->
+                <div class="ideology-content-box">
+                    <div class="ideology-header">
+                        <span class="red-star">★</span>
+                        <h3 id="ideologyTitle">组织规模与结构</h3>
+                    </div>
+                    <div class="ideology-text" id="ideologyText">
+                        <p>群的阶反映了组织的规模大小，有限群如同精干团队，无限群象征着持续发展。子群结构体现了组织内部的专业分工和层级管理。</p>
+                    </div>
+                    <div class="social-analogy">
+                        <label>社会类比</label>
+                        <p id="analogyText">正如一个大型组织包含多个专业部门（真子群），每个部门都保持核心价值观（平凡子群），共同构成完整的组织体系。</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="group-order-script.js"></script>
+    <script src="../../9代数系统/lib/algebra_math.js"></script>
+    <script src="../../9代数系统/lib/lab_kit.js"></script>
+    <script src="../lib/group_labs.js"></script>
+    <script src="../../9代数系统/lib/keys.js" data-click="#nodesGroup g[data-concept], #nodesGroup .tree-node"></script>
+
+<!-- 固定底部版权信息 -->
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: none;
+    z-index: 9999;
+">
+    <p style="font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.95;">
+        © 2025-2026 湖南信息学院 ｜ 计算机科学与工程课程资源库建设团队<br>
+        版权所有 ｜ 项目总负责人：谢鑫
+    </p>
+</footer>
+
+
+
+    <!-- ===== 共享升级框架：学习助手（AI助教 / 六步流程 / 价值引领 / 反思迁移）===== -->
+    <script>
+    window.SECTION_META = {
+      "layers": [
+            {
+                  "name": "群的阶·元素的阶",
+                  "concepts": "|G| / 使 aⁿ=e 的最小 n",
+                  "task": "求群与元素的阶。",
+                  "page": "group-order-index-basic.html"
+            },
+            {
+                  "name": "子群与循环群",
+                  "concepts": "子群判定定理 / ⟨a⟩ 生成",
+                  "task": "判定子群、找生成元。",
+                  "page": "group-order-index.html"
+            },
+            {
+                  "name": "循环群与密码",
+                  "concepts": "幂 / 生成元 / 离散对数",
+                  "task": "由幂反求指数，体会离散对数的难度。",
+                  "page": "group-order-index-extend.html"
+            }
+      ],
+      "chapter": "第10章 群论基础",
+      "section": "10.2 群的阶和子群",
+      "title": "群的阶与子群",
+      "grounding": "本节主题：群的阶 |G|（元素个数）、元素的阶（使 aⁿ=e 的最小 n）。子群=对运算与逆封闭的非空子集（子群判定定理）。循环群=由一个生成元生成 ⟨a⟩。生成元、子群格刻画群的内部结构。",
+      "steps": [
+            {
+                  "name": "情境引入",
+                  "desc": "一个大群里藏着哪些『自成一体』的小群？它们如何嵌套？"
+            },
+            {
+                  "name": "对象抽取",
+                  "desc": "把『封闭的子结构』抽象为子群，把『重复周期』抽象为元素的阶。"
+            },
+            {
+                  "name": "结构建模",
+                  "desc": "用子群判定定理、循环群生成刻画内部结构。"
+            },
+            {
+                  "name": "推理求解",
+                  "desc": "求元素的阶，判断一个子集是不是子群。"
+            },
+            {
+                  "name": "程序验证",
+                  "desc": "自己选一个子集，找出使它不是子群的元素。"
+            },
+            {
+                  "name": "迁移反思",
+                  "desc": "迁移到拉格朗日定理、循环群密码。"
+            }
+      ],
+      "ideology": {
+            "title": "组织演化 · 固本强基",
+            "text": "子群如同组织中『自成体系的基层单元』，循环群的生成元则像『一个核心带动全局』。理解群的阶与子群结构，启示我们：强大的整体由健全的基层与坚强的核心支撑——固本强基、以点带面，方能凝聚磅礴力量。",
+            "dims": [
+                  "组织观念",
+                  "系统观念",
+                  "固本强基"
+            ],
+            "quote": "基础不牢，地动山摇——子群结构稳固，整个群（组织）方能坚实有力。"
+      },
+      "reflect": [
+            "元素的阶与群的阶有什么关系？（提示：拉格朗日定理的伏笔）",
+            "如何用『子群判定定理』快速判断一个子集是否为子群？",
+            "循环群一定是阿贝尔群吗？为什么？它的子群有什么特点？"
+      ],
+      "transfer": [
+            "循环群 Zₙ 是密码学（DH、ElGamal）的基础结构。",
+            {
+                  "t": "生成元与离散对数",
+                  "d": "已知生成元求指数（离散对数）很难，这如何支撑密码安全？"
+            }
+      ],
+      "uid": "10.2"
+};
+    </script>
+    <script src="../../shared/ai-tutor.js?v=2026.09" defer></script>
+    <script src="../../shared/site-shell.js?v=2026.09" defer></script>
+
+</body>
+
+</html>
